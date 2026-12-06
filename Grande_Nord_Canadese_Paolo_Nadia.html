@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grande Nord Canadese — Master Plan Spedizione Invernale (Paolo & Nadia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        snow: '#F8FAFC',
+        frost: '#EBF3F7',
+        iceblue: '#93C5E0',
+        glacier: '#2C5B75',
+        fiordo: '#163344',
+        pine: '#2E5B44',
+        ember: '#C86D3B',
+        amberboreale: '#DF9B42',
+      },
+      fontFamily: {
+        display: ['Fraunces', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      boxShadow: {
+        'ice': '0 12px 32px -8px rgba(44, 91, 117, 0.14), 0 4px 12px -2px rgba(147, 197, 224, 0.18)',
+        'crystal': '0 20px 40px -12px rgba(22, 51, 68, 0.20)'
+      }
+    }
+  }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --snow: #F8FAFC;
+  --frost: #EBF3F7;
+  --iceblue: #93C5E0;
+  --glacier: #2C5B75;
+  --fiordo: #163344;
+  --pine: #2E5B44;
+  --ember: #C86D3B;
+  --amberboreale: #DF9B42;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--snow); color: var(--fiordo); font-family: 'Plus Jakarta Sans', sans-serif; }
+h1, h2, h3, h4, .font-display { font-family: 'Fraunces', serif; }
+
+.ice-cut { position: relative; overflow: hidden; }
+.ice-cut::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 32px 32px 0;
+  border-color: transparent rgba(147, 197, 224, 0.35) transparent transparent;
+  pointer-events: none;
+}
+.crystal-badge { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.jag-divider {
+  height: 24px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--frost) 25%, transparent 25%) 0 0/24px 24px,
+              linear-gradient(225deg, var(--frost) 25%, transparent 25%) 0 0/24px 24px;
+  background-repeat: repeat-x;
+}
+#snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.flake { position: absolute; top: -15px; color: #ffffff; opacity: .8; user-select: none; }
+
+.glassnav {
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid rgba(44, 91, 117, 0.12);
+}
+.navpill { transition: all .2s ease; }
+.navpill.active { background: var(--glacier); box-shadow: 0 4px 12px rgba(44, 91, 117, 0.25); color: #fff; }
+
+.daycard { background: #ffffff; border: 1px solid rgba(44, 91, 117, 0.12); box-shadow: 0 10px 30px -15px rgba(22, 51, 68, 0.15); }
+.timeline { position: relative; padding-left: 2.2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--iceblue) 0 6px, transparent 6px 12px);
+}
+.tmarker {
+  position: absolute; left: 0; top: 4px;
+  width: 18px; height: 18px;
+  background: var(--glacier);
+  transform: rotate(45deg);
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px var(--snow);
+}
+.tmarker.food { background: var(--amberboreale); }
+.tmarker.transport { background: var(--pine); }
+
+.focusbtn {
+  border: 1.5px solid var(--glacier);
+  color: var(--glacier);
+  background: rgba(235, 243, 247, 0.65);
+  transition: all .2s ease;
+}
+.focusbtn:hover { background: var(--glacier); color: #fff; }
+.focusbtn.food { border-color: var(--amberboreale); color: #925406; background: rgba(254, 243, 199, 0.65); }
+.focusbtn.food:hover { background: var(--amberboreale); color: #fff; }
+.focusbtn[aria-expanded="true"] { background: var(--glacier); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+.focusbtn.food[aria-expanded="true"] { background: var(--amberboreale); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+
+.focuspanel { max-height: 0; overflow: hidden; transition: max-height .4s cubic-bezier(0.4, 0, 0.2, 1), opacity .3s ease; opacity: 0; }
+.focuspanel.open { max-height: 1500px; opacity: 1; }
+
+.transit-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.25rem 0.65rem; border-radius: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+}
+.aurora {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(147, 197, 224, 0.42), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(163, 214, 196, 0.36), transparent 60%),
+    linear-gradient(180deg, #EBF3F7 0%, #F8FAFC 60%, #F8FAFC 100%);
+}
+input[type="checkbox"].ice-check { accent-color: var(--glacier); width: 18px; height: 18px; cursor: pointer; }
+
+/* Stelle interattive stile IMDb / Goodreads */
+.star-rating { display: inline-flex; gap: 2px; cursor: pointer; }
+.star-btn { font-size: 1.15rem; line-height: 1; color: #CBD5E1; transition: transform .15s, color .15s; background: none; border: none; padding: 0 1px; }
+.star-btn:hover { transform: scale(1.2); }
+.star-btn.filled { color: #DF9B42; text-shadow: 0 1px 4px rgba(223, 155, 66, 0.4); }
+
+/* Animazione timbro passaporto */
+@keyframes stampPop {
+  0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  70% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+.stamp-inked { animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media print {
+  #snowfall, .glassnav, #btn-top, .no-print, button { display: none !important; }
+  body { background: white; color: black; }
+  .daycard { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; margin-bottom: 2rem; }
+  .focuspanel { max-height: none !important; opacity: 1 !important; display: block !important; }
+}
+</style>
+</head>
+<body class="antialiased selection:bg-iceblue/30 selection:text-fiordo">
+<div id="snowfall"></div>
+
+<!-- NAVBAR SUPERIORE -->
+<nav class="glassnav fixed top-0 inset-x-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <a href="#copertina" class="flex items-center gap-2.5">
+      <div class="crystal-badge bg-glacier text-white w-9 h-9 flex items-center justify-center font-display text-base">❄</div>
+      <div>
+        <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-fiordo block leading-none">GRANDE NORD</span>
+        <span class="text-[10px] tracking-widest uppercase font-bold text-glacier/80">Paolo & Nadia · Canada</span>
+      </div>
+    </a>
+    <div class="hidden lg:flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
+      <a data-nav href="#itinerario" class="navpill px-3.5 py-2 rounded-full hover:bg-frost">Itinerario & Torneo</a>
+      <a data-nav href="#mappa" class="navpill px-3.5 py-2 rounded-full hover:bg-frost">Mappa 2 Livelli</a>
+      <a data-nav href="#valigia" class="navpill px-3.5 py-2 rounded-full hover:bg-frost">Valigia & Pre-Partenza</a>
+      <a data-nav href="#statistiche" class="navpill px-3.5 py-2 rounded-full hover:bg-frost">Statistiche</a>
+      <a data-nav href="#missione" class="navpill px-3.5 py-2 rounded-full hover:bg-frost">Passaporto & Timbri</a>
+    </div>
+    <div class="hidden sm:flex items-center gap-2">
+      <span class="text-xs font-mono font-bold bg-frost text-glacier px-3 py-1.5 rounded-xl border border-glacier/15">
+        -5°C / -25°C Inverno Boreale
+      </span>
+      <button onclick="window.print()" class="text-xs border border-glacier/30 text-glacier hover:bg-frost px-3 py-1.5 rounded-xl font-bold" title="Stampa Documento">
+        🖨️ Stampa
+      </button>
+    </div>
+    <button id="mobileNavBtn" class="lg:hidden text-fiordo border border-glacier/30 rounded-xl px-3 py-1.5 text-xs font-bold uppercase">Menu</button>
+  </div>
+  <div id="mobileNav" class="hidden lg:hidden flex flex-col px-4 pb-4 pt-1 gap-1 text-xs font-semibold uppercase bg-white/95 border-b border-glacier/15">
+    <a data-nav href="#itinerario" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Itinerario & Torneo</a>
+    <a data-nav href="#mappa" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Mappa 2 Livelli</a>
+    <a data-nav href="#valigia" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Valigia & Pre-Partenza</a>
+    <a data-nav href="#statistiche" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Statistiche</a>
+    <a data-nav href="#missione" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Passaporto & Timbri</a>
+  </div>
+</nav>
+
+<!-- COPERTINA TEMATICA -->
+<section id="copertina" class="aurora relative pt-28 pb-20 overflow-hidden border-b border-glacier/15">
+  <svg class="absolute bottom-0 left-0 w-full opacity-80 pointer-events-none" viewBox="0 0 1440 260" preserveAspectRatio="none" style="height: 210px;">
+    <polygon points="0,260 0,130 200,45 380,150 540,65 720,175 920,50 1110,165 1270,75 1440,140 1440,260" fill="#D7E8F0"/>
+    <polygon points="0,260 0,185 240,115 480,205 680,125 890,215 1130,105 1440,195 1440,260" fill="#C2DDEB"/>
+    <g fill="#2E5B44">
+      <polygon points="110,260 130,190 150,260"/>
+      <polygon points="135,260 155,175 175,260"/>
+      <polygon points="1260,260 1280,185 1300,260"/>
+      <polygon points="710,260 730,190 750,260"/>
+    </g>
+  </svg>
+  <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/85 border border-glacier/20 text-glacier text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+      Spedizione Invernale · 27 Dicembre 2026 – 9 Gennaio 2027
+    </div>
+    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-fiordo leading-[1.06] tracking-tight">
+      Il Grande Nord in Inverno:<br>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-glacier via-fiordo to-iceblue">Cascate di Cristallo, Fiordi e Taiga</span>
+    </h1>
+    <p class="mt-6 max-w-3xl mx-auto text-base sm:text-lg text-fiordo/80 leading-relaxed font-light">
+      Dall'approdo transatlantico a <strong>Toronto</strong> fino al respiro artico del <strong>Fiordo del Saguenay</strong> e del <strong>Lac Saint-Jean</strong>, attraversando <strong>Montréal</strong> a Capodanno, i bastioni innevati di <strong>Québec City</strong> e la valle glaciale della <strong>Jacques-Cartier</strong>. Quattordici giorni cuciti su misura per <strong>Paolo Boggio e Nadia Provenza</strong> tra treni panoramici VIA Rail, guida invernale in SUV 4x4 e il <em>Grande Torneo Canadese</em>.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="#itinerario" class="bg-glacier text-white px-7 py-3.5 rounded-2xl font-bold text-sm hover:bg-fiordo transition shadow-ice">Apri l'Itinerario & Gioca</a>
+      <a href="#mappa" class="border-2 border-glacier text-glacier px-7 py-3.5 rounded-2xl font-bold text-sm hover:bg-frost transition">Esplora Mappa a 2 Livelli</a>
+      <a href="#valigia" class="bg-white/90 border border-glacier/25 text-fiordo px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-frost transition">Checklist Valigia</a>
+    </div>
+
+    <!-- Metriche Rapide della Spedizione -->
+    <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Durata & Pernotti</span>
+        <span class="font-display text-3xl font-bold text-fiordo">14 Giorni</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">13 Notti · 6 Basi Strategiche</span>
+      </div>
+      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Mobilità Combinata</span>
+        <span class="font-display text-3xl font-bold text-fiordo">VIA Rail + SUV</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">Treni Corridoio + 4x4 Saguenay</span>
+      </div>
+      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Sfida in Viaggio</span>
+        <span class="font-display text-3xl font-bold text-ember">Paolo vs Nadia</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">7 Giochi + Album Timbri</span>
+      </div>
+      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Escursione Termica</span>
+        <span class="font-display text-3xl font-bold text-glacier">-5° / -25°C</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">Layering & Rifugi Caldi</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+
+<!-- SEZIONE 1: ITINERARIO, SCHEDE GIORNATA, TORNEO & TIMBRI -->
+<section id="itinerario" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <div class="text-center max-w-3xl mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold uppercase tracking-wider mb-2">
+      Diario Operativo, Approfondimenti & Sfide del Giorno
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">L'Itinerario Giorno per Giorno</h2>
+    <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+      Seleziona una tappa per consultare orari, codici di prenotazione, varianti meteo/bagagli, approfondimenti culturali e le prove del <strong>Grande Torneo Canadese</strong>. A fine giornata, spunta la casella per imprimere il timbro illustrato sul tuo passaporto.
+    </p>
+  </div>
+
+  <!-- Selettore Orizzontale a Pillole -->
+  <div id="dayPills" class="flex flex-wrap gap-2 justify-center mb-10"></div>
+
+  <!-- Contenitore Dinamico Scheda Giorno -->
+  <div id="dayContent"></div>
+</section>
+<div class="jag-divider"></div>
+
+<!-- SEZIONE 2: MAPPA GPS A DUE LIVELLI -->
+<section id="mappa" class="bg-frost/70 py-16 border-y border-glacier/15">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-glacier text-xs font-bold uppercase tracking-wider mb-2 border border-glacier/20">
+        Cartografia Vettoriale Stratificata
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Mappa del Tracciato a Due Livelli</h2>
+      <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+        La geografia della spedizione organizzata su due piani logici: il <strong>Livello 1</strong> traccia la dorsale dei pernottamenti (da Dublino a Toronto, Montréal, Québec City, Saguenay, Stoneham fino a Parigi), mentre il <strong>Livello 2</strong> collega ciascuna base alle rispettive escursioni radiali (come Niagara da Toronto, Montmorency da Québec City, e Mashteuiatsh, Chicoutimi e La Baie legate correttamente alla base di <strong>Saguenay</strong>).
+      </p>
+
+      <!-- Toggle Interattivo dei Livelli -->
+      <div class="mt-6 inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-white border border-glacier/20 shadow-sm gap-1">
+        <button id="btnLayerBoth" onclick="setMapLayer('both')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition bg-glacier text-white">
+          Entrambi i Livelli
+        </button>
+        <button id="btnLayer1" onclick="setMapLayer('l1')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-glacier hover:bg-frost transition">
+          Livello 1: Basi & Dorsale
+        </button>
+        <button id="btnLayer2" onclick="setMapLayer('l2')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-glacier hover:bg-frost transition">
+          Livello 2: Escursioni Radiali
+        </button>
+      </div>
+    </div>
+
+    <!-- Container Grafico Vettoriale SVG della Mappa -->
+    <div class="bg-white rounded-3xl border border-glacier/15 shadow-crystal p-4 sm:p-8 ice-cut">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-glacier/10 text-xs font-mono text-fiordo/70">
+        <span class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded-full bg-glacier inline-block"></span>
+          <strong>Livello 1: Basi di Pernottamento</strong>
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded bg-amberboreale inline-block"></span>
+          <strong>Livello 2: Tappe ed Escursioni Collegate</strong>
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-5 h-0.5 border-t-2 border-dashed border-glacier inline-block"></span> Trasferimento Principale
+        </span>
+      </div>
+      <div class="relative w-full" style="max-width: 980px; margin: 0 auto;">
+        <svg id="vectorMapSvg" viewBox="0 0 980 560" class="w-full h-auto select-none"></svg>
+      </div>
+
+      <!-- Scheda Dettaglio Interattivo del Punto Cliccato -->
+      <div id="mapInfoCard" class="mt-6 bg-frost/80 rounded-2xl p-5 border border-glacier/15 text-sm text-fiordo/85 min-h-[92px] flex flex-col justify-center">
+        Tocca o clicca su qualsiasi nodo della mappa per visualizzare date, alloggio, collegamenti e dettagli operativi della tappa.
+      </div>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+
+<!-- SEZIONE 3: PREPARAZIONE VALIGIA & CHECKLIST PRE-PARTENZA -->
+<section id="valigia" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <div class="text-center max-w-3xl mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold uppercase tracking-wider mb-2">
+      Equipaggiamento Artico & Regole Bagagli A/R
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Preparazione Valigia & Checklist Operativa</h2>
+    <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+      Progettata per l'inverno dell'Ontario e del Québec (da -5°C a -25°C percepiti, con interni riscaldati a +21°C) e calibrata sulle franchigie esatte dei vostri voli: <strong>1 valigia da stiva condivisa da 23 kg</strong> (Paolo) + <strong>2 trolley/zaini cabina</strong> + <strong>2 articoli personali</strong>. Lo stato di spunta si salva in automatico.
+    </p>
+  </div>
+
+  <!-- Regola d'Oro Franchigie & Logistica Trasbordi -->
+  <div class="grid md:grid-cols-3 gap-4 mb-8">
+    <div class="bg-white rounded-2xl p-5 border border-glacier/15 shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-glacier mb-1">✈️ Franchigie Voli A/R</div>
+      <p class="text-xs sm:text-sm text-fiordo/85 leading-relaxed">
+        <strong>Paolo:</strong> 1 stiva 23 kg + cabina + articolo personale.<br>
+        <strong>Nadia:</strong> solo cabina (max 55×40×23 cm su Air Canada) + articolo personale. Tenere la stiva a <strong>18–19 kg</strong> all'andata per lasciare margine a sciroppo d'acero e gastronomia al rientro.
+      </p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-glacier/15 shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-pine mb-1">🧥 Outfit di Partenza (27 Dic)</div>
+      <p class="text-xs sm:text-sm text-fiordo/85 leading-relaxed">
+        Indossare durante tutti i voli e i trasferimenti (inclusa la camminata a Parigi Les Halles → Gare de Lyon) gli <strong>scarponcini termici</strong>, il <strong>parka pesante</strong> e i pantaloni più spessi: libera oltre il <strong>40%</strong> di volume nei bagagli.
+      </p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-glacier/15 shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-ember mb-1">🧳 Scale, Neve & Documenti</div>
+      <p class="text-xs sm:text-sm text-fiordo/85 leading-relaxed">
+        Al Manoir Sherbrooke e al Gîte di Saguenay ci sono scale: preferire trolley con ruote robuste e zaini ergonomici. Mai mettere in stiva passaporti, carte di credito, chiavi o medicinali.
+      </p>
+    </div>
+  </div>
+
+  <!-- Barra Avanzamento Bagaglio -->
+  <div class="bg-white rounded-3xl p-6 border border-glacier/15 shadow-sm mb-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="w-full sm:w-2/3">
+      <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-fiordo/70 mb-2">
+        <span>Avanzamento Preparazione Valigia & Documenti</span>
+        <span id="packPctText" class="text-glacier">0%</span>
+      </div>
+      <div class="w-full bg-frost rounded-full h-3.5 border border-glacier/15 overflow-hidden">
+        <div id="packProgressBar" class="bg-gradient-to-r from-iceblue via-glacier to-fiordo h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="packCountText" class="text-xs font-mono font-bold px-3.5 py-2 rounded-xl bg-frost text-glacier border border-glacier/15">
+        0 Elementi Pronti
+      </span>
+    </div>
+  </div>
+
+  <!-- Griglia Categorie Bagaglio -->
+  <div id="packingGrid" class="grid md:grid-cols-2 gap-6"></div>
+</section>
+<div class="jag-divider"></div>
+
+<!-- SEZIONE 4: TRACKER & STATISTICHE -->
+<section id="statistiche" class="bg-frost/70 py-16 border-y border-glacier/15">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-glacier text-xs font-bold uppercase tracking-wider mb-2 border border-glacier/20">
+        Analisi del Ritmo & Bilanciamento Viaggio
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Equilibrio della Spedizione</h2>
+      <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+        Una panoramica quantitativa sulle 14 giornate di viaggio: alternanza tra esplorazione all'aria aperta e soste al caldo, distribuzione geografica dei pernottamenti e composizione dei costi già consolidati.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="daycard rounded-3xl p-6 ice-cut">
+        <h3 class="font-display text-xl text-fiordo font-bold mb-1">Ripartizione delle Esperienze</h3>
+        <p class="text-xs text-fiordo/60 mb-4">Equilibrio tra natura artica, cultura indigena, città e trasferimenti</p>
+        <div class="relative h-64">
+          <canvas id="chartExperience"></canvas>
+        </div>
+      </div>
+
+      <div class="daycard rounded-3xl p-6 ice-cut">
+        <h3 class="font-display text-xl text-fiordo font-bold mb-1">Comfort Termico (Indoor vs Outdoor)</h3>
+        <p class="text-xs text-fiordo/60 mb-4">Alternanza calibrata per gestire temperature fino a -25°C senza stress</p>
+        <div class="relative h-64">
+          <canvas id="chartThermal"></canvas>
+        </div>
+      </div>
+
+      <div class="daycard rounded-3xl p-6 ice-cut">
+        <h3 class="font-display text-xl text-fiordo font-bold mb-1">Notti per Base di Soggiorno (13 Notti)</h3>
+        <p class="text-xs text-fiordo/60 mb-4">Dublino (1), Toronto (2), Montréal (2), Québec City (3), Saguenay (3), Stoneham (1), Volo (1)</p>
+        <div class="relative h-64">
+          <canvas id="chartGeo"></canvas>
+        </div>
+      </div>
+
+      <div class="daycard rounded-3xl p-6 ice-cut">
+        <h3 class="font-display text-xl text-fiordo font-bold mb-1">Prenotazioni & Costi Già Consolidati</h3>
+        <p class="text-xs text-fiordo/60 mb-4">Riepilogo voci principali già confermate (voli, alloggi, pass attrazioni e trasporti)</p>
+        <div class="relative h-64">
+          <canvas id="chartBudget"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+
+<!-- SEZIONE 5: PASSAPORTO TIMBRI ILLUSTRATI & RIEPILOGO TORNEO -->
+<section id="missione" class="aurora py-20 border-t border-glacier/15 relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+    <div class="crystal-badge bg-glacier text-white w-20 h-20 mx-auto flex items-center justify-center font-display text-3xl mb-5 shadow-crystal">
+      🍁
+    </div>
+    <h2 class="font-display text-3xl sm:text-5xl font-semibold text-fiordo">Passaporto & Grande Torneo Canadese</h2>
+    <p class="mt-4 text-fiordo/75 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed font-light">
+      Il tuo album di viaggio interattivo: i timbri illustrati compaiono solo quando convalidi la chiusura della giornata nella rispettiva scheda, mentre il tabellone del torneo aggiorna in tempo reale i punti raccolti da <strong>Paolo</strong> e <strong>Nadia</strong>.
+    </p>
+
+    <!-- Tabellone Punteggi Torneo in Tempo Reale -->
+    <div class="mt-10 bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 border border-glacier/20 shadow-crystal max-w-4xl mx-auto text-left">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-glacier/15">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-ember">Classifica Live · Paolo vs Nadia</span>
+          <h3 class="font-display text-2xl font-bold text-fiordo">Riepilogo Punti del Torneo</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-glacier text-white px-4 py-2.5 rounded-2xl text-center min-w-[115px] shadow-sm">
+            <span class="block text-[10px] uppercase tracking-wider opacity-80">Totale Paolo</span>
+            <span id="totalScorePaolo" class="font-display text-2xl font-bold">0</span>
+            <span class="text-xs"> pt</span>
+          </div>
+          <div class="bg-ember text-white px-4 py-2.5 rounded-2xl text-center min-w-[115px] shadow-sm">
+            <span class="block text-[10px] uppercase tracking-wider opacity-80">Totale Nadia</span>
+            <span id="totalScoreNadia" class="font-display text-2xl font-bold">0</span>
+            <span class="text-xs"> pt</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dettaglio punteggi per categoria -->
+      <div id="tournamentBreakdown" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></div>
+      <p class="text-xs text-fiordo/60 italic">
+        Tutti i voti a stelle (1–5), i punti missione, i bonus sosia (+10 / +50 pt) e le note di gioco compilati nelle singole giornate vengono sommati automaticamente qui e salvati sul dispositivo.
+      </p>
+    </div>
+
+    <!-- Album dei 14 Timbri Illustrati -->
+    <div class="mt-10 bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 border border-glacier/15 shadow-crystal max-w-4xl mx-auto text-left">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-glacier/10">
+        <div>
+          <h4 class="font-display text-xl font-bold text-fiordo">Album dei Timbri della Spedizione</h4>
+          <p class="text-xs text-fiordo/70 mt-0.5">Ogni casella resta vuota finché non spunti il timbro di fine giornata nella scheda della tappa corrispondente.</p>
+        </div>
+        <span id="stampsCounterBadge" class="text-xs font-mono font-bold bg-frost text-glacier px-3 py-1.5 rounded-xl border border-glacier/15">
+          0 / 14 Timbri Raccolti
+        </span>
+      </div>
+      <div id="passportStampsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3"></div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-4 justify-center no-print">
+      <button onclick="window.print()" class="border-2 border-glacier text-glacier px-7 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-white transition shadow-sm">
+        Salva / Stampa Diario Completo
+      </button>
+      <a href="#copertina" class="bg-glacier text-white px-7 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-fiordo transition shadow-ice">
+        Torna in Cima
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-fiordo text-white/80 py-8 text-center text-xs border-t border-glacier/30">
+  <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+    <p class="font-display text-base font-semibold text-white">Grande Nord Canadese · Paolo Boggio & Nadia Provenza</p>
+    <p class="text-white/60">Torino · Dublino · Toronto · Niagara · Montréal · Québec City · Saguenay · Lac Saint-Jean · Jacques-Cartier · Wendake · Parigi</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   1. DISEGNI VETTORIALI PERSONALIZZATI PER I 14 TIMBRI (ALBUM DI FIGURINE)
+   ========================================================================== */
+const STAMP_ARTWORKS = {
+  1: {
+    label: "27 Dic · Dublino",
+    sub: "Volo & Scalo Irlanda",
+    color: "#2E5B44",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/><path d="M14 36 L30 28 L34 16 L38 28 L50 32 L38 35 L34 46 L30 35 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 46 C26 42, 38 42, 42 46" fill="none" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  2: {
+    label: "28 Dic · Toronto",
+    sub: "CN Tower & Skyline",
+    color: "#2C5B75",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><line x1="32" y1="8" x2="32" y2="54" stroke="currentColor" stroke-width="2.2"/><ellipse cx="32" cy="22" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 54 L29 25 L35 25 L38 54" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="40" width="7" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="41" y="36" width="7" height="18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`
+  },
+  3: {
+    label: "29 Dic · Niagara",
+    sub: "Cascate & Fuochi",
+    color: "#1E6B8C",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 24 Q24 20 32 24 T48 24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 24 L18 46 M26 24 L25 48 M32 24 L32 48 M38 24 L39 48 M44 24 L46 46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 48 Q23 44 32 48 T50 48" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M32 10 L32 16 M26 12 L29 17 M38 12 L35 17" stroke="#DF9B42" stroke-width="2" stroke-linecap="round"/></svg>`
+  },
+  4: {
+    label: "30 Dic · Mont-Royal",
+    sub: "VIA Rail & Plateau",
+    color: "#C86D3B",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 44 L26 24 L36 35 L44 26 L52 44 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="36" y1="14" x2="36" y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="32" y1="17" x2="40" y2="17" stroke="currentColor" stroke-width="2.2"/><path d="M12 48 H52" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  5: {
+    label: "31 Dic · Montréal",
+    sub: "Grande Roue & Capodanno",
+    color: "#2C5B75",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="30" r="16" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2"/><line x1="32" y1="14" x2="32" y2="46" stroke="currentColor" stroke-width="1.3"/><line x1="16" y1="30" x2="48" y2="30" stroke="currentColor" stroke-width="1.3"/><line x1="21" y1="19" x2="43" y2="41" stroke="currentColor" stroke-width="1.3"/><line x1="43" y1="19" x2="21" y2="41" stroke="currentColor" stroke-width="1.3"/><path d="M22 52 L32 30 L42 52" fill="none" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  6: {
+    label: "1 Gen · Québec City",
+    sub: "Château Frontenac",
+    color: "#163344",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 48 V28 L23 20 L28 28 V48" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M28 48 V22 L34 12 L40 22 V48" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 48 V31 L44 24 L48 31 V48" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="14" y1="48" x2="50" y2="48" stroke="currentColor" stroke-width="2.2"/></svg>`
+  },
+  7: {
+    label: "2 Gen · Montmorency",
+    sub: "Pain de Sucre & Slitta",
+    color: "#2C5B75",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 18 H30 L32 46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 18 L27 46" stroke="currentColor" stroke-width="1.8"/><path d="M30 48 L39 33 L48 48 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="14" y1="48" x2="50" y2="48" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  8: {
+    label: "3 Gen · San Lorenzo",
+    sub: "Traghetto tra i Ghiacci",
+    color: "#1E6B8C",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 38 L20 44 H44 L48 38 Z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="23" y="29" width="18" height="9" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="28" y1="22" x2="28" y2="29" stroke="currentColor" stroke-width="2.2"/><path d="M13 48 L21 46 L29 49 L38 46 L51 48" fill="none" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  9: {
+    label: "4 Gen · Valcartier",
+    sub: "Hôtel de Glace & SUV",
+    color: "#2C5B75",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 46 V32 C16 22, 48 22, 48 32 V46 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 46 V36 C26 31, 38 31, 38 36 V46" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M32 12 V20 M28 16 H36" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  10: {
+    label: "5 Gen · Mashteuiatsh",
+    sub: "Cultura Ilnu & Lac St-Jean",
+    color: "#C86D3B",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 14 L18 44 H46 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="28" y1="10" x2="36" y2="20" stroke="currentColor" stroke-width="1.8"/><line x1="36" y1="10" x2="28" y2="20" stroke="currentColor" stroke-width="1.8"/><path d="M14 48 H50" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  11: {
+    label: "6 Gen · La Baie",
+    sub: "Casetta Pêche Blanche",
+    color: "#2C5B75",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="20,30 32,19 44,30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="15" fill="none" stroke="currentColor" stroke-width="2"/><rect x="26" y="34" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="38" y1="16" x2="38" y2="23" stroke="currentColor" stroke-width="2"/><line x1="12" y1="45" x2="52" y2="45" stroke="currentColor" stroke-width="2.2"/><path d="M28 49 Q32 52 36 49" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`
+  },
+  12: {
+    label: "7 Gen · Jacques-Cartier",
+    sub: "Ciaspole nella Taiga",
+    color: "#2E5B44",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="25" cy="28" rx="6" ry="12" transform="rotate(-12 25 28)" fill="none" stroke="currentColor" stroke-width="2"/><line x1="25" y1="40" x2="27" y2="48" stroke="currentColor" stroke-width="2"/><ellipse cx="39" cy="32" rx="6" ry="12" transform="rotate(12 39 32)" fill="none" stroke="currentColor" stroke-width="2"/><line x1="39" y1="44" x2="37" y2="51" stroke="currentColor" stroke-width="2"/></svg>`
+  },
+  13: {
+    label: "8 Gen · Wendake",
+    sub: "Maison Longue & Volo YQB",
+    color: "#C86D3B",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 46 C26 32, 34 22, 44 16 C40 28, 34 38, 22 46 Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="22" y1="46" x2="41" y2="20" stroke="currentColor" stroke-width="1.6"/><path d="M16 24 L26 21 L29 14 L32 21 L38 23" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`
+  },
+  14: {
+    label: "9 Gen · Parigi & Torino",
+    sub: "Frecciarossa & Rientro",
+    color: "#163344",
+    svg: `<svg viewBox="0 0 64 64" class="w-12 h-12 mx-auto"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 40 H44 C50 40, 52 36, 46 32 L36 28 H14 Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="45" x2="52" y2="45" stroke="currentColor" stroke-width="2.2"/><path d="M22 14 L20 23 M26 14 L28 23 M20 19 H28" stroke="currentColor" stroke-width="1.8"/></svg>`
+  }
+};
+
+/* ==========================================================================
+   2. REGOLE E CONTENUTI DEL GRANDE TORNEO CANADESE (PER GIORNATA)
+   ========================================================================== */
+const DAILY_GAMES = {
+  1: [
+    { id: "g1_loc_dub", category: "Locandieri", title: "Crowne Plaza Dublin Airport (Notte 1)", desc: "Voto da 1 a 5 sulle 5 categorie fisse (Calorifero d'Oro, Nuvola Morbida, Specchio Pulito, Cera di Benvenuto, Cartolina Finestra) + Categoria Speciale: Anti-Jetlag.", type: "stars", maxStars: 5, notePlaceholder: "Dettaglio voti e impressioni pre-volo..." },
+    { id: "g1_ris_dub", category: "Ristoratori", title: "Cena Pre-Volo (Nando's / Hotel)", desc: "Voto da 1 a 5 (Fiamma Alta, Cuore Caldo, Orologio Svizzero, Portafoglio Felice + Indice Peri-Peri).", type: "stars", maxStars: 5, notePlaceholder: "Livello piccantezza Peri-Peri scelto..." },
+    { id: "g1_att_1", category: "Giochi d'Attesa", title: "La Valigia Immaginaria del Freddo", desc: "Al gate o in hotel: a turno aggiungete un oggetto reale o assurdo per affrontare l'inverno canadese, ripetendo tutta la lista dall'inizio. Chi sbaglia cede il punto!", type: "points", notePlaceholder: "Oggetto più assurdo inserito nella lista..." },
+    { id: "g1_cop_spec1", category: "Prima e Dopo", title: "Foto Specchio Andata (Imbarco Torino/Dublino)", desc: "Scattate la foto posa ufficiale di partenza da replicare identica l'8 gennaio all'imbarco di Québec YQB (1 pt a foto valida).", type: "points", notePlaceholder: "Descrizione posa scelta..." }
+  ],
+  2: [
+    { id: "g2_loc_tor", category: "Locandieri", title: "The Clarence Park Hostel (Toronto)", desc: "Voto da 1 a 5 sulle 5 categorie fisse + Categoria Speciale: Sopravvivenza in Centro.", type: "stars", maxStars: 5, notePlaceholder: "Voti singoli e nota su spazi comuni..." },
+    { id: "g2_ris_peameal", category: "Ristoratori", title: "Peameal Bacon Sandwich (Toronto)", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Morso Canadese #1.", type: "stars", maxStars: 5, notePlaceholder: "Dove l'avete mangiato e giudizio..." },
+    { id: "g2_ris_lobster", category: "Ristoratori", title: "Market Street Catch (Lobster Roll)", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Profumo d'Oceano.", type: "stars", maxStars: 5, notePlaceholder: "Quanto ricordava l'Atlantico..." },
+    { id: "g2_esp_pocket", category: "Esploratori", title: "Pocket Planet Canada — Caccia al Mini-Mondo", desc: "3 scelte obbligatorie (Più bello, Meno riuscito, Più strambo) + Caccia a bandiere canadesi, foglie d'acero e scene divertenti in miniatura.", type: "points", notePlaceholder: "La scena in miniatura più bizzarra trovata..." },
+    { id: "g2_vag_tor", category: "Vagabondi & Sosia", title: "Toronto Street & Distillery District", desc: "Caccia al bicchiere caffè più grande, look da ufficio polare, angolo più romantico del Distillery District e Bonus Sosia (+10 pt famoso / +50 pt sosia di Paolo o Nadia).", type: "points", notePlaceholder: "Avvistamenti e sosia scovati..." }
+  ],
+  3: [
+    { id: "g3_esp_niag", category: "Esploratori", title: "Niagara Parks Power Station + Tunnel", desc: "3 scelte obbligatorie + Caccia all'Ingegnere: 3 ingranaggi, 3 tubi/manometri, 3 scritte tecniche e lo scorcio più vicino al ruggito dell'acqua.", type: "points", notePlaceholder: "Dettaglio tecnico più scenografico..." },
+    { id: "g3_vag_niag", category: "Vagabondi", title: "Niagara Parkway & Table Rock", desc: "Caccia all'impermeabile/cappuccio più improvvisato, la scultura di ghiaccio più bizzarra creata dagli spruzzi e il turista più temerario.", type: "points", notePlaceholder: "Descrizione scultura di ghiaccio..." },
+    { id: "g3_ris_niag", category: "Ristoratori", title: "Cena / Pausa Calda a Niagara", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Velocità da Pit-Stop (in tempo per i fuochi delle 20:00!).", type: "stars", maxStars: 5, notePlaceholder: "Scelta Versione A (sacco) o B (locale)..." },
+    { id: "g3_cop_niag", category: "Giochi di Coppia", title: "Cartolina Horseshoe Falls & Paparazzi Segreti", desc: "Foto di coppia con la nuvola d'acqua alle spalle + max 1 scatto rubato all'altro (buffo, sognante o romantico).", type: "points", notePlaceholder: "Titolo dello scatto rubato..." }
+  ],
+  4: [
+    { id: "g4_att_via62", category: "Giochi d'Attesa", title: "Treno VIA Rail #62 — Bingo del Finestrino & Osservatore", desc: "Bingo: 1) spazzaneve/mucchio gigante, 2) casa isolata nel bosco, 3) lago ghiacciato, 4) cartello curioso. Più 'L'Osservatore Silenzioso' su un passeggero.", type: "points", notePlaceholder: "Storia segreta inventata per il vicino di carrozza..." },
+    { id: "g4_cop_capsula", category: "Prima e Dopo", title: "La Capsula delle Aspettative (Andata)", desc: "Registrate o scrivete qui 1 cosa che vi aspettate, 1 curiosità sul freddo e 1 desiderio. La rileggerete sul Frecciarossa il 9 gennaio!", type: "points", notePlaceholder: "Aspettative e paure/curiosità di Paolo e Nadia..." },
+    { id: "g4_loc_mtl", category: "Locandieri", title: "Manoir Sherbrooke (Montréal)", desc: "Voto da 1 a 5 sulle 5 categorie fisse + Categoria Speciale: Gradino con Carattere (scale e posizione nel Plateau).", type: "stars", maxStars: 5, notePlaceholder: "Quanti gradini avete contato..." },
+    { id: "g4_ris_mtl1", category: "Ristoratori", title: "La Poutinerie / Ô'Brochettes & Chez Miller", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Carburante da Sera (scricchiolio dei cheese curds e clima pub).", type: "stars", maxStars: 5, notePlaceholder: "Quanto scricchiolava il formaggio..." },
+    { id: "g4_vag_mtl", category: "Vagabondi", title: "Mont-Royal, Plateau & Esplanade Tranquille", desc: "Scala esterna più scenografica del Plateau, cane meglio vestito per la neve, gatto alla finestra e pattinatore con più stile.", type: "points", notePlaceholder: "Avvistamenti nel Plateau..." }
+  ],
+  5: [
+    { id: "g5_ris_bagel", category: "Ristoratori", title: "Bagel di Montréal & Pranzo RÉSO / Smoked Meat", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Scorta Furba (forno a legna e morbidezza).", type: "stars", maxStars: 5, notePlaceholder: "St-Viateur vs Fairmount / gusto scelto..." },
+    { id: "g5_esp_nd", category: "Esploratori", title: "Basilica di Notre-Dame — Caccia alla Luce Blu", desc: "3 scelte obbligatorie + chi individua più sfumature di blu, stelle dorate e intagli nel legno.", type: "points", notePlaceholder: "Dettaglio dorato o intaglio preferito..." },
+    { id: "g5_ris_nye", category: "Ristoratori", title: "Cenone di Capodanno: 3 Brasseurs Saint-Paul", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Brindisi di Fine Anno.", type: "stars", maxStars: 5, notePlaceholder: "Birra e piatto della vigilia..." },
+    { id: "g5_cop_nye", category: "Giochi di Coppia", title: "Cartoline La Grande Roue & Grand Minuit", desc: "Foto di coppia sulla ruota panoramica e al conto alla rovescia sul Jacques Cartier Pier + Domanda Lampo: che sapore aveva il 2026?", type: "points", notePlaceholder: "Risposta alla domanda lampo di fine anno..." }
+  ],
+  6: [
+    { id: "g6_att_via22", category: "Giochi d'Attesa", title: "Treno VIA Rail #22 — Top 3 Lampo di Montréal", desc: "In 10 secondi a testa: 1) momento più bello a Montréal, 2) imprevisto meglio gestito, 3) risata più grande.", type: "points", notePlaceholder: "La risata più grande di Montréal..." },
+    { id: "g6_loc_qc", category: "Locandieri", title: "Hôtel AtypiQ (Québec City)", desc: "Voto da 1 a 5 sulle 5 categorie fisse + Categoria Speciale: Casa nella Roccia (funzionalità camera e cucina condivisa).", type: "stars", maxStars: 5, notePlaceholder: "Giudizio sulla camera AtypiQ..." },
+    { id: "g6_vag_qc", category: "Vagabondi", title: "Haute-Ville & Petit-Champlain", desc: "Caccia al dettaglio più 'da fiaba/castello' tra Château Frontenac e vicoli innevati e al passante più agile sulle salite ghiacciate.", type: "points", notePlaceholder: "Angolo più fiabesco..." },
+    { id: "g6_ris_qc1", category: "Ristoratori", title: "Le Buffet de l'Antiquaire / Cucina Condivisa", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Cucina di Casa.", type: "stars", maxStars: 5, notePlaceholder: "Menu del 1° gennaio..." }
+  ],
+  7: [
+    { id: "g7_vag_mont", category: "Vagabondi", title: "Cascate di Montmorency & Piane di Abramo", desc: "Profilo migliore del cono di ghiaccio Pain de Sucre e il 'campione di discesa' più buffo o acrobatico sulle colline delle Piane.", type: "points", notePlaceholder: "Altezza stimata del Pain de Sucre..." },
+    { id: "g7_cop_neve", category: "Giochi di Coppia", title: "Azione sulla Neve: Paletta & Pattini", desc: "Foto/video in discesa con la paletta alle Piane di Abramo + foto pattinaggio a Place D'Youville + 'Sexy-Mica-Tanto' in tutina termica!", type: "points", notePlaceholder: "Chi è andato più veloce con la paletta..." },
+    { id: "g7_att_lampo", category: "Giochi d'Attesa", title: "Domanda Lampo Sensoriale", desc: "Rispondete al volo: 'Se questo luogo avesse un rumore o una musica in testa in questo esatto minuto, quale sarebbe?'", type: "points", notePlaceholder: "Colonna sonora scelta da Paolo e Nadia..." }
+  ],
+  8: [
+    { id: "g8_cop_ferry", category: "Giochi di Coppia", title: "Traghetto sul San Lorenzo & Terrasse Dufferin", desc: "Foto di coppia tra i ghiacci galleggianti verso Lévis con lo Château Frontenac sullo sfondo + eventuale scivolo Au 1884.", type: "points", notePlaceholder: "Sensazione in mezzo ai lastroni di ghiaccio..." },
+    { id: "g8_vag_remp", category: "Vagabondi & Sosia", title: "Rue des Remparts & Rue Saint-Jean", desc: "Dettaglio storico più curioso sui bastioni + caccia ai sosia tra i negozi di Rue Saint-Jean (+10 pt / +50 pt).", type: "points", notePlaceholder: "Avvistamenti sui bastioni..." },
+    { id: "g8_ris_buche", category: "Ristoratori", title: "Cena Tradizionale a La Bûche", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Tradizione al Quadrato (folklore boscaiolo e pouding chômeur).", type: "stars", maxStars: 5, notePlaceholder: "Piatto più tipico ordinato..." }
+  ],
+  9: [
+    { id: "g9_cop_glace", category: "Giochi di Coppia", title: "Cartolina dentro l'Hôtel de Glace", desc: "Scatto di coppia tra le sculture di ghiaccio e neve a Saint-Gabriel-de-Valcartier prima di imboccare la Route 175 Nord.", type: "points", notePlaceholder: "Tema delle sculture di ghiaccio di quest'anno..." },
+    { id: "g9_att_175", category: "Giochi d'Attesa", title: "Traversata Réserve des Laurentides (Route 175)", desc: "Avvistamento wildlife e alberi carichi di neve nella foresta boreale + sosta Halte routière L'Étape.", type: "points", notePlaceholder: "Condizioni strada e panorami..." },
+    { id: "g9_loc_sag", category: "Locandieri", title: "Gîte du Haut des Arbres (Saguenay)", desc: "Voto da 1 a 5 sulle 5 categorie fisse + Categoria Speciale: Richiamo del Nord (vista, quiete boreale e calore domestico).", type: "stars", maxStars: 5, notePlaceholder: "Prima impressione dal Grande Nord..." }
+  ],
+  10: [
+    { id: "g10_esp_ilnu", category: "Esploratori", title: "Musée ilnu de Mashteuiatsh — Caccia alle Radici", desc: "3 scelte obbligatorie + chi trova più parole in lingua innu-aimun e riferimenti concreti a caccia, pesca, canoe o stagioni.", type: "points", notePlaceholder: "Parola innu-aimun imparata..." },
+    { id: "g10_vag_lsj", category: "Vagabondi", title: "Sponde Ghiacciate del Lac Saint-Jean", desc: "Caccia al 'Bianco Assoluto' (dove cielo e lago ghiacciato si fondono) e al punto più silenzioso tra Mashteuiatsh e Roberval.", type: "points", notePlaceholder: "Dove avete scattato il Bianco Assoluto..." },
+    { id: "g10_ris_tour", category: "Ristoratori", title: "Cena Tipica: Tourtière & Tarte aux Bleuets", desc: "Voto da 1 a 5 sulla cena con specialità del Lac-Saint-Jean + Categoria Speciale: Spirito del Fiordo.", type: "stars", maxStars: 5, notePlaceholder: "Giudizio sulla vera Tourtière du Lac..." }
+  ],
+  11: [
+    { id: "g11_esp_pulp", category: "Esploratori", title: "La Pulperie de Chicoutimi — Barbiere Visionario", desc: "3 scelte obbligatorie + caccia alle tracce della cartiera Dubuc e ai dettagli buffi/surreali nei dipinti di Arthur Villeneuve.", type: "points", notePlaceholder: "Dettaglio più surreale di Villeneuve..." },
+    { id: "g11_vag_baie", category: "Vagabondi & Coppia", title: "La Baie: Villaggio della Pêche Blanche", desc: "Foto di coppia davanti alle casette colorate sul ghiaccio della Baie des Ha! Ha! + sfida per la cabane più originale.", type: "points", notePlaceholder: "Colore e stile della cabane preferita..." },
+    { id: "g11_ris_fiordo", category: "Ristoratori", title: "Fromagerie Boivin & Cena dei Fiordi", desc: "Voto da 1 a 5 (Lucerne / Pavillon Noir / La Voie Maltée + Fromagerie Boivin) + Categoria Speciale: Spirito del Fiordo.", type: "stars", maxStars: 5, notePlaceholder: "Formaggi Boivin e birra artigianale..." }
+  ],
+  12: [
+    { id: "g12_vag_jc", category: "Vagabondi & Coppia", title: "Ciaspolata al Parc national de la Jacques-Cartier", desc: "Foto con le ciaspole nella valle glaciale + caccia all'orma animale più nitida nella neve e all'albero più carico di neve.", type: "points", notePlaceholder: "Che tracce di animali avete riconosciuto..." },
+    { id: "g12_loc_korr", category: "Locandieri", title: "Auberge des Korrigans (Stoneham)", desc: "Voto da 1 a 5 sulle 5 categorie fisse + Categoria Speciale: Riparo da Ciaspola.", type: "stars", maxStars: 5, notePlaceholder: "Calore dopo la valle glaciale..." },
+    { id: "g12_ris_souche", category: "Ristoratori", title: "Microbrasserie La Souche Stoneham", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Dopo-Fatica.", type: "stars", maxStars: 5, notePlaceholder: "Birra artigianale scelta a Stoneham..." }
+  ],
+  13: [
+    { id: "g13_esp_wend", category: "Esploratori", title: "Musée Huron-Wendat & Maison Longue", desc: "3 scelte obbligatorie + caccia ai materiali naturali (corteccia, perline, cuoio) e ai dettagli della vita comune nella maison longue Ekionkiestha'.", type: "points", notePlaceholder: "Dettaglio artigianale più bello..." },
+    { id: "g13_ris_piolet", category: "Ristoratori", title: "Pranzo d'Addio: Le Piolet - Loretteville", desc: "Voto da 1 a 5 sulle 4 categorie fisse + Categoria Speciale: Ultimo Brindisi.", type: "stars", maxStars: 5, notePlaceholder: "Ultimo pranzo canadese..." },
+    { id: "g13_cop_spec2", category: "Prima e Dopo", title: "Foto Specchio Ritorno (Imbarco Québec YQB)", desc: "Replicate esatta la posa scattata all'andata a Torino/Dublino prima di salire sul volo Air Transat TS 116!", type: "points", notePlaceholder: "Confronto prima e dopo..." }
+  ],
+  14: [
+    { id: "g14_vag_par", category: "Vagabondi & Ristoratori", title: "Les Halles & Boulangerie Parigina", desc: "Caccia al passante più chic di Parigi e alla vetrina più irresistibile + voto da 1 a 5 alla Boulangerie (Croccantezza Parigina).", type: "stars", maxStars: 5, notePlaceholder: "Cosa avete preso per il Frecciarossa..." },
+    { id: "g14_cop_final", category: "Prima e Dopo", title: "Apertura Capsula delle Aspettative (Frecciarossa)", desc: "Rileggete la capsula del 30 dicembre: nominate cosa avete 'guadagnato' dal Canada e il momento che vi ha sorpreso di più!", type: "points", notePlaceholder: "Cosa ci portiamo a casa dal Grande Nord..." }
+  ]
+};
+
+/* ==========================================================================
+   3. DATI COMPLETISSIMI DEL VIAGGIO (14 TAPPE REALI DA ITINERARIO)
+   ========================================================================== */
+const ITINERARY_DATA = [
+  {
+    day: 1,
+    date: "Domenica 27 Dicembre 2026",
+    title: "Partenza da Torino & Scalo Strategico a Dublino",
+    base: "Crowne Plaza Dublin Airport (Northwood Park, Dublin 9 · Conf. #87178663)",
+    transitSummary: "Volo Ryanair FR3619 Torino (09:35) → Dublino (11:05) · Rif. WYL6VX | Trasferimento area aeroportuale",
+    logisticsBox: "Documenti Canada: eTA approvati e collegati ai passaporti (Paolo YD2753762 / eTA J538841072 · Nadia YC3698085 / eTA J538439790). Check-in hotel dalle 16:00.",
+    stops: [
+      {
+        time: "09:35 – 11:05",
+        type: "transport",
+        title: "Decollo da Torino Caselle (TRN) e Atterraggio a Dublino (DUB)",
+        transit: "Ryanair FR3619 (WYL6VX) · Paolo: stiva 23kg + 2 cabina | Nadia: 2 cabina",
+        desc: "Primo balzo europeo verso nord-ovest. Dopo l'atterraggio a Dublino alle 11:05 e il ritiro del bagaglio da stiva, breve trasferimento verso Northwood Park (Dublin 9) per raggiungere il Crowne Plaza Dublin Airport.",
+        focus: {
+          storico: "Dublino (Baile Átha Cliath, 'città del guado dei graticci') nasce come emporio vichingo alla foce del fiume Liffey nel IX secolo, prima di diventare roccaforte normanna e seconda città dell'Impero britannico. L'area di Santry e Northwood a nord dell'aeroporto conserva parchi storici settecenteschi e offre una cerniera silenziosa ideale prima di attraversare l'Atlantico.",
+          letterario: "Città della Letteratura UNESCO, Dublino ha dato i natali a James Joyce, Samuel Beckett, Oscar Wilde e W.B. Yeats. Anche in una sosta tecnica invernale si respira quell'umorismo sottile e quell'arte del racconto quotidiano che gli irlandesi chiamano 'craic'.",
+          cinematografico: "Dal realismo musicale di 'Once' di John Carney alle atmosfere di 'The Commitments', Dublino sul grande schermo è fatta di cieli bassi, vento atlantico e calore umano rifugiato nei locali."
+        }
+      },
+      {
+        time: "12:00 – 18:30",
+        type: "sight",
+        title: "Decompressione & Pomeriggio Rilassante a Northwood Park",
+        transit: "Check-in Crowne Plaza dalle 16:00 (deposito bagagli anticipato in reception)",
+        desc: "Pomeriggio calibrato per risparmiare energie e arrivare riposati al volo intercontinentale del mattino seguente: passeggiata leggera nel parco adiacente all'hotel o relax in camera.",
+        focus: {
+          storico: "La scelta di spezzare il viaggio con una notte a Dublino consente di affrontare il volo transatlantico del mattino successivo con orari diurni comodi e controlli pre-clearance/imbarchi ben organizzati."
+        }
+      },
+      {
+        time: "19:00 – 21:30",
+        type: "food",
+        title: "Cena Pre-Volo & Preparazione Mattina Seguente",
+        transit: "In hotel (delivery/ristorante) oppure Nando's all'Omni Park Shopping Centre",
+        desc: "Cena calda e riposo anticipato: la mattina del 28 dicembre il volo Air Canada AC 801 decolla dal Terminal 1 alle 09:00 (pasto e spuntino inclusi a bordo).",
+        cibo: "Se optate per Nando's all'Omni Park, celebre per il pollo grigliato marinato al peperoncino africano 'peri-peri', dosate con prudenza il grado di piccantezza prima della notte pre-volo."
+      }
+    ]
+  },
+  {
+    day: 2,
+    date: "Lunedì 28 Dicembre 2026",
+    title: "Atterraggio a Toronto, Pocket Planet & Serata al St. Lawrence Market",
+    base: "The Clarence Park Hostel (7 Clarence Square · Conf. #649NPUZCBG · Saldo 172,48 CAD)",
+    transitSummary: "Volo Air Canada AC 801 DUB (09:00) → YYZ (11:10) | Treno UP Express (25 min) → Union Station",
+    logisticsBox: "Biglietti Pocket Planet Canada (10 Dundas St E · Rif. 158781669, ingresso Flex). Spesa alimentare pomeridiana a Toronto per colazioni e pranzi al sacco del 29 e 30 dicembre.",
+    stops: [
+      {
+        time: "09:00 – 13:15",
+        type: "transport",
+        title: "Traversata Atlantica & UP Express fino a Clarence Square",
+        transit: "AC 801 (Paolo: 22PLQO stiva 23kg | Nadia: 22QQZS cabina) + UP Express",
+        desc: "Atterraggio a Toronto-Pearson (YYZ) Terminal 1 alle 11:10. Superate dogana e ritiro bagaglio, il treno UP Express porta in 25 minuti a Union Station, a 10 minuti a piedi da 7 Clarence Square (arrivo stimato 12:45–13:30).",
+        focus: {
+          storico: "Fondata nel 1793 come Town of York sul territorio ancestrale dei Mississaugas of the Credit e ribattezzata Toronto nel 1834, è oggi una delle metropoli più multiculturali del pianeta, dove oltre metà degli abitanti è nata fuori dal Canada.",
+          letterario: "Nel romanzo 'In the Skin of a Lion' (Nel labirinto delle ombre), Michael Ondaatje racconta l'epopea degli immigrati che costruirono ponti, gallerie e quartieri della Toronto novecentesca sfidando il gelo dell'Ontario."
+        }
+      },
+      {
+        time: "13:15 – 17:15",
+        type: "sight",
+        title: "Anello Urbano: Graffiti Alley, Nathan Phillips Square & Pocket Planet",
+        transit: "A piedi tra Entertainment District, Rush Lane, Queen St W e Yonge-Dundas Square",
+        desc: "Versione A (deposito bagagli subito): pranzo rapido con Peameal Bacon Sandwich, giro tra CN Tower, Graffiti Alley, Osgoode Hall e Nathan Phillips Square (scritta TORONTO e pista sul ghiaccio), poi 2 ore piene a Pocket Planet Canada (10 Dundas St E). Versione B1/B2 (check-in alle 15:00): pranzo comodo vicino all'ostello o sosta al coperto a The Well / PATH, check-in alle 15:00 e giro completo fino a Pocket Planet (16:30–18:30).",
+        focus: {
+          storico: "Clarence Square è uno dei parchi storici più antichi di Toronto, legato alle guarnigioni ottocentesche, mentre Osgoode Hall incarna l'eleganza neoclassica giudiziaria dell'Ontario.",
+          cinematografico: "Toronto è la celebre 'Hollywood North': tra Nathan Phillips Square e le vie di Downtown sono stati girati 'Scott Pilgrim vs. the World', 'The Shape of Water' e 'Good Will Hunting'."
+        }
+      },
+      {
+        time: "17:15 – 21:15",
+        type: "food",
+        title: "Luci del Distillery District & Lobster Roll al Market Street Catch",
+        transit: "Discesa lungo Yonge St → Old Town / Flatiron → Distillery District → 14 Market St",
+        desc: "Passeggiata tra l'iconico Gooderham (Flatiron) Building e i mattoni rossi vittoriani illuminati del Distillery Historic District. Cena al Market Street Catch (accanto al St. Lawrence Market, aperto fino alle 22:00) e rientro ad anello lungo Front St W davanti a Union Station e al Fairmont Royal York. Ricordate la spesa al supermercato per colazioni e pranzi al sacco del 29 e 30 dicembre.",
+        cibo: "Due classici imperdibili: a pranzo il 'Peameal Bacon Sandwich' (lonza di maiale marinata e rotolata nella farina di mais gialla, simbolo gastronomico di Toronto); a cena il 'Lobster Roll' burroso del Market Street Catch."
+      }
+    ]
+  },
+  {
+    day: 3,
+    date: "Martedì 29 Dicembre 2026",
+    title: "Escursione alle Cascate del Niagara & Winter Festival of Lights",
+    base: "The Clarence Park Hostel (Toronto · Notte 2/2 · Check-out 30 dic entro le 11:00)",
+    transitSummary: "GO Train LW (08:47) → Burlington → Bus GO 12B (10:58 Niagara) | Ritorno Bus 21:31 → Union Station (00:15)",
+    logisticsBox: "Titoli confermati: Ordine #189455689 (2x GO Niagara Train + 24h WEGO Bus) e Ordine #189456127 (Niagara Parks Power Station + Tunnel). Spesa a Niagara per il pranzo al sacco del treno VIA 62 del 30 dicembre!",
+    stops: [
+      {
+        time: "08:47 – 14:30",
+        type: "transport",
+        title: "Arrivo a Niagara Falls & Passeggiata lungo la Cataratta Ghiacciata",
+        transit: "Uscita ostello 08:15 · Treno GO 08:47 + Bus 12B · Attivazione WEGO Bus alle 11:00",
+        desc: "Arrivo al Niagara Falls Bus Terminal alle 10:58 e attivazione del pass 24h WEGO Bus (linee Red/Blue). Camminata lungo il Niagara Parkway da Queen Victoria Park a Table Rock per ammirare Horseshoe Falls, American Falls e Bridal Veil Falls incrostate di ghiaccio. Pranzo al sacco panoramico (o negli spazi coperti del Table Rock Centre).",
+        focus: {
+          storico: "Formatesi circa 12.000 anni fa al ritiro dei ghiacciai lungo la Niagara Escarpment, le cascate divennero nell'Ottocento teatro di imprese di funamboli come Charles Blondin e laboratorio mondiale dell'energia idroelettrica.",
+          letterario: "Charles Dickens le visitò nell'inverno del 1842 annotando nelle 'American Notes' come l'abisso d'acqua incorniciato dal ghiaccio sembrasse il respiro primordiale del mondo.",
+          cinematografico: "Dal classico noir 'Niagara' (1953) con Marilyn Monroe alle sequenze invernali di 'Superman II', la nube atomizzata congelata regala un paesaggio irreale."
+        }
+      },
+      {
+        time: "14:30 – 17:00",
+        type: "sight",
+        title: "Niagara Parks Power Station + Tunnel Sotterraneo",
+        transit: "Ingresso con Ordine #189456127 (chiusura turno diurno ore 17:00)",
+        desc: "Due ore e mezza dedicate alla storica centrale idroelettrica d'inizio Novecento: sala delle turbine, installazioni interattive e discesa in ascensore nel tunnel di 670 metri fino alla piattaforma panoramica proprio ai piedi delle Horseshoe Falls.",
+        focus: {
+          storico: "Inaugurata nel 1905 come Canadian Niagara Power Company, questa centrale pionieristica sfruttò la caduta del fiume Niagara per generare energia su scala industriale grazie alle tecnologie a corrente alternata."
+        }
+      },
+      {
+        time: "17:00 – 00:15",
+        type: "food",
+        title: "Winter Festival of Lights, Fuochi delle 20:00 & Rientro a Toronto",
+        transit: "WEGO Bus + Bus GO 12 alle 21:31 → Burlington → Treno GO LW (arrivo Union 00:15)",
+        desc: "Esplorazione delle installazioni luminose lungo Queen Victoria Park e Dufferin Islands. Versione A: pausa al caldo verso le 18:15 con bevanda calda e cena al sacco. Versione B: cena veloce al caldo alle 19:00 tra Clifton Hill e Victoria Ave con uscita tassativa alle 19:45. Alle 20:00 fuochi d'artificio sulle cascate; rientro al terminal entro le 21:10 dopo aver acquistato in un market di Niagara il pranzo al sacco per il treno del 30 dicembre.",
+        cibo: "La penisola del Niagara è patria del celebre 'Icewine' VQA, ottenuto da uve lasciate gelare naturalmente sulla vite. In questa serata dal ritmo serrato privilegiate bevande calde e piatti rapidi per non perdere il bus delle 21:31."
+      }
+    ]
+  },
+  {
+    day: 4,
+    date: "Mercoledì 30 Dicembre 2026",
+    title: "Treno VIA Rail verso Montréal, Mont-Royal, Plateau & Serata Pub",
+    base: "Manoir Sherbrooke (157 Rue Sherbrooke Est · Conf. 6987.646.253 · PIN 2066 · Colazione inclusa)",
+    transitSummary: "Treno VIA Rail #62 Toronto Union (08:32) → Montréal Central Station (14:00) | Rif. MCZ3M2 (Carrozza 4, posti 5C-5D)",
+    logisticsBox: "Pranzo al sacco a bordo con quanto acquistato a Niagara. Check-in Manoir Sherbrooke dalle 16:00 (deposito bagagli anticipato confermato; piani superiori solo tramite scale). In serata acquisto acqua/snack per il treno del 1° gennaio.",
+    stops: [
+      {
+        time: "08:32 – 14:00",
+        type: "transport",
+        title: "Corridoio Ferroviario VIA Rail #62: Dall'Ontario al Québec",
+        transit: "540 km in treno panoramico (5h28) · Carrozza 4, posti 5C (Paolo) e 5D (Nadia)",
+        desc: "Partenza puntuale da Toronto Union Station alle 08:32. Cinque ore e mezza di viaggio rilassante tra campagne innevate, boschi di conifere e il passaggio linguistico dall'Ontario anglofono al Québec francofono, con pranzo al sacco a bordo.",
+        focus: {
+          storico: "Fondata nel 1642 come Ville-Marie da Maisonneuve e Jeanne Mance, Montréal è oggi la seconda metropoli francofona più grande al mondo dopo Parigi.",
+          letterario: "Hugh MacLennan, nel celebre romanzo 'Two Solitudes' (Due solitudini), raccontò l'incontro quotidiano tra l'anima francofona e quella anglofona proprio lungo l'asse ferroviario di Montréal."
+        }
+      },
+      {
+        time: "14:00 – 18:30",
+        type: "sight",
+        title: "Parc du Mont-Royal, Plateau & Esplanade Tranquille",
+        transit: "Deposito bagagli al Manoir Sherbrooke entro le 15:00 · Passeggiata e metro STM",
+        desc: "Salita sul Parc du Mont-Royal finché c'è luce, discesa tra le caratteristiche scale esterne in ferro battuto del Plateau Mont-Royal e arrivo nel Quartier des Spectacles all'Esplanade Tranquille per ammirare la pista sul ghiaccio e scaldarsi nel Pavillon Tranquille (Piano B in caso di vento forte: anticipare la sosta al caldo nel Pavillon).",
+        focus: {
+          storico: "Il Parc du Mont-Royal (1876) fu disegnato da Frederick Law Olmsted, lo stesso architetto paesaggista del Central Park di New York, per preservare la collina che dà il nome alla città.",
+          letterario: "Tra le strade del Plateau e del vicino Mile End sono nate le canzoni e le poesie di Leonard Cohen e i romanzi di Mordecai Richler."
+        }
+      },
+      {
+        time: "19:00 – 22:30",
+        type: "food",
+        title: "Poutine o Brochettes su Rue Saint-Denis & Pub Chez Miller",
+        transit: "A piedi lungo Rue Saint-Denis e Rue Atateken (~17 min)",
+        desc: "Cena calda scegliendo sul posto tra La Poutinerie – Smash Burger (3634 Rue Saint-Denis) oppure Ô'Brochettes (2018 Rue Saint-Denis, entrambi senza prenotazione). Dopocena al pub sportivo Chez Miller | L'ORIGINAL (1840 Rue Atateken). Prima del rientro, passaggio in un dépanneur per acqua e panino/snack del 1° gennaio.",
+        cibo: "La vera 'Poutine' québécoise: patatine fritte dorate, salsa gravy bollente e 'fromage en grains' freschissimo che deve scricchiolare sotto i denti ad ogni morso."
+      }
+    ]
+  },
+  {
+    day: 5,
+    date: "Giovedì 31 Dicembre 2026",
+    title: "RÉSO Sotterraneo, Bagel, Basilica, Grande Roue & Capodanno sul Fiume",
+    base: "Manoir Sherbrooke (Montréal · Notte 2/2 · Check-out 1° gennaio entro le 11:00)",
+    transitSummary: "Esplorazione urbana a piedi tra RÉSO, Vieux-Montréal e Old Port",
+    logisticsBox: "Cena prenotata alle 19:30 da 3 Brasseurs Saint-Paul (105 Rue Saint-Paul East · ID B117-5A3A-FA55-7D8A). Dalle 22:00 festa gratuita Grand Minuit al Jacques Cartier Pier.",
+    stops: [
+      {
+        time: "09:00 – 13:30",
+        type: "sight",
+        title: "La Città Sotterranea RÉSO & Spuntino con i Bagel di Montréal",
+        transit: "A piedi tra gallerie riscaldate RÉSO e Vieux-Montréal",
+        desc: "Colazione inclusa al Manoir Sherbrooke, poi immersione nel RÉSO, la rete pedonale sotterranea riscaldata di oltre 30 km. A metà mattina sosta per assaggiare i leggendari bagel di Montréal e pranzo leggero a scelta libera in vista del cenone.",
+        focus: {
+          storico: "Nato negli anni Sessanta attorno a Place Ville-Marie, il RÉSO consente a centinaia di migliaia di cittadini di muoversi tra metro, negozi e uffici al riparo dal gelo subartico.",
+          cibo: "Il bagel di Montréal (scuola St-Viateur o Fairmount) è più piccolo, denso e dolce di quello newyorkese: viene bollito in acqua mielata e cotto in forno a legna, perfetto con cream cheese o salmone affumicato. A pranzo optate per uno Smoked Meat Sandwich o una calda soupe aux pois."
+        }
+      },
+      {
+        time: "14:00 – 18:00",
+        type: "sight",
+        title: "Basilica di Notre-Dame, Old Port & La Grande Roue de Montréal",
+        transit: "A piedi nel cuore storico del Vieux-Montréal fino al porto",
+        desc: "Visita diurna alla Basilica di Notre-Dame (ultimo ingresso intorno alle 15:30–16:00), passeggiata verso la Clock Tower nell'Old Port e giro panoramico pomeridiano nelle cabine climatizzate de La Grande Roue de Montréal sopra il San Lorenzo ghiacciato.",
+        focus: {
+          storico: "Ricostruita in stile neogotico tra il 1824 e il 1829 da James O'Donnell, la Basilica di Notre-Dame lascia senza fiato per la sua volta blu oltremare punteggiata di stelle dorate.",
+          cinematografico: "Montréal vanta una delle scuole cinematografiche più vitali del Nord America, patria dei registi Denis Villeneuve e Xavier Dolan."
+        }
+      },
+      {
+        time: "19:30 – 00:45",
+        type: "food",
+        title: "Cenone ai 3 Brasseurs & Grand Minuit sul Jacques Cartier Pier",
+        transit: "105 Rue Saint-Paul East → 2 min a piedi fino al molo Jacques Cartier",
+        desc: "Alle 19:30 cena riservata presso 3 Brasseurs Saint-Paul (tariffa regolare in loco). Intorno alle 22:00 spostamento al vicinissimo Jacques Cartier Pier per i concerti e il conto alla rovescia di mezzanotte del Grand Minuit sul fiume (Piano B freddo estremo: limitare la sosta statica all'aperto agli ultimi 45–60 minuti prima della mezzanotte).",
+        cibo: "Brindisi di San Silvestro con birre artigianali brassate direttamente sul posto e piatti conviviali della tradizione franco-canadese."
+      }
+    ]
+  },
+  {
+    day: 6,
+    date: "Venerdì 1° Gennaio 2027",
+    title: "Treno VIA Rail verso Québec City & Passeggiata nella Haute-Ville",
+    base: "Hôtel AtypiQ (109 Rue Sainte-Anne · Chambre Leclerc · Conf. #649SSP3Y22 · Cauzione $150 CAD)",
+    transitSummary: "Treno VIA Rail #22 Montréal Central (08:36) → Québec Gare du Palais (11:47) · Rif. MCZ3M2 (Carrozza 3, posti 13C-13D)",
+    logisticsBox: "Check-in Hôtel AtypiQ dalle 16:00 (verificare subito l'uso della cucina condivisa; vietato alcol esterno nelle aree comuni). Spesa mirata in épicerie per eventuali cene in hotel e pranzi al sacco del 2, 3 e 4 gennaio.",
+    stops: [
+      {
+        time: "08:36 – 12:30",
+        type: "transport",
+        title: "Viaggio sul VIA Rail #22 fino alla Gare du Palais",
+        transit: "3h11 lungo la riva nord del San Lorenzo · Carrozza 3, posti 13C e 13D",
+        desc: "Partenza da Montréal alle 08:36 con pranzo al sacco portato da Montréal. Arrivo alle 11:47 alla scenografica Gare du Palais di Québec City. Versione A: salita a 109 Rue Sainte-Anne, consegna bagagli e controllo cucina condivisa. Versione B: sosta comoda nella sala d'attesa riscaldata della Gare du Palais o breve taxi (~10–12 CAD) fino alla lounge dell'hotel.",
+        focus: {
+          storico: "Fondata nel 1608 da Samuel de Champlain dove il fiume si restringe ('Kébec' in lingua algonchina), Québec City è la culla della francofonia nordamericana e l'unica città fortificata a nord del Messico.",
+          cinematografico: "La Gare du Palais, ispirata ai castelli della Loira, è l'ingresso scenografico perfetto nella capitale della Nuova Francia."
+        }
+      },
+      {
+        time: "13:15 – 17:30",
+        type: "sight",
+        title: "Château Frontenac, Terrasse Dufferin & Rue du Trésor",
+        transit: "Giro ad anello nella Haute-Ville (check-in ufficiale ore 16:00)",
+        desc: "Esplorazione della Città Alta avvolta nell'atmosfera ovattata del Jour de l'An: Place d'Armes, lo Château Frontenac, la passeggiata panoramica di Terrasse Dufferin sopra il fiume ghiacciato, la Basilique-Cathédrale Notre-Dame de Québec e il vicolo degli artisti Rue du Trésor.",
+        focus: {
+          storico: "Lo Château Frontenac, inaugurato nel 1893 dalla Canadian Pacific Railway, domina il promontorio di Cap Diamant ed è celebre come l'hotel più fotografato al mondo.",
+          letterario: "Willa Cather ambientò qui il romanzo 'Shadows on the Rock' (Ombre sulla roccia), ritraendo la vita quotidiana dei coloni arroccati sulla fortezza."
+        }
+      },
+      {
+        time: "17:30 – 21:00",
+        type: "food",
+        title: "Discesa al Petit-Champlain & Prima Cena a Québec City",
+        transit: "Haute-Ville → Quartier Petit-Champlain e Place Royale",
+        desc: "Passeggiata serale tra le luci natalizie del Petit-Champlain e di Place Royale. Cena preparata nella cucina condivisa dell'Hôtel AtypiQ (con spesa su Rue Saint-Jean) oppure tentativo da Le Buffet de l'Antiquaire (95 Rue Saint-Paul, non prenotabile).",
+        cibo: "Primi assaggi della cucina tradizionale québécoise: tourtière (torta salata di carne speziata), cipaille o una fumante soupe aux gourganes."
+      }
+    ]
+  },
+  {
+    day: 7,
+    date: "Sabato 2 Gennaio 2027",
+    title: "Cascate di Montmorency in Bus & Neve alle Piane di Abramo",
+    base: "Hôtel AtypiQ (Québec City · Notte 2/3)",
+    transitSummary: "Bus locale RTC 800 A/R da Boulevard Jean-Lesage a T.C.-Montmorency (~55 min a tratta, corse ogni 15 min)",
+    logisticsBox: "Biglietti Sépaq già acquistati: Prenotazione 42109830 (ticket P34848330911283667150 e P34848330911283667151). Nota RTC: pagamento a bordo con monete esatte o app RTC Nomade paiement.",
+    stops: [
+      {
+        time: "09:35 – 13:15",
+        type: "sight",
+        title: "Parc de la Chute-Montmorency & il Cono 'Pain de Sucre'",
+        transit: "Camminata 13 min → Bus RTC 800 (09:49 o 10:04) → Validazione pass Sépaq",
+        desc: "Raggiungimento in autonomia delle Cascate di Montmorency: con i loro 83 metri di salto superano di 30 metri quelle del Niagara. Passeggiata di 1h30 tra i belvedere sul San Lorenzo ghiacciato e l'imponente cono di ghiaccio ('pain de sucre') creato alla base dagli spruzzi congelati. Rientro in bus 800 verso le 12:11/12:26 e pranzo al sacco al caldo.",
+        focus: {
+          storico: "Le alture intorno alla cascata furono teatro nel luglio 1759 di un duro scontro tra le truppe francesi del generale Montcalm e l'armata britannica del generale Wolfe.",
+          letterario: "Nell'Ottocento gli abitanti di Québec organizzavano audaci discese in slitta lungo i pendii ghiacciati del Pain de Sucre formato dal vapore della cascata."
+        }
+      },
+      {
+        time: "14:00 – 17:30",
+        type: "sight",
+        title: "Discese sulla Neve alle Piane di Abramo & Pattinaggio a Place D'Youville",
+        transit: "A piedi verso Porte Saint-Louis, Cittadella, Piane di Abramo e Porte Saint-Jean",
+        desc: "Pomeriggio di divertimento invernale come veri residenti: scivolate sulle colline innevate delle Piane di Abramo con la paletta portata dall'Italia (o crazy carpet a ~$5 CAD), poi pattinaggio all'aperto sulla pista gratuita di Place D'Youville (noleggio pattini ~$8–10 CAD) al crepuscolo. Piano B freddo intenso: Musée de la civilisation o Observatoire de la Capitale.",
+        focus: {
+          storico: "Le Piane di Abramo (Parc des Champs-de-Bataille) furono il luogo della decisiva battaglia del 13 settembre 1759 che segnò il destino della Nuova Francia."
+        }
+      },
+      {
+        time: "18:30 – 21:30",
+        type: "food",
+        title: "Cena Calda & Completamento Spese per il 3 e 4 Gennaio",
+        transit: "Cucina condivisa Hôtel AtypiQ o Le Buffet de l'Antiquaire",
+        desc: "Serata rilassante al caldo (eventuale fire pit in terrazza se accessibile) e verifica scorte per i pranzi al sacco del 3 gennaio e del trasferimento in auto del 4 gennaio.",
+        cibo: "Una fetta di 'Tourtière' da forno artigianale accompagnata da ketchup maison di frutta e sidro caldo del Québec."
+      }
+    ]
+  },
+  {
+    day: 8,
+    date: "Domenica 3 Gennaio 2027",
+    title: "Bastioni, Traghetto sul San Lorenzo Ghiacciato & Cena a La Bûche",
+    base: "Hôtel AtypiQ (Québec City · Notte 3/3 · Check-out 4 gen entro le 12:00)",
+    transitSummary: "A piedi nella Haute-Ville & Remparts | Traghetto Québec–Lévis A/R (~12 min a tratta, ~$4,25 CAD)",
+    logisticsBox: "Cena prenotata alle 20:00 per 2 persone da La Bûche (49 Rue Saint-Louis, 3 min a piedi dall'hotel). Preparare già in serata i bagagli per il ritiro SUV Hertz delle 10:00 del 4 gennaio.",
+    stops: [
+      {
+        time: "09:30 – 12:30",
+        type: "sight",
+        title: "Basilique-Cathédrale, Terrasse Dufferin & Promenade des Gouverneurs",
+        transit: "Percorso panoramico nella Città Alta fino al terminal traghetti",
+        desc: "Completamento della visita della Haute-Ville tra la Basilique-Cathédrale Notre-Dame de Québec, Rue du Trésor e Terrasse Dufferin (con possibilità di provare lo storico scivolo in legno Au 1884, ~$5 CAD), scendendo poi verso il terminal fluviale.",
+        focus: {
+          storico: "La Basilique-Cathédrale Notre-Dame de Québec è la più antica sede episcopale cattolica a nord del Messico, con origini che risalgono al 1647."
+        }
+      },
+      {
+        time: "12:30 – 14:30",
+        type: "transport",
+        title: "Traversata in Traghetto tra i Ghiacci: Québec ↔ Lévis",
+        transit: "Traghetto fluviale traversier (~12 min) con vista frontale sullo skyline",
+        desc: "Un'esperienza iconica dell'inverno québécois: navigare sul San Lorenzo facendosi strada tra i lastroni di ghiaccio galleggianti per ammirare dalla riva sud la silhouette completa dello Château Frontenac e dei bastioni.",
+        focus: {
+          cinematografico: "Inquadratura classica del cinema d'autore canadese (come 'Io confesso' di Alfred Hitchcock): la rocca di Cap Diamant vista dalle acque invernali del San Lorenzo."
+        }
+      },
+      {
+        time: "14:30 – 22:00",
+        type: "food",
+        title: "Rue des Remparts, Parliament Hill & Banchetto a La Bûche",
+        transit: "Bastioni → Hôtel du Parlement → Rue Saint-Jean → 49 Rue Saint-Louis (ore 20:00)",
+        desc: "Passeggiata pomeridiana lungo le fortificazioni di Rue des Remparts fino all'Hôtel du Parlement e alla Fontaine de Tourny, rientrando lungo Rue Saint-Jean per dolcetti all'acero. Alle 20:00 cena confermata da La Bûche.",
+        cibo: "Da La Bûche l'atmosfera è quella delle antiche cabanes à sucre: ordinare tourtière tradizionale, costolette glassate all'acero e l'immancabile 'Pouding Chômeur' (torta soffice immersa in salsa calda allo sciroppo d'acero)."
+      }
+    ]
+  },
+  {
+    day: 9,
+    date: "Lunedì 4 Gennaio 2027",
+    title: "Ritiro SUV Hertz, Hôtel de Glace & Viaggio verso il Grande Nord",
+    base: "Gîte du Haut des Arbres (752 rue du Ruisseau-Lachance, Saguenay · Conf. 6542.318.596 · PIN 9243)",
+    transitSummary: "Hertz Québec (ore 10:00) → Hôtel de Glace (31 km) → Route 175 Nord → Saguenay (~2h30 di guida)",
+    logisticsBox: "Noleggio Hertz (rif. 789825592 / L781E29C3B8): patente + patente internazionale + carta di credito fisica Paolo (cauzione 469,98 CA$) + €75 conducente aggiuntivo. Voucher Tuango Hôtel de Glace: AMXXBG3CFEQ e AMXXBDAWNTG. Spesa unica 4–7 gen da IGA/Metro a Saguenay!",
+    stops: [
+      {
+        time: "08:30 – 12:30",
+        type: "transport",
+        title: "Ritiro SUV Invernale & Visita all'Hôtel de Glace di Valcartier",
+        transit: "Hertz 44 Côte du Palais (10:00) → Saint-Gabriel-de-Valcartier (~31 km, 35 min)",
+        desc: "Check-out dall'Hôtel AtypiQ, ritiro del SUV compatto (Nissan Kicks o similare con pneumatici invernali) alle 10:00 e guida verso nord-ovest fino all'Hôtel de Glace. Visita di circa 1h15 tra sale scolpite, cappella di ghiaccio e sculture cristalline con i voucher Tuango.",
+        focus: {
+          storico: "Ricostruito ogni inverno da zero con oltre 30.000 tonnellate di neve e 500 tonnellate di ghiaccio cristallino, l'Hôtel de Glace è l'unica struttura del genere in Nord America."
+        }
+      },
+      {
+        time: "12:30 – 16:00",
+        type: "transport",
+        title: "Traversata della Réserve faunique des Laurentides (Route 175)",
+        transit: "~2h30 di guida panoramica nella foresta boreale con sosta pranzo a L'Étape",
+        desc: "Ingresso nella foresta boreale lungo la Route 175 Nord attraverso lo Scudo Canadese. Sosta in un'area attrezzata (zona L'Étape) per consumare il pranzo al sacco al caldo in auto e arrivo a Saguenay prima del buio. Piano B meteo/ritardi: accorciare la visita all'Hôtel de Glace (voucher validi fino al 21 marzo) per guidare sulla 175 con luce piena.",
+        focus: {
+          letterario: "La traversata delle Laurentidi verso il Saguenay segna il passaggio dalla valle storica del San Lorenzo al 'Grande Nord' raccontato nei romanzi pionieristici di Louis Hémon."
+        }
+      },
+      {
+        time: "16:00 – 21:00",
+        type: "food",
+        title: "Spesa Completa a Saguenay & Check-in al Gîte du Haut des Arbres",
+        transit: "Supermercato IGA/Metro → 752 rue du Ruisseau-Lachance (avvisare host +1 418 815 4667)",
+        desc: "Spesa unica per tutto il soggiorno 4–7 gennaio (colazioni non incluse nel Gîte, pranzi al sacco 5–7 gennaio, cene e specialità locali), check-in nella camera con vista fiume/città e cena rilassante in struttura o presso la microbrasserie La Voie Maltée.",
+        cibo: "Nel carrello di Saguenay non possono mancare la 'Tourtière du Lac-Saint-Jean' (ricca, cotta lentamente con patate e carni miste), il 'fromage en grains' fresco e la 'Tarte aux bleuets' (crostata ai mirtilli selvatici boreali)."
+      }
+    ]
+  },
+  {
+    day: 10,
+    date: "Martedì 5 Gennaio 2027",
+    title: "Cultura Ilnu a Mashteuiatsh & Sponde Ghiacciate del Lac Saint-Jean",
+    base: "Gîte du Haut des Arbres (Saguenay · Notte 2/3 · Parcheggio gratuito)",
+    transitSummary: "Guida SUV A/R Route 170 / 169 verso ovest (~118 km a tratta, 1h30–2h00)",
+    logisticsBox: "Il Musée ilnu de Mashteuiatsh è aperto martedì–sabato 09:00–16:00 (mentre La Pulperie de Chicoutimi è chiusa il martedì). Piano B neve intensa: anticipare La Baie e i belvedere del fiordo.",
+    stops: [
+      {
+        time: "09:00 – 12:45",
+        type: "sight",
+        title: "Musée ilnu de Mashteuiatsh (Prima Nazione Pekuakamiulnuatsh)",
+        transit: "Partenza alle 09:00 da Saguenay → 1787 Rue Amishk, Mashteuiatsh",
+        desc: "Colazione in struttura e viaggio verso la sponda sud-occidentale del Lac Saint-Jean per visitare il Musée ilnu de Mashteuiatsh: un percorso immersivo nella cultura, nella lingua innu-aimun e nei saperi millenari della comunità Pekuakamiulnuatsh.",
+        focus: {
+          storico: "I Pekuakamiulnuatsh ('abitanti del lago piatto', come viene chiamato innu il Lac Saint-Jean) custodiscono una cultura millenaria legata al territorio boreale del Nitassinan.",
+          letterario: "La poesia contemporanea innu, guidata da voci come Joséphine Bacon e Natasha Kanapé Fontaine, celebra il legame sacro tra la lingua, la neve e la memoria degli antenati."
+        }
+      },
+      {
+        time: "12:45 – 16:30",
+        type: "sight",
+        title: "Orizzonti Bianchi sul Lac Saint-Jean (Roberval & Métabetchouan)",
+        transit: "Soste panoramiche lungo la sponda sud fino a Saint-Gédéon prima del buio",
+        desc: "Pranzo al sacco al caldo e passeggiate lungo le rive dell'immenso Lac Saint-Jean completamente gelato: un vero 'mare interno' bianco dove cielo e ghiaccio si fondono all'orizzonte.",
+        focus: {
+          cinematografico: "In pieno inverno la superficie ghiacciata del Lac Saint-Jean diventa un deserto artico sconfinato battuto dal vento."
+        }
+      },
+      {
+        time: "18:30 – 21:00",
+        type: "food",
+        title: "Serata Boreale & Gastronomia del Lac-Saint-Jean al Gîte",
+        transit: "Rientro al Gîte du Haut des Arbres entro il tramonto",
+        desc: "Serata intima e silenziosa al Gîte gustando le specialità del territorio acquistate a Saguenay.",
+        cibo: "Cena casalinga con Tourtière du Lac-Saint-Jean calda e fetta generosa di Tarte aux bleuets selvatici."
+      }
+    ]
+  },
+  {
+    day: 11,
+    date: "Mercoledì 6 Gennaio 2027",
+    title: "La Pulperie de Chicoutimi, Casette della Pêche Blanche & Fiordo del Saguenay",
+    base: "Gîte du Haut des Arbres (Saguenay · Notte 3/3 · Preparare bagagli la sera)",
+    transitSummary: "Spostamenti brevi in SUV: Chicoutimi (10 min) → La Baie (25 min) → Belvedere Fiordo (35 min)",
+    logisticsBox: "La Pulperie apre alle 10:00 ($19 CAD). A La Baie (Baie des Ha! Ha!) visita ai villaggi sul ghiaccio (Anse-à-Benjamin & Grande-Baie) e tappa alla Fromagerie Boivin.",
+    stops: [
+      {
+        time: "10:00 – 12:30",
+        type: "sight",
+        title: "La Pulperie de Chicoutimi & l'Arte Naïf di Arthur Villeneuve",
+        transit: "300 Dubuc, Chicoutimi (orario invernale mer–dom 10:00–16:00)",
+        desc: "Visita al complesso storico della cartiera sul fiume Chicoutimi: le sale dedicate a 'Dubuc - King of Pulp', la mostra sui 30 anni dei Monts-Valin, i sentieri esterni lungo le cascate ghiacciate e la straordinaria casa dipinta del barbiere-artista Arthur Villeneuve.",
+        focus: {
+          storico: "A cavallo tra Ottocento e Novecento, Julien-Édouard-Alfred Dubuc trasformò Chicoutimi in uno dei poli mondiali della pasta di legno e della carta.",
+          letterario: "Arthur Villeneuve, barbiere autodidatta di Chicoutimi, dipinse interamente ogni parete e soffitto della propria casa con scene visionarie della storia del Saguenay, diventando un'icona dell'arte naïf canadese."
+        }
+      },
+      {
+        time: "12:30 – 16:30",
+        type: "sight",
+        title: "Villaggi della Pêche Blanche a La Baie & Fiordo del Saguenay",
+        transit: "Anse-à-Benjamin / Grande-Baie → Fromagerie Boivin → Sainte-Rose-du-Nord o Route 170",
+        desc: "Pranzo al sacco e passeggiata tra le centinaia di casette colorate in legno della pêche blanche adagiate sul ghiaccio della Baie des Ha! Ha! (con eventuale sosta di 1h in cabane riscaldata se confermata dall'host). Tappa alla Fromagerie Boivin e salita a un belvedere sul Fiordo del Saguenay (Sainte-Rose-du-Nord o Route 170) per ammirare le falesie innevate al tramonto.",
+        focus: {
+          storico: "La 'pêche blanche' (pesca sul ghiaccio) è un rito invernale comunitario del Saguenay: ogni inverno sorgono interi quartieri galleggianti sul fiordo gelato dotati di stufe a legna."
+        }
+      },
+      {
+        time: "18:30 – 21:30",
+        type: "food",
+        title: "Cena Tipica dei Fiordi tra La Baie e Chicoutimi",
+        transit: "Lucerne / Microbrasserie Pavillon Noir (La Baie) o La Voie Maltée (Chicoutimi)",
+        desc: "Cena conviviale per celebrare l'ultima sera nel Grande Nord e preparazione bagagli per la partenza del 7 mattina.",
+        cibo: "Provate la 'Soupe aux gourganes' (zuppa tradizionale di fave larghe tipica esclusivamente del Saguenay–Lac-Saint-Jean), salmerino o trota del fiordo e birre artigianali locali."
+      }
+    ]
+  },
+  {
+    day: 12,
+    date: "Giovedì 7 Gennaio 2027",
+    title: "Rientro verso Sud & Ciaspolata nella Valle Glaciale della Jacques-Cartier",
+    base: "Auberge des Korrigans (98 1ère avenue, Stoneham · Conf. 58-449394-2505 · Camera 4 · Saldato)",
+    transitSummary: "Route 175 Sud Saguenay → Parc national de la Jacques-Cartier (~2h00) → Stoneham (~20 min)",
+    logisticsBox: "Ingresso giornaliero Sépaq consolidato per 2 persone. Riconsegna ciaspole al Centre de découverte entro le 15:45 (chiusura ore 16:00). Cena prenotata alle 20:30 da La Souche Stoneham.",
+    stops: [
+      {
+        time: "08:30 – 11:30",
+        type: "transport",
+        title: "Discesa lungo la Route 175 verso il Parc de la Jacques-Cartier",
+        transit: "Check-out Gîte entro le 11:00 · Uscita 182 della Route 175 (103 chemin du Parc-National)",
+        desc: "Colazione con le scorte di Saguenay e viaggio di ritorno verso sud attraverso i paesaggi innevati della Réserve faunique des Laurentides fino al Centre de découverte et de services (km 10) del parco.",
+        focus: {
+          storico: "Il parco prende il nome dall'esploratore bretone Jacques Cartier, che risalì il San Lorenzo nel 1535 inaugurando i contatti tra la Francia e queste terre."
+        }
+      },
+      {
+        time: "11:30 – 15:45",
+        type: "sight",
+        title: "Ciaspolata tra le Falesie a U della Jacques-Cartier",
+        transit: "Noleggio ciaspole al centro visitatori · Sentieri Les Cascades o La Tourbière",
+        desc: "Pranzo al sacco al caldo nell'area ristoro del Centre de découverte (o in un relais con stufa a legna lungo il percorso) e 2–3 ore di cammino silenzioso con le ciaspole accanto al fiume ghiacciato incassato tra pareti rocciose alte oltre 500 metri.",
+        focus: {
+          letterario: "Camminare con le ciaspole ('raquettes à neige') nel silenzio ovattato dei boschi delle Laurentidi è l'essenza più pura della contemplazione invernale nordamericana."
+        }
+      },
+      {
+        time: "16:30 – 22:30",
+        type: "food",
+        title: "Check-in all'Auberge des Korrigans & Cena a La Souche Stoneham",
+        transit: "98 1ère avenue → 22 1ère Avenue, Stoneham (ore 20:30)",
+        desc: "Sistemazione nella camera Standard champêtre all'Auberge des Korrigans, doccia bollente e alle 20:30 cena confermata alla microbrasserie La Souche Stoneham.",
+        cibo: "Birre artigianali brassate con ingredienti della foresta boreale e piatti caldi sostanziosi perfetti per recuperare le energie dopo le ciaspole."
+      }
+    ]
+  },
+  {
+    day: 13,
+    date: "Venerdì 8 Gennaio 2027",
+    title: "Musée Huron-Wendat, Villaggio di Wendake, Pranzo a Le Piolet & Volo YQB",
+    base: "Volo Notturno Transatlantico: Air Transat TS 116 Québec (19:05) → Parigi CDG (07:30 del 9 gen)",
+    transitSummary: "Stoneham → Wendake (25 min) → Le Piolet Loretteville (12:30) → Hertz YQB (16:30) → Decollo 19:05",
+    logisticsBox: "Volo TS 116: Paolo (TSIM2Y Eco Standard: stiva 23kg + cabina + personale), Nadia (EWKZHR Eco Budget: cabina + personale). Rifornimento carburante prima della riconsegna Hertz alle 16:30 (507 Rue Principale Suite 119) per sblocco cauzione 469,98 CA$.",
+    stops: [
+      {
+        time: "09:30 – 12:15",
+        type: "sight",
+        title: "Musée Huron-Wendat, Maison Longue & Villaggio di Wendake",
+        transit: "Check-out Stoneham → 15, place de la Rencontre, Wendake (~25 min)",
+        desc: "Visita libera al Musée Huron-Wendat (aperto 10:00–18:00 con Horaire des Fêtes, biglietti in loco ~$16–17 CAD) e alla tradizionale maison longue Ekionkiestha'. A seguire passeggiata libera nel nucleo storico di Wendake e rapido affaccio alla Chute Kabir Kouba.",
+        focus: {
+          storico: "Wendake è la comunità della Nation Huronne-Wendat alle porte di Québec City: la maison longue in corteccia rappresentava il cuore della vita comunitaria, delle assemblee e della narrazione orale.",
+          letterario: "L'artigianato wendat — perline, cuoio, intrecci e scultura — mantiene viva una memoria artistica e spirituale profonda."
+        }
+      },
+      {
+        time: "12:30 – 16:30",
+        type: "food",
+        title: "Pranzo da Le Piolet - Loretteville & Riconsegna SUV Hertz",
+        transit: "103 Rue Racine, Loretteville (ore 12:30) → Benzinaio → Hertz Aeroporto YQB (16:30)",
+        desc: "Alle 12:30 pranzo prenotato da Le Piolet - Loretteville. Uscita puntuale entro le 14:15 per fare il pieno di carburante (conservare lo scontrino) e riconsegnare il SUV Hertz alle 16:30 presso l'aeroporto di Québec City.",
+        cibo: "Ultimo pasto seduti sul suolo canadese in un ristorante-scuola accogliente e curato della regione di Québec."
+      },
+      {
+        time: "16:30 – 19:05",
+        type: "transport",
+        title: "Imbarco all'Aeroporto Jean Lesage (YQB) & Decollo per Parigi",
+        transit: "Volo diretto Air Transat TS 116 (A321LR) · Partenza 19:05 → Arrivo CDG 07:30 (+1)",
+        desc: "Consegna del bagaglio da stiva a nome di Paolo, controlli di sicurezza e decollo alle 19:05 sopra il San Lorenzo ghiacciato verso l'Europa.",
+        focus: {
+          cinematografico: "Durante il decollo serale da YQB, lo sguardo dall'oblò sui lastroni bianchi del San Lorenzo chiude idealmente l'avventura nordamericana."
+        }
+      }
+    ]
+  },
+  {
+    day: 14,
+    date: "Sabato 9 Gennaio 2027",
+    title: "Alba a Parigi CDG, Passeggiata a Les Halles & Frecciarossa per Torino",
+    base: "Rientro a Casa: Torino Porta Susa (arrivo ore 21:20)",
+    transitSummary: "Atterraggio CDG T3 (07:30) → RER B Châtelet-Les Halles → Metro 14/RER A Gare de Lyon → Frecciarossa 9287 (15:26–21:20)",
+    logisticsBox: "Frecciarossa 9287: PNR AFJVRN · Servizio Standard Silenzio · Carrozza 7, posti 18C (Paolo) e 18D (Nadia). Chiusura porte 2 minuti prima delle 15:26.",
+    stops: [
+      {
+        time: "07:30 – 09:45",
+        type: "transport",
+        title: "Atterraggio a Parigi CDG (Terminal 3) & RER B verso il Centro",
+        transit: "Controlli Schengen + ritiro stiva Paolo → Stazione CDG 1 → RER B (~35–40 min)",
+        desc: "Arrivo a Parigi Charles de Gaulle alle 07:30, superamento controlli di frontiera e corsa diretta sulla RER B fino al cuore di Parigi alla fermata Châtelet – Les Halles.",
+        focus: {
+          storico: "Inaugurato nel 1974 e intitolato al generale Charles de Gaulle, lo scalo di Roissy è il principale ponte aereo tra il Nord America francofono e l'Europa."
+        }
+      },
+      {
+        time: "09:45 – 15:00",
+        type: "food",
+        title: "Respiro Parigino a Les Halles, Boulangerie & Trasferimento a Gare de Lyon",
+        transit: "Passeggiata Canopée / Saint-Eustache / Rue Montorgueil → Metro 14 o RER A (entro le 15:00)",
+        desc: "Passeggiata rilassata tra la Canopée des Halles, l'Église Saint-Eustache e Rue Montorgueil con sosta in boulangerie per pranzo e cena da viaggio. Entro le 14:15 trasferimento rapido (5–10 min con Metro 14 o RER A) fino a Paris-Gare-de-Lyon. Piano B ritardo volo: procedere diretti a Gare de Lyon acquistando provviste in stazione.",
+        cibo: "Baguette tradition croccante, quiche lorraine, croissant al burro e pain au chocolat per accompagnare l'ultima tratta su rotaia."
+      },
+      {
+        time: "15:26 – 21:20",
+        type: "transport",
+        title: "Frecciarossa 9287 Paris-Gare-de-Lyon → Torino Porta Susa",
+        transit: "PNR AFJVRN · Carrozza 7, posti 18C (Paolo) e 18D (Nadia) · Arrivo 21:20",
+        desc: "Sei ore di alta velocità attraversando la Francia e le Alpi fino a Torino Porta Susa, riascoltando i ricordi e aprendo la Capsula delle Aspettative compilata dieci giorni prima in Canada.",
+        focus: {
+          letterario: "Da Les Halles — 'il ventre di Parigi' raccontato da Émile Zola — fino ai binari della Gare de Lyon costruita per l'Esposizione Universale del 1900, il viaggio si chiude nel segno della grande ferrovia europea."
+        }
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   4. CHECKLIST PRE-PARTENZA & PREPARAZIONE VALIGIA (5 CATEGORIE COMPLETE)
+   ========================================================================== */
+const PACKING_SECTIONS = [
+  {
+    category: "1. Documenti, Carte & Accessi Offline",
+    items: [
+      { id: "pk_1", text: "Passaporti validi: Paolo Boggio (YD2753762) e Nadia Provenza (YC3698085)" },
+      { id: "pk_2", text: "eTA Canada approvati (J538841072 e J538439790) — copia cartacea + digitale offline" },
+      { id: "pk_3", text: "Patente italiana + Patente Internazionale obbligatoria per ritiro SUV Hertz a Québec" },
+      { id: "pk_4", text: "Carta di credito fisica intestata a Paolo (plafond per cauzione Hertz 469,98 CA$ + AtypiQ 150 CA$)" },
+      { id: "pk_5", text: "Carte secondary Visa/Mastercard + piccola scorta contanti CAD (monete per bus RTC Québec)" },
+      { id: "pk_6", text: "Assicurazione sanitaria/viaggio Canada + Tessera Sanitaria Europea (scali Dublino e Parigi)" },
+      { id: "pk_7", text: "Voucher & PNR offline: Ryanair WYL6VX, Air Canada 22PLQO/22QQZS, VIA Rail MCZ3M2, Hertz 789825592, Air Transat TSIM2Y/EWKZHR, Frecciarossa AFJVRN, QR Sépaq/Tuango/Pocket Planet" }
+    ]
+  },
+  {
+    category: "2. Abbigliamento a Strati (Layering Invernale Estremo)",
+    items: [
+      { id: "pk_8", text: "5–6 Maglie termiche intime a manica lunga in lana merinos o tessuto tecnico (no cotone)" },
+      { id: "pk_9", text: "3–4 Calzamaglie / leggings termici da indossare sotto i pantaloni per Niagara, Capodanno e fiordi" },
+      { id: "pk_10", text: "4–5 Strati intermedi caldi (pile tecnici, maglioni in lana o felpe termiche pesanti)" },
+      { id: "pk_11", text: "2–3 T-shirt traspiranti per interni riscaldati a +21°C, treni VIA Rail e voli" },
+      { id: "pk_12", text: "3–4 Pantaloni invernali (foderati/antivento idrorepellenti per outdoor + 1–2 comodi per città/cene)" },
+      { id: "pk_13", text: "1 Piumino pesante / Parka artico antivento con cappuccio (da indossare in viaggio)" },
+      { id: "pk_14", text: "8–10 Paia di calze termiche in lana merinos/trekking + intimo per 7–8 giorni" },
+      { id: "pk_15", text: "Guanti doppi: 1 paio sottile touchscreen + 1 paio muffole/guanti pesanti impermeabili" },
+      { id: "pk_16", text: "2 Cappelli in lana/pile copri-orecchie + 2 scaldacollo in pile/merinos contro il vento gelido" },
+      { id: "pk_17", text: "Abbigliamento notte & ciabatte/infradito per ostello a Toronto e cucine condivise" }
+    ]
+  },
+  {
+    category: "3. Calzature & Aderenza su Ghiaccio",
+    items: [
+      { id: "pk_18", text: "1 Paio di scarponcini invernali impermeabili e termici (-20°C/-30°C) con suola scolpita (da indossare in viaggio)" },
+      { id: "pk_19", text: "1 Paio di scarpe/stivaletti impermeabili di ricambio per passeggiate urbane e Parigi" },
+      { id: "pk_20", text: "Ramponcini antiscivolo da città (ice cleats / yaktrax) per lastre di ghiaccio vivo" }
+    ]
+  },
+  {
+    category: "4. Tech, Thermos & Utility Pranzi al Sacco",
+    items: [
+      { id: "pk_21", text: "Smartphone, cavi e 1–2 Power bank ad alta capacità (tenere in tasca interna al caldo e in cabina in aereo)" },
+      { id: "pk_22", text: "2 Adattatori universali per prese Nordamericane (Tipo A/B, 110V) + ciabatta multipresa compatta" },
+      { id: "pk_23", text: "Cuffie / auricolari per voli transatlantici e tratte treno VIA Rail / Frecciarossa" },
+      { id: "pk_24", text: "Zaino pieghevole daypack (15–20 L) per escursioni e pranzi al sacco" },
+      { id: "pk_25", text: "Paletta da neve / slittino compatto pieghevole per le Piane di Abramo (2 gennaio)" },
+      { id: "pk_26", text: "Thermos termico in acciaio (500–750 ml) + bustine scaldamani/scaldapiedi chimici" },
+      { id: "pk_27", text: "Sacchetti ermetici, posate da viaggio e lucchetto TSA per armadietti ostello e valigia stiva" }
+    ]
+  },
+  {
+    category: "5. Farmacia & Protezione Freddo Secco",
+    items: [
+      { id: "pk_28", text: "Kit farmaci: antipiretici, antidolorifici, rimedi mal di gola/raffreddore, fermenti lattici, cerotti vesciche, disinfettante" },
+      { id: "pk_29", text: "Burro cacao alta protezione, crema mani barriera e crema viso nutriente contro aria gelida" },
+      { id: "pk_30", text: "Occhiali da sole (riverbero intenso sulla neve) + fazzoletti e gel igienizzante (liquidi max 100 ml in cabina)" }
+    ]
+  }
+];
+
+/* ==========================================================================
+   5. RENDERING SCHEDE GIORNATA, MINI-GIOCHI TORNEO & TIMBRI ALBUM
+   ========================================================================== */
+const dayPillsWrap = document.getElementById('dayPills');
+const dayContentWrap = document.getElementById('dayContent');
+
+function getStopIcon(type) {
+  if (type === 'food') return '🍽️';
+  if (type === 'transport') return '🚆';
+  return '❄️';
+}
+function getMarkerClass(type) {
+  if (type === 'food') return 'tmarker food';
+  if (type === 'transport') return 'tmarker transport';
+  return 'tmarker';
+}
+
+function buildFocusButtons(dayNum, idx, stop) {
+  let btns = '<div class="mt-4 flex flex-wrap gap-2">';
+  if (stop.focus) {
+    if (stop.focus.storico) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" data-target="panel-${dayNum}-${idx}-hist" aria-expanded="false">🏛️ Storia & Curiosità</button>`;
+    }
+    if (stop.focus.letterario) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" data-target="panel-${dayNum}-${idx}-lit" aria-expanded="false">📖 Letteratura & Arte</button>`;
+    }
+    if (stop.focus.cinematografico) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" data-target="panel-${dayNum}-${idx}-cine" aria-expanded="false">🎬 Cinema & Atmosfere</button>`;
+    }
+    if (stop.focus.cibo) {
+      btns += `<button class="focusbtn food text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" data-target="panel-${dayNum}-${idx}-food" aria-expanded="false">🍁 Sapori Locali</button>`;
+    }
+  }
+  if (stop.cibo) {
+    btns += `<button class="focusbtn food text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5" data-target="panel-${dayNum}-${idx}-food" aria-expanded="false">🍁 Cosa Mangiare Qui</button>`;
+  }
+  btns += '</div>';
+
+  let panels = '<div class="mt-2 space-y-2">';
+  if (stop.focus) {
+    if (stop.focus.storico) {
+      panels += `<div id="panel-${dayNum}-${idx}-hist" class="focuspanel"><div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90"><strong class="text-glacier block mb-1 font-display text-sm">Storia & Territorio:</strong>${stop.focus.storico}</div></div>`;
+    }
+    if (stop.focus.letterario) {
+      panels += `<div id="panel-${dayNum}-${idx}-lit" class="focuspanel"><div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90"><strong class="text-glacier block mb-1 font-display text-sm">Letteratura & Cultura:</strong>${stop.focus.letterario}</div></div>`;
+    }
+    if (stop.focus.cinematografico) {
+      panels += `<div id="panel-${dayNum}-${idx}-cine" class="focuspanel"><div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90"><strong class="text-glacier block mb-1 font-display text-sm">Cinema & Immaginario:</strong>${stop.focus.cinematografico}</div></div>`;
+    }
+    if (stop.focus.cibo) {
+      panels += `<div id="panel-${dayNum}-${idx}-food" class="focuspanel"><div class="bg-amber-50/95 border border-amberboreale/30 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-amber-950"><strong class="text-amberboreale block mb-1 font-display text-sm">Specialità & Consigli a Tavola:</strong>${stop.focus.cibo}</div></div>`;
+    }
+  }
+  if (stop.cibo) {
+    panels += `<div id="panel-${dayNum}-${idx}-food" class="focuspanel"><div class="bg-amber-50/95 border border-amberboreale/30 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-amber-950"><strong class="text-amberboreale block mb-1 font-display text-sm">Specialità & Consigli a Tavola:</strong>${stop.cibo}</div></div>`;
+  }
+  panels += '</div>';
+  return btns + panels;
+}
+
+/* Costruzione widget interattivo per ogni mini-gioco della giornata */
+function buildDailyGamesHTML(dayNum) {
+  const games = DAILY_GAMES[dayNum] || [];
+  const savedScores = JSON.parse(localStorage.getItem('canada_tournament_scores') || '{}');
+
+  const cards = games.map(g => {
+    const entry = savedScores[g.id] || { paolo: 0, nadia: 0, note: '' };
+
+    let inputControls = '';
+    if (g.type === 'stars') {
+      const paoloStars = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="star-btn ${entry.paolo >= n ? 'filled' : ''}" onclick="setGameStar('${g.id}', 'paolo', ${n}, ${dayNum})" title="Voto Paolo: ${n}/5">★</button>`
+      ).join('');
+      const nadiaStars = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="star-btn ${entry.nadia >= n ? 'filled' : ''}" onclick="setGameStar('${g.id}', 'nadia', ${n}, ${dayNum})" title="Voto Nadia: ${n}/5">★</button>`
+      ).join('');
+
+      inputControls = `
+        <div class="grid sm:grid-cols-2 gap-3 mt-3 bg-white p-3 rounded-xl border border-glacier/15">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-glacier">Voto Paolo:</span>
+            <div class="flex items-center gap-1.5">
+              <div class="star-rating">${paoloStars}</div>
+              <span class="text-xs font-mono font-bold text-fiordo/70 w-7 text-right">${entry.paolo || 0}/5</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ember">Voto Nadia:</span>
+            <div class="flex items-center gap-1.5">
+              <div class="star-rating">${nadiaStars}</div>
+              <span class="text-xs font-mono font-bold text-fiordo/70 w-7 text-right">${entry.nadia || 0}/5</span>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      inputControls = `
+        <div class="grid sm:grid-cols-2 gap-3 mt-3 bg-white p-3 rounded-xl border border-glacier/15">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-glacier" for="pts-p-${g.id}">Punti Paolo:</label>
+            <input id="pts-p-${g.id}" type="number" min="0" max="200" value="${entry.paolo || ''}" placeholder="0"
+              oninput="setGamePoints('${g.id}', 'paolo', this.value)"
+              class="w-20 text-center font-mono text-xs font-bold rounded-lg border border-glacier/30 py-1.5 px-2 focus:outline-none focus:ring-2 focus:ring-glacier bg-snow">
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-ember" for="pts-n-${g.id}">Punti Nadia:</label>
+            <input id="pts-n-${g.id}" type="number" min="0" max="200" value="${entry.nadia || ''}" placeholder="0"
+              oninput="setGamePoints('${g.id}', 'nadia', this.value)"
+              class="w-20 text-center font-mono text-xs font-bold rounded-lg border border-ember/40 py-1.5 px-2 focus:outline-none focus:ring-2 focus:ring-ember bg-snow">
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bg-frost/75 rounded-2xl p-4 border border-glacier/15">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-glacier text-white">${g.category}</span>
+          <span class="text-[11px] font-mono text-fiordo/60">${g.type === 'stars' ? 'Valutazione 1–5 ★' : 'Punteggio libero / Bonus Sosia'}</span>
+        </div>
+        <h5 class="font-display text-base font-bold text-fiordo mt-1">${g.title}</h5>
+        <p class="text-xs text-fiordo/80 leading-relaxed mt-1">${g.desc}</p>
+        ${inputControls}
+        <div class="mt-2.5">
+          <input type="text" value="${(entry.note || '').replace(/"/g, '&quot;')}" placeholder="${g.notePlaceholder}"
+            oninput="setGameNote('${g.id}', this.value)"
+            class="w-full text-xs rounded-xl border border-glacier/20 px-3 py-2 bg-white/90 focus:outline-none focus:ring-2 focus:ring-glacier text-fiordo" />
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="mt-10 pt-8 border-t-2 border-dashed border-glacier/20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-ember">🏆 Grande Torneo Canadese · Prove della Giornata</span>
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-fiordo">Sfide, Voti & Punteggi (Paolo vs Nadia)</h4>
+        </div>
+        <a href="#missione" class="text-xs font-bold text-glacier hover:underline">Vedi Classifica Generale →</a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${cards}
+      </div>
+    </div>
+  `;
+}
+
+function renderDayCard(dayObj) {
+  const stampedDays = JSON.parse(localStorage.getItem('canada_stamped_days') || '[]');
+  const isStamped = stampedDays.includes(dayObj.day);
+  const stampArt = STAMP_ARTWORKS[dayObj.day];
+
+  const stopsHTML = dayObj.stops.map((stop, idx) => `
+    <div class="relative pl-3 pb-8 last:pb-2">
+      <span class="${getMarkerClass(stop.type)}"></span>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-xs font-bold text-glacier bg-frost px-2.5 py-0.5 rounded-lg border border-glacier/15">
+          ${stop.time}
+        </span>
+        ${stop.transit ? `<span class="transit-badge bg-emerald-50 text-emerald-800 border border-emerald-200">${stop.transit}</span>` : ''}
+      </div>
+      <h4 class="font-display text-lg sm:text-xl font-bold text-fiordo mt-1.5 flex items-center gap-2">
+        <span>${getStopIcon(stop.type)}</span>
+        <span>${stop.title}</span>
+      </h4>
+      <p class="text-sm text-fiordo/80 mt-2 leading-relaxed">${stop.desc}</p>
+      ${buildFocusButtons(dayObj.day, idx, stop)}
+    </div>
+  `).join('');
+
+  return `
+    <article class="daycard rounded-3xl p-6 sm:p-10 ice-cut">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-6 pb-6 border-b border-glacier/15">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold font-mono uppercase tracking-wider mb-2 border border-glacier/15">
+            Tappa ${dayObj.day} · ${dayObj.date}
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-fiordo">
+            ${dayObj.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-ember font-semibold mt-1.5">
+            🏨 ${dayObj.base}
+          </p>
+        </div>
+        <div class="crystal-badge bg-glacier text-white w-14 h-14 flex items-center justify-center font-display text-xl shrink-0 shadow-crystal">
+          ${dayObj.day}
+        </div>
+      </div>
+
+      <!-- Logistica Riassuntiva & Codici Prenotazione -->
+      <div class="bg-frost/80 rounded-2xl p-4 border border-glacier/15 text-xs sm:text-sm text-fiordo/90 mb-8 space-y-1.5">
+        <div><strong>🧭 Spostamento Chiave:</strong> ${dayObj.transitSummary}</div>
+        <div class="text-xs text-fiordo/75"><strong>📋 Dati & Prenotazioni:</strong> ${dayObj.logisticsBox}</div>
+      </div>
+
+      <!-- Timeline Attività -->
+      <div class="timeline">
+        ${stopsHTML}
+      </div>
+
+      <!-- Giochi del Torneo della Giornata -->
+      ${buildDailyGamesHTML(dayObj.day)}
+
+      <!-- Box Note Libere di Fine Giornata + Casella Convalida Timbro -->
+      <div class="mt-8 pt-6 border-t border-glacier/15 grid lg:grid-cols-3 gap-6 items-stretch">
+        <div class="lg:col-span-2 flex flex-col">
+          <label for="note-day-${dayObj.day}" class="block text-xs font-bold uppercase tracking-wider text-fiordo/70 mb-2">
+            ✍️ Note Libere della Giornata (Diario, Aneddoti, Spese & Ricordi)
+          </label>
+          <textarea id="note-day-${dayObj.day}" rows="4"
+            placeholder="Annota qui i momenti migliori della giornata, gli incontri, le battute o i promemoria per domani..."
+            class="w-full flex-grow text-xs sm:text-sm rounded-2xl border border-glacier/25 p-3.5 focus:outline-none focus:ring-2 focus:ring-glacier bg-snow/90"></textarea>
+        </div>
+
+        <!-- Casella Interattiva Timbro Giornata -->
+        <div class="bg-frost/85 rounded-2xl p-4 border border-glacier/20 flex flex-col items-center justify-between text-center">
+          <div class="w-full">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-glacier block">Timbro Ufficiale Tappa ${dayObj.day}</span>
+            <span class="text-xs font-bold text-fiordo block mt-0.5">${stampArt.sub}</span>
+          </div>
+
+          <div class="my-3 w-24 h-24 rounded-2xl border-2 ${isStamped ? 'border-solid bg-white shadow-sm' : 'border-dashed border-glacier/30 bg-white/40'} flex flex-col items-center justify-center p-2 transition-all"
+               style="${isStamped ? `border-color: ${stampArt.color}; color: ${stampArt.color};` : ''}">
+            ${isStamped
+              ? `<div class="stamp-inked">${stampArt.svg}<span class="block text-[9px] font-mono font-bold uppercase mt-1 leading-tight">${stampArt.label}</span></div>`
+              : `<span class="text-[10px] text-fiordo/40 font-mono leading-tight">Spazio Vuoto<br>(Album)</span>`
+            }
+          </div>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-xl border border-glacier/25 hover:bg-glacier hover:text-white transition text-xs font-bold text-fiordo shadow-sm w-full justify-center">
+            <input type="checkbox" class="ice-check" ${isStamped ? 'checked' : ''} onchange="toggleDayStamp(${dayObj.day}, this.checked)">
+            <span>${isStamped ? 'Giornata Timbrata!' : 'Apponi Timbro Giornata'}</span>
+          </label>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function initItinerary() {
+  ITINERARY_DATA.forEach((item, index) => {
+    const pill = document.createElement('button');
+    pill.className = 'navpill text-xs font-bold px-3.5 py-2 rounded-xl border border-glacier/20 text-glacier hover:bg-frost transition whitespace-nowrap' + (index === 0 ? ' active' : '');
+    const shortDate = item.date.split(' ').slice(1, 3).join(' ');
+    pill.textContent = `G${item.day} · ${shortDate}`;
+    pill.onclick = () => selectDay(item.day);
+    dayPillsWrap.appendChild(pill);
+  });
+  selectDay(1);
+}
+
+function selectDay(dayNum) {
+  const dayData = ITINERARY_DATA.find(d => d.day === dayNum);
+  dayContentWrap.innerHTML = renderDayCard(dayData);
+
+  Array.from(dayPillsWrap.children).forEach((pill, idx) => {
+    pill.classList.toggle('active', (idx + 1) === dayNum);
+  });
+
+  const noteArea = document.getElementById(`note-day-${dayNum}`);
+  if (noteArea) {
+    noteArea.value = localStorage.getItem(`canada_note_day_${dayNum}`) || '';
+    noteArea.oninput = (e) => {
+      localStorage.setItem(`canada_note_day_${dayNum}`, e.target.value);
+    };
+  }
+}
+
+dayContentWrap.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-target]');
+  if (!btn) return;
+  const targetId = btn.getAttribute('data-target');
+  const panel = document.getElementById(targetId);
+  if (panel) {
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+});
+
+/* ==========================================================================
+   6. LOGICA PUNTEGGI TORNEO (STELLE + PUNTI + NOTE) & AGGIORNAMENTO LIVE
+   ========================================================================== */
+function setGameStar(gameId, player, value, dayNum) {
+  const scores = JSON.parse(localStorage.getItem('canada_tournament_scores') || '{}');
+  if (!scores[gameId]) scores[gameId] = { paolo: 0, nadia: 0, note: '' };
+  scores[gameId][player] = (scores[gameId][player] === value) ? 0 : value;
+  localStorage.setItem('canada_tournament_scores', JSON.stringify(scores));
+  selectDay(dayNum);
+  updateTournamentSummary();
+}
+
+function setGamePoints(gameId, player, rawVal) {
+  const scores = JSON.parse(localStorage.getItem('canada_tournament_scores') || '{}');
+  if (!scores[gameId]) scores[gameId] = { paolo: 0, nadia: 0, note: '' };
+  const parsed = Math.max(0, parseInt(rawVal, 10) || 0);
+  scores[gameId][player] = parsed;
+  localStorage.setItem('canada_tournament_scores', JSON.stringify(scores));
+  updateTournamentSummary();
+}
+
+function setGameNote(gameId, noteText) {
+  const scores = JSON.parse(localStorage.getItem('canada_tournament_scores') || '{}');
+  if (!scores[gameId]) scores[gameId] = { paolo: 0, nadia: 0, note: '' };
+  scores[gameId].note = noteText;
+  localStorage.setItem('canada_tournament_scores', JSON.stringify(scores));
+}
+
+function updateTournamentSummary() {
+  const scores = JSON.parse(localStorage.getItem('canada_tournament_scores') || '{}');
+  let totalP = 0;
+  let totalN = 0;
+  const catTotals = {};
+
+  Object.values(DAILY_GAMES).flat().forEach(g => {
+    const entry = scores[g.id] || { paolo: 0, nadia: 0 };
+    const p = Number(entry.paolo) || 0;
+    const n = Number(entry.nadia) || 0;
+    totalP += p;
+    totalN += n;
+
+    if (!catTotals[g.category]) catTotals[g.category] = { paolo: 0, nadia: 0 };
+    catTotals[g.category].paolo += p;
+    catTotals[g.category].nadia += n;
+  });
+
+  document.getElementById('totalScorePaolo').textContent = totalP;
+  document.getElementById('totalScoreNadia').textContent = totalN;
+
+  const breakdownEl = document.getElementById('tournamentBreakdown');
+  if (breakdownEl) {
+    breakdownEl.innerHTML = Object.entries(catTotals).map(([cat, vals]) => `
+      <div class="bg-frost/80 rounded-2xl p-3.5 border border-glacier/15">
+        <div class="text-[11px] font-mono font-bold uppercase text-fiordo/70 mb-1.5">${cat}</div>
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-glacier">Paolo: ${vals.paolo} pt</span>
+          <span class="text-ember">Nadia: ${vals.nadia} pt</span>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+/* ==========================================================================
+   7. LOGICA ALBUM DEI 14 TIMBRI (SOLO SU CLICK FINALE DELLA GIORNATA)
+   ========================================================================== */
+function toggleDayStamp(dayNum, isChecked) {
+  let stamped = JSON.parse(localStorage.getItem('canada_stamped_days') || '[]');
+  if (isChecked) {
+    if (!stamped.includes(dayNum)) stamped.push(dayNum);
+  } else {
+    stamped = stamped.filter(d => d !== dayNum);
+  }
+  localStorage.setItem('canada_stamped_days', JSON.stringify(stamped));
+  selectDay(dayNum);
+  renderPassportAlbum();
+}
+
+function renderPassportAlbum() {
+  const grid = document.getElementById('passportStampsGrid');
+  const stamped = JSON.parse(localStorage.getItem('canada_stamped_days') || '[]');
+  document.getElementById('stampsCounterBadge').textContent = `${stamped.length} / 14 Timbri Raccolti`;
+
+  grid.innerHTML = '';
+  for (let i = 1; i <= 14; i++) {
+    const isDone = stamped.includes(i);
+    const art = STAMP_ARTWORKS[i];
+    const card = document.createElement('div');
+    card.onclick = () => {
+      selectDay(i);
+      document.getElementById('itinerario').scrollIntoView({ behavior: 'smooth' });
+    };
+    card.title = `Vai alla Tappa ${i} (${art.label})`;
+    card.className = `cursor-pointer rounded-2xl p-3 border-2 flex flex-col items-center justify-between text-center min-h-[126px] transition-all hover:scale-[1.03] ${
+      isDone
+        ? 'bg-white border-solid shadow-sm'
+        : 'bg-frost/50 border-dashed border-glacier/25 opacity-75'
+    }`;
+    if (isDone) {
+      card.style.borderColor = art.color;
+      card.style.color = art.color;
+    }
+
+    card.innerHTML = isDone
+      ? `<span class="text-[10px] font-mono font-bold uppercase opacity-75">Giorno ${i}</span>
+         <div class="my-1">${art.svg}</div>
+         <span class="text-[10px] font-bold leading-tight">${art.label}</span>`
+      : `<span class="text-[10px] font-mono font-bold text-fiordo/45">Giorno ${i}</span>
+         <div class="w-10 h-10 rounded-full border border-dashed border-glacier/30 flex items-center justify-center text-xs font-mono text-fiordo/35 my-1">${i}</div>
+         <span class="text-[10px] text-fiordo/45 leading-tight">Da timbrare</span>`;
+
+    grid.appendChild(card);
+  }
+}
+
+/* ==========================================================================
+   8. MAPPA VETTORIALE A DUE LIVELLI (CORRETTA GEOGRAFICAMENTE E LOGICAMENTE)
+   - Livello 1: Basi reali di pernottamento (Dublino -> Toronto -> Montréal
+     -> Québec City -> Saguenay -> Stoneham -> Parigi/Torino)
+   - Livello 2: Escursioni radiali legate alla propria base corretta:
+     * Niagara Falls -> Toronto
+     * Hôtel de Glace -> Transito Québec -> Saguenay
+     * Mashteuiatsh / Lac Saint-Jean -> Saguenay
+     * Chicoutimi (La Pulperie) -> Saguenay
+     * La Baie (Fiordo del Saguenay / Pêche Blanche) -> Saguenay
+     * Cascate di Montmorency & Lévis -> Québec City
+     * Parc de la Jacques-Cartier & Wendake -> Stoneham / Québec
+   ========================================================================== */
+let currentMapFilter = 'both';
+
+const MAP_BASE_STATIONS = [
+  { id: 'b_dub', num: '0', name: 'Dublino (Scalo)', x: 65, y: 125, nights: '1 Notte (27–28 Dic)', desc: 'Crowne Plaza Dublin Airport: scalo europeo di decompressione prima del volo Air Canada AC 801 verso Toronto.' },
+  { id: 'b_tor', num: '1', name: 'Base 1: Toronto', x: 155, y: 445, nights: '2 Notti (28–30 Dic)', desc: 'The Clarence Park Hostel (7 Clarence Square). Pocket Planet, Graffiti Alley, Distillery District e treno VIA Rail #62 verso est.' },
+  { id: 'b_mtl', num: '2', name: 'Base 2: Montréal', x: 420, y: 345, nights: '2 Notti (30 Dic – 1 Gen)', desc: 'Manoir Sherbrooke. Mont-Royal, Plateau, RÉSO sotterraneo, Basilica di Notre-Dame e Capodanno Grand Minuit al Vieux-Port.' },
+  { id: 'b_qc', num: '3', name: 'Base 3: Québec City', x: 590, y: 270, nights: '3 Notti (1–4 Gen)', desc: 'Hôtel AtypiQ (109 Rue Sainte-Anne). Haute-Ville, Château Frontenac, Piane di Abramo, La Bûche e ritiro SUV Hertz il 4 gennaio.' },
+  { id: 'b_sag', num: '4', name: 'Base 4: Saguenay', x: 740, y: 115, nights: '3 Notti (4–7 Gen)', desc: 'Gîte du Haut des Arbres (Chicoutimi/Saguenay). Base artica del Grande Nord per esplorare Mashteuiatsh, La Pulperie e il Fiordo a La Baie.' },
+  { id: 'b_sto', num: '5', name: 'Base 5: Stoneham & YQB', x: 575, y: 215, nights: '1 Notte (7–8 Gen) + Volo', desc: 'Auberge des Korrigans a Stoneham dopo la ciaspolata alla Jacques-Cartier; l'8 gennaio Wendake, pranzo a Le Piolet e volo diretto YQB → Parigi.' },
+  { id: 'b_par', num: '6', name: 'Parigi → Torino', x: 910, y: 125, nights: '9 Gennaio (Rientro)', desc: 'Atterraggio a Parigi CDG (07:30), passeggiata a Les Halles, boulangerie e Frecciarossa 9287 (15:26–21:20) per Torino Porta Susa.' }
+];
+
+const MAP_STAR_ATTRACTIONS = [
+  { id: 'st_niag', parentX: 155, parentY: 445, name: 'Cascate del Niagara', x: 170, y: 520, type: 'Stella da Toronto (29 Dic)', desc: 'Escursione A/R in treno + bus GO Transit: Horseshoe Falls, Power Station + Tunnel, Winter Festival of Lights e fuochi.' },
+  { id: 'st_mont', parentX: 590, parentY: 270, name: 'Chute Montmorency', x: 645, y: 255, type: 'Stella da Québec City (2 Gen)', desc: 'Raggiunta in bus urbano RTC 800: cascata alta 83 m e cono di ghiaccio Pain de Sucre.' },
+  { id: 'st_levi', parentX: 590, parentY: 270, name: 'Traghetto Lévis', x: 635, y: 300, type: 'Stella da Québec City (3 Gen)', desc: 'Traversata fluviale tra i lastroni di ghiaccio del San Lorenzo con vista frontale sullo Château Frontenac.' },
+  { id: 'st_glac', parentX: 590, parentY: 270, name: 'Hôtel de Glace (Valcartier)', x: 540, y: 245, type: 'Tappa su Route 175 (4 Gen)', desc: 'Sosta lungo la salita in SUV da Québec City verso Saguenay per visitare l'architettura scolpita nel ghiaccio.' },
+  { id: 'st_mash', parentX: 740, parentY: 115, name: 'Mashteuiatsh & Lac St-Jean', x: 655, y: 70, type: 'Stella da Saguenay (5 Gen)', desc: 'Escursione A/R in SUV da Saguenay (~118 km): Musée ilnu de Mashteuiatsh e sponde ghiacciate del Lac Saint-Jean.' },
+  { id: 'st_pulp', parentX: 740, parentY: 115, name: 'La Pulperie (Chicoutimi)', x: 715, y: 155, type: 'Stella da Saguenay (6 Gen)', desc: 'A 10 min dal Gîte di Saguenay: storia industriale Dubuc e la casa dipinta dell'artista Arthur Villeneuve.' },
+  { id: 'st_baie', parentX: 740, parentY: 115, name: 'La Baie & Fiordo Saguenay', x: 825, y: 135, type: 'Stella da Saguenay (6 Gen)', desc: 'Collegata direttamente alla base di Saguenay (~20 min): villaggi colorati della pêche blanche sul ghiaccio della Baie des Ha! Ha! e Fromagerie Boivin.' },
+  { id: 'st_jc', parentX: 575, parentY: 215, name: 'Parc Jacques-Cartier', x: 635, y: 185, type: 'Tappa verso Stoneham (7 Gen)', desc: 'Ciaspolata di 2–3 ore nella valle glaciale lungo la Route 175 Sud prima del check-in all'Auberge des Korrigans.' },
+  { id: 'st_wend', parentX: 575, parentY: 215, name: 'Wendake & Le Piolet', x: 525, y: 205, type: 'Stella da Stoneham (8 Gen)', desc: 'Musée Huron-Wendat, maison longue Ekionkiestha' e pranzo d'addio a Loretteville prima del volo YQB.' }
+];
+
+function renderVectorMap() {
+  const svg = document.getElementById('vectorMapSvg');
+  const showL1 = (currentMapFilter === 'both' || currentMapFilter === 'l1');
+  const showL2 = (currentMapFilter === 'both' || currentMapFilter === 'l2');
+
+  let html = `
+    <defs>
+      <linearGradient id="mapBgGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#EAF4F8"/>
+        <stop offset="50%" stop-color="#F2F8FA"/>
+        <stop offset="100%" stop-color="#E4EFF4"/>
+      </linearGradient>
+      <filter id="shadowFilter" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#163344" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+
+    <rect x="0" y="0" width="980" height="560" rx="24" fill="url(#mapBgGrad)"/>
+
+    <!-- Fiume San Lorenzo & Saguenay stilizzati -->
+    <path d="M 90 500 Q 190 450 280 430 T 420 355 T 590 280 T 760 195 T 940 155 L 940 560 L 90 560 Z" fill="#D5E8F2" opacity="0.62"/>
+    <path d="M 695 215 Q 730 165 785 135 L 845 142 Q 775 180 715 225 Z" fill="#C4DFEE" opacity="0.85"/>
+    <ellipse cx="645" cy="68" rx="44" ry="22" fill="#C4DFEE" opacity="0.85"/>
+
+    <text x="645" y="42" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#2C5B75" opacity="0.65" text-anchor="middle">Lac Saint-Jean</text>
+    <text x="835" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-style="italic" fill="#2C5B75" opacity="0.65">Fiordo del Saguenay</text>
+    <text x="730" y="255" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-style="italic" fill="#2C5B75" opacity="0.55" transform="rotate(-18 730 255)">Fiume San Lorenzo</text>
+    <text x="200" y="542" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-style="italic" fill="#2C5B75" opacity="0.55">Lago Ontario</text>
+
+    <!-- Riquadri ponti aerei Europa -->
+    <rect x="20" y="88" width="115" height="65" rx="14" fill="#ffffff" opacity="0.7" stroke="#93C5E0" stroke-dasharray="3 3"/>
+    <text x="77" y="103" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#2C5B75" text-anchor="middle">PONTE ANDATA</text>
+    <rect x="845" y="88" width="118" height="65" rx="14" fill="#ffffff" opacity="0.7" stroke="#93C5E0" stroke-dasharray="3 3"/>
+    <text x="904" y="103" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#2C5B75" text-anchor="middle">PONTE RITORNO</text>
+  `;
+
+  // LIVELLO 1: Dorsale Basi di Pernottamento
+  if (showL1) {
+    const mainPath = "M 65 125 L 155 445 L 420 345 L 590 270 L 740 115 L 575 215 L 910 125";
+    html += `<path d="${mainPath}" fill="none" stroke="#2C5B75" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.88"/>`;
+  }
+
+  // LIVELLO 2: Raggi di Escursione legati alla propria base reale
+  if (showL2) {
+    MAP_STAR_ATTRACTIONS.forEach(star => {
+      html += `<path d="M ${star.parentX} ${star.parentY} L ${star.x} ${star.y}" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.9"/>`;
+    });
+
+    MAP_STAR_ATTRACTIONS.forEach(star => {
+      const labelAlign = star.x > 760 ? 'start' : (star.x < 560 && star.x > 480 ? 'end' : 'start');
+      const dx = labelAlign === 'end' ? -11 : 11;
+      html += `
+        <g class="cursor-pointer" onclick="showMapDetails('${star.id}', 'l2')">
+          <circle cx="${star.x}" cy="${star.y}" r="7.5" fill="#DF9B42" stroke="#ffffff" stroke-width="2" filter="url(#shadowFilter)"/>
+          <circle cx="${star.x}" cy="${star.y}" r="2.5" fill="#ffffff"/>
+          <text x="${star.x + dx}" y="${star.y + 4}" text-anchor="${labelAlign}" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="700" fill="#925406">
+            ${star.name}
+          </text>
+        </g>
+      `;
+    });
+  }
+
+  // NODI LIVELLO 1
+  if (showL1) {
+    MAP_BASE_STATIONS.forEach(base => {
+      const isCanadaHub = ['1','2','3','4','5'].includes(base.num);
+      const fillCol = isCanadaHub ? '#2C5B75' : '#163344';
+      const labelY = base.y < 140 ? base.y + 28 : base.y - 20;
+      html += `
+        <g class="cursor-pointer" onclick="showMapDetails('${base.id}', 'l1')">
+          <circle cx="${base.x}" cy="${base.y}" r="14" fill="${fillCol}" stroke="#ffffff" stroke-width="2.5" filter="url(#shadowFilter)"/>
+          <text x="${base.x}" y="${base.y + 4.5}" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">${base.num}</text>
+          <text x="${base.x}" y="${labelY}" font-family="'Fraunces', serif" font-size="12" font-weight="700" fill="#163344" text-anchor="middle">${base.name}</text>
+        </g>
+      `;
+    });
+  }
+
+  svg.innerHTML = html;
+}
+
+function setMapLayer(layer) {
+  currentMapFilter = layer;
+  document.getElementById('btnLayerBoth').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer === 'both' ? 'bg-glacier text-white' : 'text-glacier hover:bg-frost'}`;
+  document.getElementById('btnLayer1').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer === 'l1' ? 'bg-glacier text-white' : 'text-glacier hover:bg-frost'}`;
+  document.getElementById('btnLayer2').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer === 'l2' ? 'bg-glacier text-white' : 'text-glacier hover:bg-frost'}`;
+  renderVectorMap();
+}
+
+function showMapDetails(id, layerType) {
+  const card = document.getElementById('mapInfoCard');
+  if (layerType === 'l1') {
+    const item = MAP_BASE_STATIONS.find(b => b.id === id);
+    if (!item) return;
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-display font-bold text-base text-glacier">${item.name}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-glacier text-white text-xs font-mono font-bold">${item.nights}</span>
+      </div>
+      <p class="text-xs sm:text-sm text-fiordo/85 leading-relaxed">${item.desc}</p>
+    `;
+  } else {
+    const item = MAP_STAR_ATTRACTIONS.find(a => a.id === id);
+    if (!item) return;
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-display font-bold text-base text-amberboreale">${item.name}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amberboreale/30 text-xs font-mono font-bold">${item.type}</span>
+      </div>
+      <p class="text-xs sm:text-sm text-fiordo/85 leading-relaxed">${item.desc}</p>
+    `;
+  }
+}
+
+/* ==========================================================================
+   9. CHECKLIST VALIGIA INTERATTIVA (LOCALSTORAGE)
+   ========================================================================== */
+function initPackingChecklist() {
+  const grid = document.getElementById('packingGrid');
+  PACKING_SECTIONS.forEach(sect => {
+    const card = document.createElement('div');
+    card.className = 'bg-white rounded-3xl p-6 border border-glacier/15 shadow-sm ice-cut';
+    const itemsHtml = sect.items.map(it => `
+      <label class="flex items-start gap-3 py-1.5 text-xs sm:text-sm text-fiordo/85 cursor-pointer hover:text-glacier transition">
+        <input type="checkbox" id="${it.id}" class="ice-check pack-check mt-0.5" onchange="togglePackItem('${it.id}')">
+        <span class="leading-snug">${it.text}</span>
+      </label>
+    `).join('');
+
+    card.innerHTML = `
+      <h3 class="font-display text-base sm:text-lg font-bold text-fiordo mb-3 pb-2 border-b border-glacier/10 flex items-center gap-2">
+        <span class="crystal-badge bg-glacier text-white w-6 h-6 flex items-center justify-center text-xs shrink-0">✓</span>
+        <span>${sect.category}</span>
+      </h3>
+      <div class="space-y-1">${itemsHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  PACKING_SECTIONS.forEach(s => {
+    s.items.forEach(it => {
+      const isChecked = localStorage.getItem(`canada_pack_${it.id}`) === 'true';
+      const input = document.getElementById(it.id);
+      if (input) input.checked = isChecked;
+    });
+  });
+  updatePackingProgress();
+}
+
+function togglePackItem(id) {
+  const input = document.getElementById(id);
+  if (input) {
+    localStorage.setItem(`canada_pack_${id}`, input.checked);
+    updatePackingProgress();
+  }
+}
+
+function updatePackingProgress() {
+  const all = document.querySelectorAll('.pack-check');
+  const checked = Array.from(all).filter(i => i.checked).length;
+  const total = all.length;
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  document.getElementById('packProgressBar').style.width = pct + '%';
+  document.getElementById('packPctText').textContent = pct + '%';
+  document.getElementById('packCountText').textContent = `${checked} di ${total} Elementi Pronti`;
+}
+
+/* ==========================================================================
+   10. GRAFICI CHART.JS SUI DATI REALI DELLA SPEDIZIONE
+   ========================================================================== */
+function initCharts() {
+  new Chart(document.getElementById('chartExperience'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Natura Artica & Ciaspole', 'Esplorazione Urbana', 'Ristoranti & Terroir', 'Musei & Cultura Indigena', 'Treni VIA Rail & Frecciarossa', 'Guida SUV Invernale'],
+      datasets: [{
+        data: [30, 26, 16, 12, 10, 6],
+        backgroundColor: ['#2C5B75', '#93C5E0', '#DF9B42', '#2E5B44', '#C86D3B', '#163344'],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+    }
+  });
+
+  new Chart(document.getElementById('chartThermal'), {
+    type: 'bar',
+    data: {
+      labels: ['Indoor Riscaldati (+21°C)', 'Outdoor Invernale (-5°/-25°C)', 'Treni & SUV Climatizzati'],
+      datasets: [{
+        label: 'Quota Tempo (%)',
+        data: [48, 34, 18],
+        backgroundColor: ['#2E5B44', '#93C5E0', '#2C5B75'],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, max: 60, title: { display: true, text: 'Percentuale (%)' } } }
+    }
+  });
+
+  new Chart(document.getElementById('chartGeo'), {
+    type: 'polarArea',
+    data: {
+      labels: ['Québec City (3n)', 'Saguenay & Lac St-Jean (3n)', 'Toronto & Niagara (2n)', 'Montréal (2n)', 'Stoneham (1n)', 'Dublino + Volo (2n)'],
+      datasets: [{
+        data: [3, 3, 2, 2, 1, 2],
+        backgroundColor: ['#2C5B75', '#2E5B44', '#93C5E0', '#DF9B42', '#C86D3B', '#CBD5E1']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+    }
+  });
+
+  new Chart(document.getElementById('chartBudget'), {
+    type: 'bar',
+    data: {
+      labels: ['Alloggi Confermati', 'Voli A/R & Treni', 'SUV Hertz + Cauzione', 'Attrazioni & Pass Sépaq', 'Ristorazione & Spese'],
+      datasets: [{
+        label: 'Quota (%)',
+        data: [30, 32, 14, 8, 16],
+        backgroundColor: ['#2C5B75', '#C86D3B', '#163344', '#2E5B44', '#DF9B42'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'Incidenza (%)' } } }
+    }
+  });
+}
+
+/* ==========================================================================
+   11. NEVE LEGGERA, MENU MOBILE E SCROLLSPY
+   ========================================================================== */
+function initSnowfall() {
+  const container = document.getElementById('snowfall');
+  for (let i = 0; i < 20; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = '❄';
+    const size = 10 + Math.random() * 11;
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = size + 'px';
+    f.style.opacity = (0.22 + Math.random() * 0.35).toString();
+    const duration = 13 + Math.random() * 14;
+    const delay = Math.random() * -20;
+    f.animate([
+      { transform: 'translateY(-15px) translateX(0)' },
+      { transform: `translateY(105vh) translateX(${(Math.random() * 80 - 40)}px)` }
+    ], {
+      duration: duration * 1000,
+      delay: delay * 1000,
+      iterations: Infinity,
+      easing: 'linear'
+    });
+    container.appendChild(f);
+  }
+}
+
+document.getElementById('mobileNavBtn').onclick = () => {
+  document.getElementById('mobileNav').classList.toggle('hidden');
+};
+document.querySelectorAll('#mobileNav a').forEach(a => {
+  a.onclick = () => document.getElementById('mobileNav').classList.add('hidden');
+});
+
+const navLinks = document.querySelectorAll('[data-nav]');
+const sections = ['itinerario', 'mappa', 'valigia', 'statistiche', 'missione'].map(id => document.getElementById(id));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s => s && observer.observe(s));
+
+window.addEventListener('DOMContentLoaded', () => {
+  initItinerary();
+  renderVectorMap();
+  initPackingChecklist();
+  initCharts();
+  updateTournamentSummary();
+  renderPassportAlbum();
+  initSnowfall();
+});
+</script>
+</body>
+</html>
