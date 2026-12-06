@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada &amp; Grande Nord — Guida di Viaggio Offline (27 Dic 2026 – 9 Gen 2027)</title>
+<style>
+  :root {
+    --bg: #f6f9fb;
+    --surface: #ffffff;
+    --surface-alt: #eaf1f6;
+    --primary: #1d4e6b;
+    --primary-dark: #103247;
+    --accent: #c4622d;
+    --amber: #b4690e;
+    --amber-bg: #fef7e8;
+    --pine: #245740;
+    --pine-bg: #eaf5ef;
+    --text: #142836;
+    --muted: #526878;
+    --border: #d4e1ea;
+    --shadow: 0 6px 20px rgba(16, 50, 71, 0.08);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1821;
+      --surface: #132430;
+      --surface-alt: #1b3140;
+      --primary: #6cb4de;
+      --primary-dark: #9ed2f0;
+      --accent: #eb8a54;
+      --amber: #f0b156;
+      --amber-bg: #2b2112;
+      --pine: #67c497;
+      --pine-bg: #132c21;
+      --text: #e9f1f6;
+      --muted: #9eb3c2;
+      --border: #264052;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.6rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+  .brand {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--primary);
+    white-space: nowrap;
+    margin-right: 0.4rem;
+    text-decoration: none;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .nav-link:hover, .nav-link.active { color: #0c1821; }
+  }
+
+  /* Hero / Overview */
+  .hero {
+    background: linear-gradient(135deg, #103247 0%, #1d4e6b 60%, #245740 100%);
+    color: #ffffff;
+    padding: 2.2rem 1rem 2.5rem;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .badge-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.65rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  .hero p {
+    margin: 0 0 1.4rem;
+    max-width: 760px;
+    color: rgba(255,255,255,0.88);
+    font-size: 0.98rem;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 0.85rem;
+  }
+  .kpi-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+    display: block;
+  }
+  .kpi-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: block;
+    margin: 0.15rem 0;
+  }
+  .kpi-sub {
+    font-size: 0.74rem;
+    opacity: 0.85;
+  }
+
+  /* Sections */
+  section {
+    padding: 2.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-header {
+    margin-bottom: 1.3rem;
+  }
+  .sec-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    color: var(--primary-dark);
+  }
+  .sec-desc {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  /* Action Links (Maps & Tel) */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+  .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.72rem;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    cursor: pointer;
+  }
+  .chip-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip-btn:hover { color: #0c1821; }
+  }
+  .chip-btn.tel {
+    background: var(--pine-bg);
+    color: var(--pine);
+    border-color: transparent;
+  }
+  .chip-btn.food {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border-color: transparent;
+  }
+
+  /* Day Selector & Day View */
+  .day-selector {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .day-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.5rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .day-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  @media (prefers-color-scheme: dark) {
+    .day-pill.active { color: #0c1821; }
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .day-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--surface-alt);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    margin-bottom: 0.35rem;
+  }
+  .day-title {
+    margin: 0.2rem 0;
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+  }
+  .day-meta {
+    font-size: 0.84rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .info-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 0.9rem;
+  }
+  .info-box.grocery {
+    background: var(--pine-bg);
+    border-left-color: var(--pine);
+  }
+  .info-box.planb {
+    background: var(--amber-bg);
+    border-left-color: var(--amber);
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 1.35rem;
+    border-left: 2px dashed var(--border);
+    margin: 1rem 0;
+  }
+  .t-item {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+  .t-item:last-child { margin-bottom: 0; }
+  .t-dot {
+    position: absolute;
+    left: -1.78rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--surface);
+  }
+  .t-dot.food { background: var(--amber); }
+  .t-dot.transport { background: var(--pine); }
+  .t-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--surface-alt);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .t-title {
+    margin: 0.3rem 0 0.25rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+  .t-desc {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text);
+  }
+
+  /* Expandable Accordion / Guide Panels */
+  details.guide-box {
+    margin-top: 0.75rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.65rem 0.85rem;
+  }
+  details.guide-box summary {
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--primary-dark);
+  }
+  details.guide-box p, details.guide-box ul {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  /* Audio Player Offline (Web Speech API) */
+  .audio-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .audio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+  .btn-play {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-play { color: #0c1821; }
+  }
+  .btn-sec {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.42rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.87rem;
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.15rem;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .check-item.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    background: var(--surface-alt);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 0.5rem 0 1rem;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--pine);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    text-align: left;
+  }
+  th, td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 800;
+    color: var(--primary-dark);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Interactive Vector Map */
+  .map-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1rem;
+  }
+  svg text { font-family: system-ui, -apple-system, sans-serif; }
+
+  /* Personal Notes */
+  textarea.note-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.7rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: var(--bg);
+    color: var(--text);
+    margin-top: 0.4rem;
+  }
+
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .small { font-size: 0.8rem; color: var(--muted); }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAVIGATION -->
+<nav class="topbar" aria-label="Menu principale">
+  <div class="topbar-inner">
+    <a href="#overview" class="brand">❄️ CANADA 26/27</a>
+    <a href="#overview" class="nav-link">📌 Overview</a>
+    <a href="#itinerario" class="nav-link">🗺️ Giorno per Giorno</a>
+    <a href="#audioguide" class="nav-link">🎧 Audioguide</a>
+    <a href="#checklist" class="nav-link">🎒 Checklist</a>
+    <a href="#alloggi-trasporti" class="nav-link">🏨 Alloggi &amp; Trasporti</a>
+    <a href="#budget" class="nav-link">💰 Budget &amp; Prenotazioni</a>
+    <a href="#giochi" class="nav-link">🎲 Torneo Coppia</a>
+    <a href="#emergenze" class="nav-link">🚨 Emergenze</a>
+  </div>
+</nav>
+
+<!-- HERO / OVERVIEW & LOGISTICA -->
+<header id="overview" class="hero">
+  <div class="container">
+    <span class="badge-pill">27 Dicembre 2026 – 9 Gennaio 2027 • 14 Giorni / 12 Notti in Struttura</span>
+    <h1>Dall'Atlantico d'Irlanda al Silenzio Boreale del Québec</h1>
+    <p>
+      Guida operativa 100% offline per <strong>Paolo Boggio</strong> e <strong>Nadia Provenza</strong>:
+      Torino → Dublino → Toronto → Cascate del Niagara → Montréal → Québec City → Saguenay &amp; Lac Saint-Jean → Jacques-Cartier &amp; Stoneham → Wendake → Parigi → Torino.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Viaggiatori &amp; eTA</span>
+        <span class="kpi-val">2 Adulti</span>
+        <span class="kpi-sub">Paolo (YD2753762) • Nadia (YC3698085)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Basi &amp; Pernotti</span>
+        <span class="kpi-val">6 Strutture / 12 Notti</span>
+        <span class="kpi-sub">Dublino, Toronto, Montréal, Québec, Saguenay, Stoneham</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Trasporti Principali</span>
+        <span class="kpi-val">4 Voli • 3 Treni • SUV</span>
+        <span class="kpi-sub">VIA Rail #62/#22 • Hertz 4–8 Gen • Frecciarossa</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Franchigia Bagagli</span>
+        <span class="kpi-val">1 Stiva 23kg + 2 Cabina</span>
+        <span class="kpi-sub">Stiva su Paolo (AC801 &amp; TS116); Nadia solo cabina</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- SEZIONE 1: OVERVIEW LOGISTICO & MAPPA SCHEMATICA -->
+  <section aria-labelledby="tit-overview">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Regole d'Oro &amp; Orientamento</span>
+        <h2 id="tit-overview" class="sec-title">📌 Overview &amp; Logistica Rapida</h2>
+        <p class="sec-desc">Riepilogo operativo dei documenti, delle regole alimentari accorpate e della mappa schematica delle tappe.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.2rem;">
+        <div class="card">
+          <strong>🛂 Documenti &amp; Valichi</strong>
+          <ul style="padding-left:1.1rem; margin:0.5rem 0 0; font-size:0.86rem;">
+            <li><strong>Paolo Boggio:</strong> Passaporto <span class="mono">YD2753762</span> • eTA <span class="mono">J538841072</span> (scad. 2031/10/01)</li>
+            <li><strong>Nadia Provenza:</strong> Passaporto <span class="mono">YC3698085</span> • eTA <span class="mono">J538439790</span> (scad. 2031/09/08)</li>
+            <li><strong>Auto Hertz (4–8 Gen):</strong> Patente IT + Patente Internazionale + Carta di credito fisica Paolo (cauzione <span class="mono">469,98 CAD</span>).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>🧳 Regola Bagagli A/R</strong>
+          <ul style="padding-left:1.1rem; margin:0.5rem 0 0; font-size:0.86rem;">
+            <li><strong>Andata (FR3619 + AC 801):</strong> Paolo ha 1 stiva (23 kg) + cabina; Nadia solo cabina + articolo personale (su Air Canada <em>Economy Basic</em> max 55×40×23 cm).</li>
+            <li><strong>Ritorno (Air Transat TS 116):</strong> Paolo (<span class="mono">TSIM2Y</span>) ha 1 stiva 23 kg; Nadia (<span class="mono">EWKZHR</span>) solo cabina.</li>
+            <li>Tenere la stiva sui 18–19 kg all'andata per spazio acquisti locali.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>🥪 Strategia Spese Alimentari</strong>
+          <ul style="padding-left:1.1rem; margin:0.5rem 0 0; font-size:0.86rem;">
+            <li><strong>28 Dic (Toronto):</strong> Spesa unica per colazioni e pranzi al sacco del 29 e 30 dic.</li>
+            <li><strong>29 Dic (Niagara):</strong> Spesa al market di Niagara per pranzo al sacco treno VIA 62 del 30 dic.</li>
+            <li><strong>30 Dic (Montréal):</strong> Market/dépanneur per snack/panino treno VIA 22 del 1° gen.</li>
+            <li><strong>1–2 Gen (Québec):</strong> Spesa per cucina condivisa + pranzi sacco 2, 3 e 4 gen.</li>
+            <li><strong>4 Gen (Saguenay):</strong> Spesa unica IGA/Metro per colazioni, cene e pranzi sacco 5–7 gen.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mappa Vettoriale Offline -->
+      <div class="map-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+          <strong>🧭 Mappa Vettoriale Offline dell'Itinerario (Tocca una tappa)</strong>
+          <span class="small">Senza connessione Internet • Clicca sui nodi per orari e basi</span>
+        </div>
+        <svg id="routeSvg" viewBox="0 0 920 340" style="width:100%; height:auto; display:block; background:var(--surface-alt); border-radius:12px;" role="img" aria-label="Mappa schematica del viaggio in Canada"></svg>
+        <div id="mapDetail" class="info-box" style="margin-top:0.75rem; margin-bottom:0;">
+          Tocca un nodo sulla mappa (Toronto, Niagara, Montréal, Québec City, Saguenay, Lac Saint-Jean, Jacques-Cartier / Stoneham) per visualizzare base, date e spostamenti.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: PROGRAMMA GIORNO PER GIORNO (14 TAPPE) -->
+  <section id="itinerario" aria-labelledby="tit-itinerario">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Tappe 1 – 14 • Dal 27 Dicembre 2026 al 9 Gennaio 2027</span>
+        <h2 id="tit-itinerario" class="sec-title">🗺️ Programma Giorno per Giorno</h2>
+        <p class="sec-desc">Seleziona il giorno per consultare orari, versioni operative, spesa alimentari accorpata, Piano B, mini-guida culturale e link diretti alle mappe.</p>
+      </div>
+
+      <div id="daySelector" class="day-selector" role="tablist" aria-label="Selettore giornate"></div>
+      <div id="dayContainer"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3: AUDIOGUIDE OFFLINE (WEB SPEECH API) -->
+  <section id="audioguide" aria-labelledby="tit-audio">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">18 Tracce Georeferenziate • Sintesi Vocale Locale</span>
+        <h2 id="tit-audio" class="sec-title">🎧 Audioguide Offline</h2>
+        <p class="sec-desc">Ascolta le tracce narrative direttamente dallo smartphone anche in modalità aereo tramite la voce italiana integrata nel browser (<span class="mono">speechSynthesis</span>).</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <strong>Controllo Lettore Vocale Offline</strong>
+          <div id="audioStatus" class="small">Pronto. Seleziona una traccia qui sotto per avviare la narrazione.</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <label class="small" for="voiceRate">Velocità:</label>
+          <select id="voiceRate" class="btn-sec">
+            <option value="0.9">0.9x (Rilassata)</option>
+            <option value="1" selected>1.0x (Naturale)</option>
+            <option value="1.15">1.15x (Dinamica)</option>
+          </select>
+          <button type="button" class="btn-sec" onclick="stopAudio()">⏹️ Stop</button>
+        </div>
+      </div>
+
+      <div id="audioList"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4: CHECKLIST BAGAGLIO INTERATTIVA -->
+  <section id="checklist" aria-labelledby="tit-checklist">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Inverno Canadese (-5°C / -25°C) • Salvataggio Automatico</span>
+        <h2 id="tit-checklist" class="sec-title">🎒 Checklist Bagaglio &amp; Preparativi</h2>
+        <p class="sec-desc">Spunta gli articoli man mano che prepari i bagagli (1 valigia stiva Paolo max 23 kg + 2 bagagli a mano + 2 articoli personali). Lo stato resta salvato offline sul dispositivo.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
+          <span>Avanzamento Preparazione Bagaglio</span>
+          <span id="checkProgressLabel">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-wrap">
+          <div id="checkProgressBar" class="progress-bar"></div>
+        </div>
+        <button type="button" class="btn-sec" onclick="resetChecklist()">Ripristina spunte</button>
+      </div>
+
+      <div id="checklistGrid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 5: ALLOGGI & TRASPORTI -->
+  <section id="alloggi-trasporti" aria-labelledby="tit-alloggi">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">6 Strutture Confermate (12 Notti) + Voli, Treni &amp; SUV Hertz</span>
+        <h2 id="tit-alloggi" class="sec-title">🏨 Alloggi &amp; Trasporti</h2>
+        <p class="sec-desc">Tutti i codici di conferma, orari di check-in/check-out, indirizzi cliccabili per Google Maps e numeri telefonici diretti.</p>
+      </div>
+
+      <h3 style="margin:0 0 0.75rem; color:var(--primary-dark);">Alloggi Confermati</h3>
+      <div id="staysGrid" class="grid-2" style="margin-bottom:1.6rem;"></div>
+
+      <h3 style="margin:0 0 0.75rem; color:var(--primary-dark);">Voli, Treni &amp; Noleggio Auto</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data &amp; Orario</th>
+              <th>Mezzo / Tratta</th>
+              <th>Riferimenti &amp; Posti</th>
+              <th>Dettagli Operativi &amp; Bagagli</th>
+            </tr>
+          </thead>
+          <tbody id="transportsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 6: BUDGET, INGRESSI & RISTORANTI -->
+  <section id="budget" aria-labelledby="tit-budget">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Riepilogo Economico &amp; Voucher Prenotati</span>
+        <h2 id="tit-budget" class="sec-title">💰 Budget &amp; Spese / Prenotazioni</h2>
+        <p class="sec-desc">Voci già saldate, saldi residui in loco, ingressi prenotati e ristoranti riservati.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <strong>🎟️ Ingressi &amp; Attività Confermate</strong>
+          <ul style="padding-left:1.1rem; margin:0.6rem 0 0; font-size:0.86rem;">
+            <li><strong>28 Dic — Pocket Planet Canada (Toronto):</strong> 2x General Admission Flex Ticket • Rif. <span class="mono">158781669</span> • <strong>$74,58 CAD</strong> (pagati) • <em>10 Dundas St E</em></li>
+            <li><strong>29 Dic — Niagara GO Train + 24h WEGO Bus:</strong> Ordine <span class="mono">#189455689</span> • <strong>$68,00 CAD</strong> (pagati)</li>
+            <li><strong>29 Dic — Niagara Parks Power Station + Tunnel:</strong> Ordine <span class="mono">#189456127</span> • <strong>$74,02 CAD</strong> (pagati, chiusura 17:00)</li>
+            <li><strong>2 Gen — Parc de la Chute-Montmorency (Sépaq):</strong> 2 adulti • Rif. <span class="mono">42109830</span> (<span class="mono">P34848330911283667150 / 7151</span>) • <strong>$23,96 CAD</strong> (pagati)</li>
+            <li><strong>4 Gen — Hôtel de Glace (Valcartier):</strong> 2 voucher Tuango ordine <span class="mono">LD-01274919</span> • Codici <span class="mono">AMXXBG3CFEQ</span> &amp; <span class="mono">AMXXBDAWNTG</span> • <strong>$62,06 CAD</strong> (pagati, validi fino al 21/03/2027)</li>
+            <li><strong>7 Gen — Parc national de la Jacques-Cartier:</strong> Ingresso giornaliero Sépaq per 2 persone consolidato (+ noleggio ciaspole in loco entro le 15:45)</li>
+            <li><strong>Da acquistare in loco:</strong> Basilica Notre-Dame Montréal (~16 CAD/ad.), traghetto Québec–Lévis (~4,25 CAD/tratta), La Pulperie Chicoutimi ($19 CAD/ad., mer–dom 10–16), Musée Huron-Wendat (~16–19,69 CAD/ad., 10–18).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>🍽️ Ristoranti Prenotati &amp; Tappe Gusto</strong>
+          <ul style="padding-left:1.1rem; margin:0.6rem 0 0; font-size:0.86rem;">
+            <li><strong>28 Dic (Sera) — Market Street Catch (Toronto):</strong> <em>14 Market St</em> (11:00–22:00) — Lobster Roll (walk-in).</li>
+            <li><strong>30 Dic (Sera) — Rue Saint-Denis (Montréal):</strong> <em>La Poutinerie – Smash Burger</em> (3634 Rue Saint-Denis) o <em>Ô'Brochettes</em> (2018 Rue Saint-Denis) + pub <em>Chez Miller</em> (1840 Rue Atateken).</li>
+            <li><strong>31 Dic ore 19:30 — 3 Brasseurs Saint-Paul (Montréal):</strong> <em>105 Rue Saint-Paul East</em> • Conferma <span class="mono">B117-5A3A-FA55-7D8A</span> (2 pers., tariffa regolare).</li>
+            <li><strong>3 Gen ore 20:00 — La Bûche (Québec City):</strong> <em>49 Rue Saint-Louis</em> • Prenotazione confermata (2 pers.).</li>
+            <li><strong>7 Gen ore 20:30 — La Souche Stoneham:</strong> <em>22 1ère Avenue, Stoneham</em> • Prenotazione confermata (2 pers.).</li>
+            <li><strong>8 Gen ore 12:30 — Le Piolet - Loretteville:</strong> <em>103 Rue Racine, Québec</em> • Prenotazione confermata (2 pers.).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <strong>💳 Riepilogo Costi Principali Già Emessi &amp; Saldi da Versare</strong>
+        <div class="grid-3" style="margin-top:0.6rem; font-size:0.86rem;">
+          <div class="info-box" style="margin:0;">
+            <strong>Voli &amp; Treni in EUR</strong><br>
+            • Ryanair TRN→DUB: <strong>€ 210,35</strong><br>
+            • Air Canada DUB→YYZ: <strong>€ 616,25</strong> (Paolo) + <strong>€ 510,25</strong> (Nadia)<br>
+            • Air Transat YQB→CDG: <strong>€ 371,64</strong> (Paolo) + <strong>€ 315,74</strong> (Nadia)<br>
+            • Frecciarossa CDG/Lyon→Torino: <strong>€ 158,00</strong> (€ 79 × 2)
+          </div>
+          <div class="info-box" style="margin:0;">
+            <strong>Alloggi Pagati / Prenotati</strong><br>
+            • Dublino Crowne Plaza: <strong>€ 118,34</strong> (pagato)<br>
+            • Toronto Clarence Park: <strong>344,96 CAD</strong> (172,48 pagati + <strong>172,48 CAD saldo</strong>)<br>
+            • Montréal Manoir Sherbrooke: <strong>379,36 CAD</strong> (~€ 241,55)<br>
+            • Québec Hôtel AtypiQ: <strong>459,12 CAD</strong> (+150 CAD cauzione)<br>
+            • Saguenay Gîte Haut des Arbres: <strong>428,94 CAD</strong> (~€ 273)<br>
+            • Stoneham Auberge Korrigans: <strong>107,10 CAD</strong> (pagato)
+          </div>
+          <div class="info-box planb" style="margin:0;">
+            <strong>Extra Obbligatori al Ritiro Auto (4 Gen)</strong><br>
+            • Conducente aggiuntivo Hertz: <strong>€ 75,00</strong><br>
+            • Deposito cauzionale su carta Paolo: <strong>469,98 CAD</strong> (sbloccato a fine noleggio)<br>
+            • Carburante: politica pieno/livello iniziale da ripristinare prima delle 16:30 dell'8 gen.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 7: GRANDE TORNEO CANADESE PAOLO VS NADIA -->
+  <section id="giochi" aria-labelledby="tit-giochi">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">7 Format di Viaggio • Segnapunti Offline</span>
+        <h2 id="tit-giochi" class="sec-title">🎲 Il Grande Torneo Canadese: Paolo vs Nadia</h2>
+        <p class="sec-desc">Segna i punti durante il viaggio (1 pt missione/foto valida, +1 pt contatto con persone del posto, +1 pt voto identico tra giudici).</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div>
+          <strong>Segnapunti Live (Salvataggio Automatico)</strong>
+          <div class="small">Aggiorna il punteggio tappa dopo tappa</div>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <div style="background:var(--surface-alt); padding:0.6rem 1rem; border-radius:12px; text-align:center;">
+            <span class="small" style="display:block; font-weight:700;">PAOLO</span>
+            <strong id="scorePaolo" style="font-size:1.5rem; color:var(--primary);">0</strong>
+            <div style="margin-top:0.3rem; display:flex; gap:0.3rem;">
+              <button type="button" class="btn-sec" onclick="addScore('paolo', -1)">-1</button>
+              <button type="button" class="btn-play" onclick="addScore('paolo', 1)">+1</button>
+            </div>
+          </div>
+          <div style="background:var(--surface-alt); padding:0.6rem 1rem; border-radius:12px; text-align:center;">
+            <span class="small" style="display:block; font-weight:700;">NADIA</span>
+            <strong id="scoreNadia" style="font-size:1.5rem; color:var(--accent);">0</strong>
+            <div style="margin-top:0.3rem; display:flex; gap:0.3rem;">
+              <button type="button" class="btn-sec" onclick="addScore('nadia', -1)">-1</button>
+              <button type="button" class="btn-play" onclick="addScore('nadia', 1)">+1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <details class="guide-box" open>
+          <summary>1. Il Gioco dei 2 Locandieri (Voti 1–5 per Alloggio, max 30 pt)</summary>
+          <p><strong>5 Categorie fisse:</strong> Calore anti-ibernazione • Prova Materasso &amp; Cuscini • Bagno &amp; Doccia Bollente • Sorriso &amp; Accoglienza • Posizione &amp; Atmosfera.<br>
+          <strong>Categorie speciali:</strong> Dublino (<em>Effetto Pre-Volo</em>) • Toronto (<em>Spirito Zaino in Spalla</em>) • Montréal (<em>Fascino Scale &amp; Quartiere</em>) • Québec (<em>Genialità AtypiQ &amp; Cucina</em>) • Saguenay (<em>Rifugio Grande Nord</em>) • Stoneham (<em>Coccola Post-Ciaspolata</em>).</p>
+        </details>
+        <details class="guide-box" open>
+          <summary>2. Il Gioco dei 2 Ristoratori (Voti 1–5 per Locale, max 25 pt)</summary>
+          <p><strong>4 Categorie fisse:</strong> Tana Calda • Gusto &amp; Sostanza • Sorriso al Tavolo • Conto &amp; Coscienza.<br>
+          <strong>Categorie speciali:</strong> Nando's (<em>Indice Peri-Peri</em>) • Peameal Bacon (<em>Morso #1</em>) • Market Street Catch (<em>Effetto Oceano</em>) • Niagara (<em>Velocità Pit-Stop</em>) • Poutinerie/Ô'Brochettes (<em>Scricchiolio &amp; Calore</em>) • Chez Miller (<em>Tifo Pub</em>) • Bagel (<em>Forno a Legna</em>) • 3 Brasseurs (<em>Brindisi Fine Anno</em>) • La Bûche (<em>Indice Boscaiolo</em>) • Boivin/Saguenay (<em>Orgoglio del Fiordo</em>) • La Souche (<em>Birra &amp; Recupero</em>) • Le Piolet (<em>Ultimo Sapore Canada</em>) • Boulangerie Parigi (<em>Croccantezza Parigina</em>).</p>
+        </details>
+        <details class="guide-box">
+          <summary>3. Il Gioco dei 2 Esploratori (Musei &amp; Cacce al Tesoro)</summary>
+          <p><strong>3 Scelte obbligatorie:</strong> La Regola d'Oro (opera più bella) • La Bocciata • La Stramba.<br>
+          <strong>Cacce al Tesoro:</strong> Pocket Planet (bandierine canadesi, scena buffa, mezzo minuscolo) • Niagara Power Station (ingranaggio/manometro, punto più vicino all'acqua, dettaglio inizio '900) • Notre-Dame Montréal (dettagli dorati, intaglio ligneo) • Musée Ilnu Mashteuiatsh (parola <em>innu-aimun</em>, oggetto lago d'inverno, racconto natura) • La Pulperie (dettaglio invernale in Arthur Villeneuve, animale, volto espressivo) • Musée Huron-Wendat (architettura <em>maison longue Ekionkiestha'</em>, perline/cuoio, simbolo natura).</p>
+        </details>
+        <details class="guide-box">
+          <summary>4–7. Vagabondi, Foto di Coppia, Prima/Dopo &amp; Giochi Treno</summary>
+          <p><strong>Vagabondi:</strong> Graffiti Alley, Nathan Phillips Sq., Distillery District, Niagara Parkway, Mont-Royal &amp; Plateau, Esplanade Tranquille, Old Port, Haute-Ville &amp; Petit-Champlain, Montmorency &amp; Piane di Abramo, Lac Saint-Jean &amp; La Baie, Jacques-Cartier, Les Halles.<br>
+          <strong>Foto Coppia:</strong> Foto "Sexy-Mica-Tanto" in tutina termica • Paparazzi Segreti (max 1/giorno: buffo, sognante, romantico) • Cartoline obbligatorie • Album del Nord (animale, luogo cozy, freddo puro, bianco assoluto).<br>
+          <strong>Prima &amp; Dopo:</strong> Foto specchio imbarchi + Capsula delle Aspettative (su VIA #62 all'andata, riascoltata su Frecciarossa 9287).<br>
+          <strong>Giochi Treno:</strong> Bingo del Finestrino (spazzaneve, casa nel bosco, fiume ghiacciato, cartello curioso) • Chi è il Nostro Vicino? • Top 3 Lampo • Indovina il Suono / Parola québécoise.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 8: EMERGENZE & CONTATTI -->
+  <section id="emergenze" aria-labelledby="tit-emergenze">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Numeri Rapidi &amp; Assistenza Stradale / Viaggio</span>
+        <h2 id="tit-emergenze" class="sec-title">🚨 Emergenze &amp; Contatti Utili</h2>
+        <p class="sec-desc">Tasti di chiamata diretta per emergenze, strutture, autonoleggio Hertz e viabilità invernale.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <strong>🆘 Numeri d'Emergenza</strong>
+          <div class="btn-row">
+            <a class="chip-btn tel" href="tel:911">📞 911 (Canada: Polizia/Ambulanza/Vigili)</a>
+            <a class="chip-btn tel" href="tel:112">📞 112 (Europa: Dublino &amp; Parigi)</a>
+            <a class="chip-btn tel" href="tel:511">📞 511 (Québec 511 Meteo &amp; Strade)</a>
+          </div>
+          <p class="small" style="margin-top:0.6rem;">In Québec prima di mettersi alla guida su Route 175/170/169 controllare sempre lo stato delle carreggiate su Québec 511.</p>
+        </div>
+
+        <div class="card">
+          <strong>🚗 Hertz &amp; Trasporti</strong>
+          <div class="btn-row">
+            <a class="chip-btn tel" href="tel:+14186941224">📞 Hertz Ritiro Côte du Palais (+1 418-694-1224)</a>
+            <a class="chip-btn tel" href="tel:+14188711571">📞 Hertz Aeroporto YQB (+1 418-871-1571)</a>
+            <a class="chip-btn tel" href="tel:+18006656527">📞 Sépaq Prenotazioni (+1 800-665-6527)</a>
+            <a class="chip-btn tel" href="tel:+18776427275">📞 Niagara Parks (+1 877-642-7275)</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>🏨 Contatti Diretti Strutture</strong>
+          <div class="btn-row">
+            <a class="chip-btn tel" href="tel:+35318628888">📞 Crowne Plaza Dublino (+353 1 862 8888)</a>
+            <a class="chip-btn tel" href="tel:+14165917387">📞 Clarence Park Toronto (+1 416-591-7387)</a>
+            <a class="chip-btn tel" href="tel:+15148450915">📞 Manoir Sherbrooke Montréal (+1 514-845-0915)</a>
+            <a class="chip-btn tel" href="tel:+14188154667">📞 Host Gîte Saguenay (+1 418-815-4667)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <strong>📝 Note Personali Libere (Salvate in Locale sul Dispositivo)</strong>
+        <textarea id="globalNotes" class="note-input" rows="3" placeholder="Annota qui codici extra, orari aggiornati, numeri di posto o promemoria dell'ultimo minuto..."></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Canada &amp; Grande Nord • Guida Offline Standalone (27 Dicembre 2026 – 9 Gennaio 2027)</strong><br>
+  Tutti i dati, le mappe vettoriali, le checklist e il sintetizzatore vocale funzionano senza connessione Internet.
+</footer>
+
+<script>
+/* =========================================================================
+   1. DATI COMPLETI DELLE 14 TAPPE (FEDELI ALL'ITINERARIO MASTER)
+   ========================================================================= */
+const DAYS_DATA = [
+  {
+    day: 1,
+    date: "Domenica 27 Dicembre 2026",
+    title: "Partenza da Torino e Scalo a Dublino",
+    base: "Crowne Plaza Dublin Airport (Northwood Park, Dublin 9) — Conf. #87178663",
+    transit: "Volo Ryanair FR3619 Torino (TRN) 09:35 → Dublino (DUB) 11:05 (Rif. WYL6VX) • Coll. 28 dic: Air Canada AC 801 DUB T1 09:00 → Toronto YYZ T1 11:10",
+    grocery: "Nessuna spesa al supermercato prevista (pasto e spuntino inclusi sul volo Air Canada AC 801 del mattino seguente).",
+    planB: "Check-in ufficiale al Crowne Plaza dalle 16:00: lasciare i bagagli in deposito e valutare tra cena/delivery in camera oppure cena presto fuori (es. Nando's all'Omni Park Shopping Centre) per contenere stanchezza e spese prima del volo intercontinentale.",
+    maps: [
+      { label: "Crowne Plaza Dublin Airport", q: "Crowne Plaza Dublin Airport, Northwood Park, Dublin 9" },
+      { label: "Omni Park Shopping Centre", q: "Omni Park Shopping Centre, Santry, Dublin" }
+    ],
+    timeline: [
+      { time: "09:35 – 11:05", type: "transport", title: "Volo Ryanair FR3619 Torino (TRN) → Dublino (DUB)", desc: "Prenotazione WYL6VX (€ 210,35 totali): Paolo Boggio con bagaglio registrato 23 kg, priorità e 2 bagagli a mano; Nadia Provenza con priorità e 2 bagagli a mano. Trasferimento verso l'area aeroportuale / hotel." },
+      { time: "11:30 – 16:00", type: "sight", title: "Deposito Bagagli & Pomeriggio Leggero a Dublino", desc: "Check-in al Crowne Plaza Dublin Airport dalle 16:00 (check-out entro le 12:00 del 28 dic). Deposito bagagli in hotel e riposo o breve passeggiata leggera." },
+      { time: "19:00 – 21:30", type: "food", title: "Cena e Riposo Pre-Volo Intercontinentale", desc: "Scelta tra ordine delivery/cena in camera in hotel oppure cena presto fuori (es. Nando's all'Omni Park Shopping Centre). Controllo eTA approvati (J538841072 e J538439790) e passaporti." }
+    ],
+    guide: {
+      storia: "Dublino (Baile Átha Cliath) nasce come insediamento vichingo alla foce del Liffey prima di diventare avamposto normanno e capitale dell'Irlanda. L'area di Dublin 9 (Santry e Northwood) è una zona residenziale e verde tranquilla a pochi minuti dai terminal.",
+      curiosita: "Gli irlandesi sono celebri per l'accoglienza informale (craic). In inverno le giornate sono brevi e umide: vestirsi a strati evita sbalzi termici prima del volo transatlantico.",
+      cibo: "Se scegliete Nando's all'Omni Park Shopping Centre (pollo marinato al peri-peri), dosate con attenzione il livello di piccantezza per dormire serenamente prima della sveglia presto.",
+      cultura: "Dublino è Città della Letteratura UNESCO: da James Joyce (Ulisse, Gente di Dublino) a Samuel Beckett, Oscar Wilde e W.B. Yeats, fino a Sally Rooney."
+    }
+  },
+  {
+    day: 2,
+    date: "Lunedì 28 Dicembre 2026",
+    title: "Arrivo a Toronto, Pocket Planet e St. Lawrence Market",
+    base: "The Clarence Park Hostel (7 Clarence Square, Toronto) — Conf. #649NPUZCBG (Notte 1/2)",
+    transit: "Volo Air Canada AC 801 DUB T1 09:00 → Toronto YYZ T1 11:10 • Treno UP Express fino a Union Station (25 min) + 10 min a piedi fino a 7 Clarence Square (arrivo stimato 12:45–13:30)",
+    grocery: "NEL POMERIGGIO A TORONTO: Fare spesa unica al supermercato/alimentari per comprare la colazione del 29 e del 30 dicembre e i pranzi al sacco del 29 e del 30 dicembre.",
+    planB: "Tre versioni pronte in base all'accettazione bagagli in ostello prima delle 15:00 e all'appetito all'arrivo (vedi dettagli sotto). Biglietti Pocket Planet Flex (rif. 158781669) senza vincolo d'orario.",
+    maps: [
+      { label: "The Clarence Park Hostel", q: "7 Clarence Square, Toronto, ON" },
+      { label: "Graffiti Alley (Rush Lane)", q: "Graffiti Alley, Toronto, ON" },
+      { label: "Nathan Phillips Square", q: "Nathan Phillips Square, Toronto, ON" },
+      { label: "Pocket Planet (10 Dundas St E)", q: "10 Dundas St E, Toronto, ON" },
+      { label: "Distillery Historic District", q: "Distillery Historic District, Toronto, ON" },
+      { label: "Market Street Catch (14 Market St)", q: "14 Market St, Toronto, ON" }
+    ],
+    timeline: [
+      { time: "09:00 – 11:10", type: "transport", title: "Volo Air Canada AC 801 Dublino → Toronto-Pearson (YYZ)", desc: "Prenotazioni: 22PLQO Economy Standard per Paolo (1 bagaglio da stiva 23 kg incluso) e 22QQZS Economy Basic per Nadia (solo cabina). Pasto e spuntino a bordo." },
+      { time: "11:10 – 13:30", type: "transport", title: "Immigrazione, UP Express & Arrivo a 7 Clarence Square", desc: "Controlli doganali, ritiro bagaglio, treno UP Express per Union Station (25 min) e 10 min a piedi fino a The Clarence Park Hostel (check-in ufficiale 15:00; saldo residuo 172,48 CAD)." },
+      { time: "13:15 – 15:15", type: "sight", title: "Versione A / B1 / B2 (Gestione Bagagli & Pranzo)", desc: "Versione A (deposito subito): pranzo veloce con Peameal Bacon Sandwich (Spadina/Kensington o Queen/King St W), poi Entertainment District (CN Tower, Rogers Centre, Roundhouse Park), Graffiti Alley (Rush Lane), Queen St W, Osgoode Hall e Nathan Phillips Square. Versione B1 (no deposito ma fame): pranzo comodo con bagagli vicino all'ostello, check-in alle 15:00 e giro da Graffiti Alley. Versione B2 (no deposito e no fame): attesa al coperto (lounge ostello, The Well o PATH/Tim Hortons) fino al check-in delle 15:00." },
+      { time: "15:15 – 18:30", type: "sight", title: "Pocket Planet Canada (2 ore piene)", desc: "A Yonge-Dundas Square (10 Dundas St E). Ingresso con 2 biglietti Flex (rif. 158781669): 15:15–17:15 in Versione A, oppure 16:30–18:30 in Versione B1/B2." },
+      { time: "17:15 – 20:00", type: "sight", title: "Old Town & Distillery Historic District", desc: "Discesa lungo Yonge St verso Old Town (Flatiron / Gooderham Building su Front St E, St. James Cathedral) fino al Distillery Historic District con le luci serali." },
+      { time: "19:15 – 21:15", type: "food", title: "Cena Lobster Roll al Market Street Catch & Rientro", desc: "Cena al Market Street Catch (14 Market St, accanto al St. Lawrence Market, aperto 11:00–22:00) per il Lobster Roll. Rientro ad anello lungo Front St W (Union Station e Fairmont Royal York illuminati) fino a 7 Clarence Square." }
+    ],
+    guide: {
+      storia: "Fondata nel 1793 come Town of York sul territorio dei Mississaugas of the Credit e ribattezzata Toronto nel 1834. Il Distillery District conserva il più grande complesso industriale vittoriano del Nord America (ex distillerie Gooderham & Worts).",
+      curiosita: "I Torontonians vivono l'inverno grazie al PATH, l'immensa rete pedonale sotterranea riscaldata sotto i grattacieli.",
+      cibo: "Peameal Bacon Sandwich (lonza di maiale marinata impanata nella farina di mais gialla, simbolo del St. Lawrence Market) e Lobster Roll al Market Street Catch.",
+      cultura: "Margaret Atwood, Michael Ondaatje (In the Skin of a Lion) e il cinema di 'Hollywood North' (Scott Pilgrim vs. the World, The Shape of Water)."
+    }
+  },
+  {
+    day: 3,
+    date: "Martedì 29 Dicembre 2026",
+    title: "Escursione alle Cascate del Niagara",
+    base: "The Clarence Park Hostel (7 Clarence Square, Toronto) — Conf. #649NPUZCBG (Notte 2/2)",
+    transit: "Andata: 08:47 Union Station GO (treno LW) → 09:48 Burlington GO → 09:58 bus GO 12B → 10:58 Niagara Falls Bus Terminal. Ritorno: 21:31 bus GO 12 → 22:57 Burlington GO → 23:12 treno LW → 00:15 Toronto Union",
+    grocery: "A NIAGARA (IN ENTRAMBE LE VERSIONI): Fare in un supermercato a Niagara la spesa per il pranzo al sacco del 30 dicembre (da consumare a bordo del treno VIA 62), portando il necessario sul bus di rientro.",
+    planB: "Due versioni serali: Versione A (Doppio sacco: pranzo + cena al sacco in area riscaldata Table Rock/WEGO) oppure Versione B (Cena veloce al ristorante alle 19:00 tra Clifton Hill/Victoria Ave con uscita tassativa alle 19:45 per i fuochi delle 20:00). Rientro verso il terminal bus entro le 20:15–20:20.",
+    maps: [
+      { label: "Union Station Toronto", q: "Union Station, Toronto, ON" },
+      { label: "Niagara Falls Bus Terminal", q: "Niagara Falls Bus Terminal, Niagara Falls, ON" },
+      { label: "Table Rock Welcome Centre", q: "Table Rock Welcome Centre, Niagara Falls, ON" },
+      { label: "Niagara Parks Power Station", q: "Niagara Parks Power Station, Niagara Falls, ON" }
+    ],
+    timeline: [
+      { time: "08:15 – 10:58", type: "transport", title: "Uscita Ostello & Trasferimento GO Transit per Niagara", desc: "Uscita entro le 08:15–08:20. Ordine #189455689 (GO Niagara Train + 24h WEGO Bus): treno LW alle 08:47 fino a Burlington GO (09:48), bus 12B alle 09:58 con arrivo a Niagara Falls alle 10:58." },
+      { time: "10:58 – 14:30", type: "sight", title: "WEGO Bus, Niagara Parkway & Pranzo al Sacco", desc: "Attivazione 24h WEGO Bus (Red/Blue Line). Passeggiata lungo il Niagara Parkway da Queen Victoria Park a Table Rock (Horseshoe, American e Bridal Veil Falls con luce diurna) e pranzo al sacco." },
+      { time: "14:30 – 17:00", type: "sight", title: "Niagara Parks Power Station + Tunnel", desc: "Ordine #189456127 (Adult 2 Pack). 2h30 piene tra sala turbine storica, installazioni, discesa in ascensore nel tunnel di 670 m e piattaforma panoramica ai piedi delle cascate (chiusura turno diurno alle 17:00)." },
+      { time: "17:00 – 20:10", type: "sight", title: "Winter Festival of Lights, Cena & Fuochi alle 20:00", desc: "Illuminazione invernale lungo Queen Victoria Park e Dufferin Islands. Cena al sacco al caldo (Versione A) o cena rapida alle 19:00 con uscita tassativa alle 19:45 (Versione B). Fuochi d'artificio sulle cascate alle 20:00–20:10." },
+      { time: "20:15 – 00:15", type: "transport", title: "Rientro a Toronto Union Station", desc: "Spostamento immediato al Niagara Falls Bus Terminal dopo i fuochi. Bus GO 12 alle 21:31 → Burlington GO (22:57) → treno LW (23:12) → arrivo a Toronto Union Station alle 00:15. Preparare i bagagli per il treno VIA 62 delle 08:32." }
+    ],
+    guide: {
+      storia: "Formatesi circa 12.000 anni fa al ritiro dei ghiacciai. Tra fine Ottocento e inizio Novecento divennero laboratorio pionieristico dell'energia idroelettrica grazie alla Niagara Parks Power Station.",
+      curiosita: "D'inverno la nebbia d'acqua vaporizzata gela su ringhiere e rocce creando sculture di ghiaccio naturali lungo il Niagara Parkway.",
+      cibo: "La penisola del Niagara è celebre per l'Icewine (vino da uve raccolte ghiacciate sulla pianta) e per le zuppe calde d'inverno.",
+      cultura: "Visitate e descritte da Charles Dickens nel 1842 e immortalate al cinema dal noir Niagara (1953) con Marilyn Monroe."
+    }
+  },
+  {
+    day: 4,
+    date: "Mercoledì 30 Dicembre 2026",
+    title: "Treno Toronto → Montréal, Mont-Royal, Plateau & Serata Pub",
+    base: "Manoir Sherbrooke (157 Rue Sherbrooke Est, Plateau Mont-Royal, Montréal) — Conf. 6987.646.253, PIN 2066 (Notte 1/2)",
+    transit: "Treno VIA Rail #62 Toronto Union 08:32 → Montréal Central Station 14:00 (Pren. MCZ3M2, Carrozza 4, posti 5C Paolo e 5D Nadia, ~540 km in 5h28) + STM urbano (~30 min)",
+    grocery: "AL RIENTRO A MONTRÉAL (MARKET/DÉPANNEUR DI QUARTIERE): Prendere acqua e uno snack/panino per il viaggio in treno VIA 22 delle 08:36 del 1° gennaio (verificando in reception l'orario di apertura della colazione inclusa del 1° gennaio).",
+    planB: "Gelo pungente o vento forte: accorciare il tratto all'aperto sul Mont-Royal e spostarsi prima al caldo nel Pavillon Tranquille dell'Esplanade Tranquille (o lungo Rue Saint-Denis) prima di cena.",
+    maps: [
+      { label: "Manoir Sherbrooke (Montréal)", q: "157 Rue Sherbrooke Est, Montréal, QC" },
+      { label: "Parc du Mont-Royal", q: "Parc du Mont-Royal, Montréal, QC" },
+      { label: "Esplanade Tranquille", q: "Esplanade Tranquille, Montréal, QC" },
+      { label: "La Poutinerie (3634 Rue Saint-Denis)", q: "3634 Rue Saint-Denis, Montréal, QC" },
+      { label: "Ô'Brochettes (2018 Rue Saint-Denis)", q: "2018 Rue Saint-Denis, Montréal, QC" },
+      { label: "Chez Miller (1840 Rue Atateken)", q: "1840 Rue Atateken, Montréal, QC" }
+    ],
+    timeline: [
+      { time: "08:32 – 14:00", type: "transport", title: "Treno VIA Rail #62 Toronto → Montréal", desc: "Colazione in ostello e check-out (entro le 11:00, uscita in tempo per le 08:32). Carrozza 4, posti 5C/5D. Pranzo al sacco a bordo verso le 12:30–13:30 con quanto acquistato a Niagara." },
+      { time: "14:00 – 15:00", type: "transport", title: "Arrivo a Montréal & Deposito Bagagli al Manoir Sherbrooke", desc: "Arrivo a Central Station alle 14:00, trasferimento a 157 Rue Sherbrooke Est entro le 15:00 e deposito immediato bagagli (check-in ufficiale dalle 16:00; piani superiori solo tramite scale)." },
+      { time: "15:00 – 19:00", type: "sight", title: "Parc du Mont-Royal, Plateau & Esplanade Tranquille", desc: "Passeggiata finché c'è luce sul Mont-Royal e tra le vie con scale in ferro battuto del Plateau Mont-Royal, scendendo poi al Quartier des Spectacles / Esplanade Tranquille (pista ghiacciata e Pavillon Tranquille)." },
+      { time: "19:30 – 23:30", type: "food", title: "Cena su Rue Saint-Denis & Pub Sportivo Chez Miller", desc: "Cena calda su Rue Saint-Denis a scelta sul posto tra La Poutinerie – Smash Burger (3634 Rue Saint-Denis) o Ô'Brochettes (2018 Rue Saint-Denis). Dopocena al pub sportivo Chez Miller | L'ORIGINAL (1840 Rue Atateken, ~17 min a piedi)." }
+    ],
+    guide: {
+      storia: "Fondata nel 1642 come Ville-Marie, Montréal è la seconda città francofona più grande al mondo dopo Parigi. Il Parc du Mont-Royal (1876) fu disegnato da Frederick Law Olmsted, progettista di Central Park.",
+      curiosita: "Le celebri scale esterne in ferro battuto del Plateau furono ideate per risparmiare spazio abitabile interno nelle case ottocentesche.",
+      cibo: "La poutine (patatine fritte, cheese curds freschi che scricchiolano sotto i denti e salsa brown gravy calda) è l'icona informale del Québec.",
+      cultura: "Città di Leonard Cohen, Mordecai Richler e dei registi Denis Villeneuve e Xavier Dolan."
+    }
+  },
+  {
+    day: 5,
+    date: "Giovedì 31 Dicembre 2026",
+    title: "RÉSO, Bagel, Basilica, Old Port, Grande Roue e Grand Minuit",
+    base: "Manoir Sherbrooke (157 Rue Sherbrooke Est, Montréal) — Conf. 6987.646.253 (Notte 2/2, check-out 1° gen entro 11:00)",
+    transit: "A piedi tra RÉSO, Vieux-Montréal, Old Port e Jacques Cartier Pier",
+    grocery: "Nessuna spesa al supermercato necessaria (lo snack/panino per il treno VIA 22 del 1° gennaio è già stato acquistato la sera del 30 dicembre, e la colazione del 1° gennaio è inclusa in hotel).",
+    planB: "Freddo estremo a mezzanotte: limitare la sosta statica al Jacques Cartier Pier agli ultimi 45–60 minuti prima della mezzanotte, restando al caldo in un locale/caffetteria aperta dopo cena.",
+    maps: [
+      { label: "Basilica di Notre-Dame Montréal", q: "110 Rue Notre-Dame Ouest, Montréal, QC" },
+      { label: "La Grande Roue de Montréal", q: "362 Rue de la Commune Est, Montréal, QC" },
+      { label: "3 Brasseurs Saint-Paul", q: "105 Rue Saint-Paul East, Montréal, QC" },
+      { label: "Jacques Cartier Pier (Old Port)", q: "Quai Jacques-Cartier, Montréal, QC" }
+    ],
+    timeline: [
+      { time: "08:30 – 12:30", type: "sight", title: "Colazione, Città Sotterranea RÉSO & Bagel di Montréal", desc: "Colazione inclusa al Manoir Sherbrooke, poi esplorazione delle gallerie riscaldate del RÉSO. A metà mattina spuntino con bagel di Montréal (es. St-Viateur / Fairmount con cream cheese o salmone affumicato)." },
+      { time: "12:30 – 14:00", type: "food", title: "Pranzo Libero Leggero tra RÉSO e Vieux-Montréal", desc: "Scelta sul posto in vista della cena delle 19:30: Smoked Meat Sandwich (Schwartz's, Dunn's o Reuben's), soupe aux pois / soupe à l'oignon oppure tacos/panini." },
+      { time: "14:00 – 18:30", type: "sight", title: "Basilica di Notre-Dame, Old Port & La Grande Roue", desc: "Visita diurna alla Basilica di Notre-Dame (~16 CAD, orario 9:00–16:00, ultimo ingresso ~15:30). Passeggiata nel Vieux-Montréal, Clock Tower e giro pomeridiano su La Grande Roue de Montréal (cabine climatizzate)." },
+      { time: "19:30 – 00:30", type: "food", title: "Cena al 3 Brasseurs Saint-Paul & Grand Minuit sul Fiume", desc: "Ore 19:30 cena confermata al 3 Brasseurs Saint-Paul (105 Rue Saint-Paul East, ID B117-5A3A-FA55-7D8A). Dalle ~22:00 spostamento al Jacques Cartier Pier per il Grand Minuit (concerti e conto alla rovescia di Capodanno), poi rientro a piedi in hotel." }
+    ],
+    guide: {
+      storia: "Il RÉSO nacque negli anni '60 da Place Ville-Marie diventando la rete pedonale sotterranea più estesa al mondo. La Basilica di Notre-Dame (1824–1829) è celebre per le volte blu notte e oro.",
+      curiosita: "Il bagel di Montréal è bollito in acqua con miele e cotto in forno a legna: più piccolo, denso e dolce rispetto a quello newyorkese.",
+      cibo: "Smoked meat (manzo speziato e affumicato servito su pane di segale con senape) e birra artigianale da 3 Brasseurs.",
+      cultura: "Il Capodanno sul ghiaccio del San Lorenzo all'Old Port è una festa collettiva molto sentita dai Montréalais."
+    }
+  },
+  {
+    day: 6,
+    date: "Venerdì 1° Gennaio 2027",
+    title: "Treno Montréal → Québec City e Arrivo all'Hôtel AtypiQ",
+    base: "Hôtel AtypiQ (109 Rue Sainte-Anne, Québec City, QC G1R 3X6) — Conf. #649SSP3Y22 (Notte 1/3)",
+    transit: "Treno VIA Rail #22 Montréal Central Station 08:36 → Québec Gare du Palais 11:47 (Pren. MCZ3M2, Carrozza 3, posti 13C Paolo e 13D Nadia)",
+    grocery: "A QUÉBEC CITY (1°–2 GENNAIO): Verificare l'uso della cucina condivisa dell'Hôtel AtypiQ e fare una spesa mirata in un market/épicerie aperto lungo Rue Saint-Jean (es. Épicerie Européenne / Intermarché / Couche-Tard) per eventuali cene in struttura e per i pranzi al sacco del 2, 3 e 4 gennaio.",
+    planB: "Versione A (l'hotel accetta subito i bagagli alle ~12:15: controllo cucina condivisa, pranzo al sacco, anello Haute-Ville, check-in ore 16:00, Petit-Champlain e cena) vs Versione B (niente deposito bagagli prima delle 16:00: sosta calda alla Gare du Palais o lounge hotel con taxi ~10–12 CAD, passeggiata in piano a Rue Saint-Paul / Vieux-Port, check-in alle 16:00).",
+    maps: [
+      { label: "Gare du Palais (Québec City)", q: "450 Rue de la Gare du Palais, Québec, QC" },
+      { label: "Hôtel AtypiQ (109 Rue Sainte-Anne)", q: "109 Rue Sainte-Anne, Québec, QC" },
+      { label: "Château Frontenac & Terrasse Dufferin", q: "1 Rue des Carrières, Québec, QC" },
+      { label: "Quartier Petit-Champlain & Place Royale", q: "Place Royale, Québec, QC" },
+      { label: "Le Buffet de l'Antiquaire", q: "95 Rue Saint-Paul, Québec, QC" }
+    ],
+    timeline: [
+      { time: "08:36 – 11:47", type: "transport", title: "Treno VIA Rail #22 Montréal → Québec City", desc: "Prenotazione MCZ3M2, Carrozza 3, posti 13C e 13D. Pranzo al sacco portato da Montréal a bordo prima delle 11:47 (oppure subito dopo l'arrivo)." },
+      { time: "11:47 – 16:00", type: "sight", title: "Arrivo a Gare du Palais & Esplorazione Haute-Ville", desc: "In Versione A: deposito bagagli all'Hôtel AtypiQ (~12:15), controllo cucina condivisa e anello nella Haute-Ville (Place d'Armes, Château Frontenac, Terrasse Dufferin, Basilique-Cathédrale Notre-Dame, Rue du Trésor, Rue Saint-Jean/Saint-Louis). In Versione B: sosta calda a Gare du Palais / lounge hotel e passeggiata in piano fino al check-in delle 16:00." },
+      { time: "16:00 – 16:45", type: "transport", title: "Check-in Ufficiale Hôtel AtypiQ", desc: "Chambre ATYPIQ (Leclerc) per 2 adulti (#649SSP3Y22, 459,12 CAD; deposito cauzionale pre-autorizzato $150 CAD; silenzio 23:00–07:00; no alcol esterno nelle aree comuni)." },
+      { time: "17:00 – 21:00", type: "food", title: "Tramonto a Petit-Champlain / Place Royale & Cena", desc: "Discesa nella Basse-Ville illuminata. Cena preparata nella cucina condivisa (se utilizzabile) oppure tentativo da Le Buffet de l'Antiquaire (95 Rue Saint-Paul, no prenotazioni) o locale aperto il 1° gennaio." }
+    ],
+    guide: {
+      storia: "Fondata nel 1608 da Samuel de Champlain dove il San Lorenzo si restringe (Kébec). È l'unica città fortificata ancora intatta a nord del Messico (Patrimonio UNESCO).",
+      curiosita: "Il 1° gennaio (Jour de l'An) è una festività molto sentita: la mattina la città rallenta e l'atmosfera tra le mura innevate è ovattata.",
+      cibo: "Tourtière (torta salata di carne), zuppe calde e cucina casalinga québécoise come quella di Le Buffet de l'Antiquaire.",
+      cultura: "Lo Château Frontenac (1893) e Rue du Trésor (vicolo degli artisti) raccontano il volto storico e romantico della Città Alta."
+    }
+  },
+  {
+    day: 7,
+    date: "Sabato 2 Gennaio 2027",
+    title: "Cascate di Montmorency in Bus & Neve alle Piane di Abramo",
+    base: "Hôtel AtypiQ (109 Rue Sainte-Anne, Québec City) — Conf. #649SSP3Y22 (Notte 2/3)",
+    transit: "Bus di linea RTC 800 da Boulevard Jean-Lesage (Palais de justice, ~13 min a piedi) a T.C.-Montmorency (~55–60 min a tratta, corse ogni ~15 min)",
+    grocery: "A QUÉBEC CITY (ENTRO LA SERA DEL 2 GENNAIO): Completare l'eventuale spesa per il pranzo al sacco del 3 gennaio e per il pranzo al sacco in auto del 4 gennaio.",
+    planB: "Gelo pungente o vento forte: rientrare dalle cascate già con il bus RTC 800 delle 11:44; nel pomeriggio alternativa al caldo al Musée de la civilisation o all'Observatoire de la Capitale.",
+    maps: [
+      { label: "Parc de la Chute-Montmorency", q: "5300 Boulevard Sainte-Anne, Québec, QC" },
+      { label: "Piane di Abramo (Plains of Abraham)", q: "Plains of Abraham, Québec, QC" },
+      { label: "Place D'Youville (Pattinaggio)", q: "Place D'Youville, Québec, QC" }
+    ],
+    timeline: [
+      { time: "09:35 – 12:00", type: "sight", title: "Cascate di Montmorency con Bus RTC 800", desc: "Uscita alle 09:35, bus RTC 800 delle 09:49 (o 10:04) da Boul. Jean-Lesage (pagamento con monete esatte o app RTC Nomade paiement). Arrivo a T.C.-Montmorency (~10 min a piedi dall'ingresso), biglietti Sépaq #42109830 (P34848330911283667150/7151): vista cascata (83 m), cono di ghiaccio pain de sucre e San Lorenzo ghiacciato." },
+      { time: "12:00 – 14:00", type: "food", title: "Rientro in Centro & Pranzo al Sacco", desc: "Bus RTC 800 delle 11:57, 12:11 o 12:26 con arrivo in centro alle 13:00–13:15. Pranzo al sacco nella community dining area dell'hotel o in bus." },
+      { time: "14:00 – 17:30", type: "sight", title: "Piane di Abramo con Paletta & Pattinaggio a Place D'Youville", desc: "Verso Porte Saint-Louis, Cittadella e Piane di Abramo per scivolate sulla neve con la paletta portata dall'Italia (o noleggio crazy carpet ~$5 CAD). Rientro a Place D'Youville per pattinare all'aperto (pista gratuita, noleggio pattini ~$8–10 CAD)." },
+      { time: "18:30 – 21:30", type: "food", title: "Cena Calda Low Cost in Cucina Condivisa & Relax", desc: "Cena in hotel con spesa/tourtière da gastronomia (o 2° tentativo da Le Buffet de l'Antiquaire) e relax." }
+    ],
+    guide: {
+      storia: "Le Cascate di Montmorency (83 m, 30 m più alte di Niagara) prendono nome dal viceré della Nuova Francia. Le Piane di Abramo furono teatro della decisiva battaglia del 1759 tra Montcalm e Wolfe.",
+      curiosita: "Alla base della cascata gli spruzzi congelati formano ogni inverno un imponente cono di ghiaccio chiamato pain de sucre.",
+      cibo: "Tourtière calda o piatti di gastronomia locale gustati al rientro dal freddo.",
+      cultura: "Per i residenti di Québec la neve è terreno di gioco quotidiano tra scivolate sui pendii e pattinaggio serale."
+    }
+  },
+  {
+    day: 8,
+    date: "Domenica 3 Gennaio 2027",
+    title: "Haute-Ville, Traghetto sul San Lorenzo Ghiacciato e Cena a La Bûche",
+    base: "Hôtel AtypiQ (109 Rue Sainte-Anne, Québec City) — Conf. #649SSP3Y22 (Notte 3/3, check-out 4 gen entro 12:00)",
+    transit: "A piedi nella Haute-Ville + Traghetto Québec–Lévis A/R (~12 min a tratta, ~$4,25 CAD)",
+    grocery: "Nessuna spesa al supermercato prevista (il pranzo al sacco del 4 gennaio è già pronto dalla spesa fatta a Québec City).",
+    planB: "Gelo estremo o nevicata intensa: ridurre i tratti esposti lungo il fiume o sui bastioni, restando nelle vie riparate di Haute-Ville / Rue Saint-Jean o facendo pausa calda prima delle 20:00. Preparare già la sera i bagagli per il ritiro auto Hertz delle 10:00.",
+    maps: [
+      { label: "Terminal Traghetti Québec–Lévis", q: "10 Rue des Traversiers, Québec, QC" },
+      { label: "Hôtel du Parlement & Fontaine de Tourny", q: "1045 Rue des Parlementaires, Québec, QC" },
+      { label: "La Bûche (49 Rue Saint-Louis)", q: "49 Rue Saint-Louis, Québec, QC" }
+    ],
+    timeline: [
+      { time: "09:30 – 12:30", type: "sight", title: "Haute-Ville, Bastioni & Terrasse Dufferin", desc: "Completamento visita della Città Alta: Basilique-Cathédrale Notre-Dame de Québec, Rue du Trésor, Château Frontenac e Terrasse Dufferin (eventuale discesa sullo scivolo in legno Au 1884, ~$5 CAD)." },
+      { time: "12:30 – 14:30", type: "transport", title: "Traversata sul San Lorenzo Ghiacciato (Traghetto Québec–Lévis)", desc: "Traversata A/R sul traghetto invernale (~$4,25 CAD a tratta, ~12 min) tra i ghiacci galleggianti con vista spettacolare sullo skyline di Québec City, più pranzo al sacco." },
+      { time: "14:30 – 18:30", type: "sight", title: "Rue des Remparts, Hôtel du Parlement & Rue Saint-Jean", desc: "Passeggiata lungo Rue des Remparts fino al Parlamento del Québec e alla Fontaine de Tourny, rientrando lungo Rue Saint-Jean per gli ultimi acquisti e dolci all'acero." },
+      { time: "20:00 – 22:00", type: "food", title: "Cena Tradizionale Québécoise a La Bûche", desc: "Prenotazione confermata alle 20:00 per 2 persone da La Bûche (49 Rue Saint-Louis, ~3 min a piedi dall'hotel)." }
+    ],
+    guide: {
+      storia: "Lévis prende il nome dal generale che guidò le truppe francesi dopo la morte di Montcalm nel 1759. Il servizio di traghetto invernale mantiene vivo da secoli il collegamento tra le due sponde.",
+      curiosita: "D'inverno i traghetti si aprono un varco tra i lastroni di ghiaccio galleggianti (glaces flottantes) del San Lorenzo.",
+      cibo: "Da La Bûche: tourtière, pouding chômeur (dolce tradizionale con salsa calda allo sciroppo d'acero) e tire d'érable.",
+      cultura: "La Basilique-Cathédrale Notre-Dame de Québec è la prima cattedrale cattolica eretta a nord del Messico."
+    }
+  },
+  {
+    day: 9,
+    date: "Lunedì 4 Gennaio 2027",
+    title: "Ritiro SUV Hertz, Hôtel de Glace e Trasferimento a Saguenay",
+    base: "Gîte du Haut des Arbres (752 rue du Ruisseau-Lachance, Saguenay) — Conf. 6542.318.596, PIN 9243 (Notte 1/3)",
+    transit: "Ritiro SUV Hertz (44 Côte du Palais, ore 10:00) → Hôtel de Glace Valcartier (~31 km, 30–45 min) → Route 175 Nord → Saguenay (~2h10–2h50)",
+    grocery: "ALL'ARRIVO A SAGUENAY (15:30–16:00, DA IGA O METRO): Fare la spesa unica per il soggiorno 4–7 gennaio, includendo colazioni (non incluse nel Gîte), pranzi al sacco per il 5, 6 e 7 gennaio, cene in casa e specialità locali (Tourtière du Lac-Saint-Jean, fromage en grains, tarte aux bleuets).",
+    planB: "Ritardo al banco Hertz oltre le 11:00 o neve intensa sulla Route 175: accorciare a 45 min la visita all'Hôtel de Glace (o spostare i voucher Tuango, validi fino al 21 marzo 2027, al rientro del 7/8 gennaio) per percorrere la Route 175 con luce piena. Controllare sempre Québec 511.",
+    maps: [
+      { label: "Hertz Ritiro (44 Côte du Palais)", q: "44 Côte du Palais, Québec, QC" },
+      { label: "Hôtel de Glace (Valcartier)", q: "2280 Boulevard Valcartier, Saint-Gabriel-de-Valcartier, QC" },
+      { label: "Halte routière L'Étape (Route 175)", q: "L'Étape, Route 175, QC" },
+      { label: "Gîte du Haut des Arbres (Saguenay)", q: "752 Rue du Ruisseau-Lachance, Chicoutimi, QC" }
+    ],
+    timeline: [
+      { time: "08:30 – 10:30", type: "transport", title: "Check-out Hôtel AtypiQ & Ritiro SUV Hertz ore 10:00", desc: "Caricare già il pranzo al sacco. Ritiro SUV compatto Nissan Kicks o similare (rif. Booking 789825592 / Hertz L781E29C3B8, pneumatici invernali confermati). Portare patente IT + patente internazionale + carta di credito fisica Paolo (deposito 469,98 CAD + € 75 conducente aggiuntivo). Verificare livello carburante iniziale." },
+      { time: "10:30 – 12:30", type: "sight", title: "Guida a Valcartier & Visita all'Hôtel de Glace", desc: "Guida verso nord-ovest (~31 km, 30–45 min). Ingresso all'Hôtel de Glace con i 2 voucher Tuango (ordine LD-01274919, codici AMXXBG3CFEQ e AMXXBDAWNTG) per ~1h/1h15." },
+      { time: "12:30 – 16:00", type: "transport", title: "Route 175 Nord attraverso la Foresta Boreale & Pranzo al Sacco", desc: "Attraversamento del Parc de la Jacques-Cartier e della Réserve faunique des Laurentides (~2h30). Sosta in area attrezzata / Halte routière (es. zona L'Étape) per pranzo al sacco in auto al caldo. Arrivo a Saguenay con luce piena." },
+      { time: "16:30 – 21:00", type: "food", title: "Check-in Gîte du Haut des Arbres & Cena a Saguenay", desc: "Avvisare l'host (+1 418 815 4667) per arrivo 16:30–17:00 (check-in 16:00–19:00, parcheggio gratuito in loco). Cena in struttura con la spesa appena fatta o microbrasserie locale (es. La Voie Maltée)." }
+    ],
+    guide: {
+      storia: "L'Hôtel de Glace viene ricostruito ogni inverno con migliaia di tonnellate di neve e ghiaccio. La Route 175 attraversa lo Scudo Canadese collegando il San Lorenzo al bacino del Saguenay–Lac-Saint-Jean.",
+      curiosita: "Nel Saguenay–Lac-Saint-Jean gli abitanti (Jeannois e Saguenéens) hanno un accento inconfondibile e un grande orgoglio regionale.",
+      cibo: "Tourtière du Lac-Saint-Jean (cottura lenta in casseruola fonda con carni miste e patate a dadini), tarte aux bleuets (mirtilli selvatici) e fromage en grains.",
+      cultura: "La foresta boreale e le grandi distanze innevate sono al centro della narrativa del nord del Québec."
+    }
+  },
+  {
+    day: 10,
+    date: "Martedì 5 Gennaio 2027",
+    title: "Cultura Ilnu a Mashteuiatsh & Sponde del Lac Saint-Jean",
+    base: "Gîte du Haut des Arbres (752 rue du Ruisseau-Lachance, Saguenay) — Conf. 6542.318.596 (Notte 2/3)",
+    transit: "Guida SUV Route 170 / 169 verso ovest fino a Mashteuiatsh (~118 km, 1h30–2h00 a tratta)",
+    grocery: "Nessuna spesa al supermercato necessaria (i pranzi al sacco del 6 e 7 gennaio e le colazioni/cene in casa sono già coperti dalla spesa unica fatta a Saguenay il 4 gennaio).",
+    planB: "Neve intensa o vento forte verso ovest: se le condizioni sconsigliano i ~240 km A/R, anticipare la visita a La Baie e ai belvedere vicini del fiordo (~20–25 min dal Gîte), lasciando comunque La Pulperie de Chicoutimi a mercoledì 6 gennaio quando riapre.",
+    maps: [
+      { label: "Musée ilnu de Mashteuiatsh", q: "1787 Rue Amishk, Mashteuiatsh, QC" },
+      { label: "Roberval (Lac Saint-Jean)", q: "Roberval, QC" },
+      { label: "Métabetchouan–Lac-à-la-Croix", q: "Métabetchouan–Lac-à-la-Croix, QC" }
+    ],
+    timeline: [
+      { time: "09:00 – 10:45", type: "transport", title: "Colazione in Struttura & Viaggio verso Mashteuiatsh", desc: "Colazione con quanto acquistato al market, poi partenza verso ovest lungo Route 170 / 169 (~118 km, 1h30–2h00)." },
+      { time: "10:45 – 12:45", type: "sight", title: "Visita al Musée ilnu de Mashteuiatsh", desc: "Aperto dal 5 gennaio (mar–sab 09:00–16:00; La Pulperie de Chicoutimi è chiusa il martedì). Scoperta della storia, lingua e tradizioni della Prima Nazione Pekuakamiulnuatsh." },
+      { time: "12:45 – 16:30", type: "sight", title: "Pranzo al Sacco & Punti Panoramici sul Lac Saint-Jean", desc: "Pranzo al sacco al caldo in auto/sosta riparata, poi passeggiata breve e soste sulle sponde ghiacciate tra Mashteuiatsh, Roberval e Métabetchouan / Saint-Gédéon finché c'è luce piena, rientrando prima del buio." },
+      { time: "19:00 – 21:00", type: "food", title: "Cena Tipica in Casa al Gîte du Haut des Arbres", desc: "Cena comoda al Gîte con specialità acquistate in gastronomia/supermercato (Tourtière du Lac-Saint-Jean e tarte aux bleuets)." }
+    ],
+    guide: {
+      storia: "Il Lac Saint-Jean (Pekuaakami, 'lago piatto') è un enorme bacino glaciale. Mashteuiatsh è la comunità della Prima Nazione Pekuakamiulnuatsh (Innu).",
+      curiosita: "In inverno il lago ghiaccia completamente trasformandosi in una distesa bianca simile a un mare interno.",
+      cibo: "Tarte aux bleuets (crostata ai piccoli mirtilli selvatici boreali) e tourtière locale.",
+      cultura: "Poetesse e scrittrici innu come Joséphine Bacon e Natasha Kanapé Fontaine raccontano il legame profondo con il territorio (Nitassinan)."
+    }
+  },
+  {
+    day: 11,
+    date: "Mercoledì 6 Gennaio 2027",
+    title: "La Pulperie de Chicoutimi, Casette Pêche Blanche & Fiordo",
+    base: "Gîte du Haut des Arbres (752 rue du Ruisseau-Lachance, Saguenay) — Conf. 6542.318.596 (Notte 3/3, check-out 7 gen 08:00–11:00)",
+    transit: "Spostamenti brevi in auto (~10 min per La Pulperie; ~20–25 min verso La Baie; eventuali 35–45 min per Sainte-Rose-du-Nord)",
+    grocery: "Nessuna spesa al supermercato necessaria (pranzo al sacco del 7 gennaio già coperto dalla spesa del 4 gennaio, integrabile con acquisti tipici alla Fromagerie Boivin a La Baie o al Marché Centre-Ville di Chicoutimi).",
+    planB: "Preparare già la sera del 6 gennaio i bagagli per il check-out del 7 mattina (finestra 08:00–11:00) e per la ciaspolata al Parc national de la Jacques-Cartier.",
+    maps: [
+      { label: "La Pulperie de Chicoutimi", q: "300 Rue Dubuc, Chicoutimi, QC" },
+      { label: "Anse-à-Benjamin (Pêche Blanche La Baie)", q: "Anse-à-Benjamin, La Baie, QC" },
+      { label: "Fromagerie Boivin (La Baie)", q: "2851 Boulevard de la Grande-Baie Nord, La Baie, QC" },
+      { label: "Sainte-Rose-du-Nord (Belvedere Fiordo)", q: "Sainte-Rose-du-Nord, QC" }
+    ],
+    timeline: [
+      { time: "10:00 – 12:15", type: "sight", title: "La Pulperie de Chicoutimi", desc: "Apertura ore 10:00 (mer–dom 10:00–16:00, ingresso adulti $19,00 CAD). Esposizioni 'Dubuc - King of Pulp', 'Arthur Villeneuve', mostra sui 30 anni del Parc national des Monts-Valin e passeggiata nel parco storico lungo il fiume (gratuito)." },
+      { time: "12:30 – 15:00", type: "sight", title: "Pranzo al Sacco, Villaggi Pêche Blanche & Fromagerie Boivin", desc: "Pranzo al sacco, poi passeggiata a La Baie tra i villaggi di casette colorate sul ghiaccio (Anse-à-Benjamin e Grande-Baie; se l'host conferma il contatto, ~1h di prova di pêche blanche in cabane riscaldata). Tappa alla Fromagerie Boivin per formaggi/cheese curds." },
+      { time: "15:00 – 17:00", type: "sight", title: "Belvedere sul Fiordo del Saguenay al Tramonto", desc: "Spostamento a un punto panoramico sul fiordo (Sainte-Rose-du-Nord sulla sponda nord oppure belvedere lungo Route 170 verso L'Anse-Saint-Jean) con luce del tramonto invernale." },
+      { time: "18:30 – 21:00", type: "food", title: "Cena Tipica dei Fiordi", desc: "Cena in locale della regione (es. Lucerne a La Baie — chiude alle 20:00 — Microbrasserie Pavillon Noir a La Baie o La Voie Maltée a Chicoutimi) per piatti tipici del Saguenay." }
+    ],
+    guide: {
+      storia: "La Pulperie racconta l'epopea industriale della pasta di legno guidata da Julien-Édouard-Alfred Dubuc ('King of Pulp') a inizio Novecento.",
+      curiosita: "Ogni inverno sulla Baie des Ha! Ha! sorgono veri villaggi colorati di capanne riscaldate sul ghiaccio per la pesca (pêche blanche).",
+      cibo: "Soupe aux gourganes (zuppa tradizionale di fave larghe), fromage en grains freschissimo della Fromagerie Boivin e birre locali.",
+      cultura: "Arthur Villeneuve, barbiere e pittore naïf di Chicoutimi, dipinse ogni parete della propria casa trasformandola in un'opera d'arte totale."
+    }
+  },
+  {
+    day: 12,
+    date: "Giovedì 7 Gennaio 2027",
+    title: "Rientro verso Sud & Ciaspolata al Parc national de la Jacques-Cartier",
+    base: "Auberge des Korrigans (98 1ère avenue, Stoneham, QC G3C 0L1) — Conf. 58-449394-2505 (1 notte)",
+    transit: "Gîte du Haut des Arbres → Route 175 Sud → Parc national de la Jacques-Cartier (uscita 182, 103 chemin du Parc-National, ~2h00) → Stoneham (~20 min)",
+    grocery: "Nessuna spesa al supermercato necessaria (l'8 gennaio pranzo prenotato alle 12:30 da Le Piolet - Loretteville e la sera volo di rientro).",
+    planB: "Riconsegnare le ciaspole noleggiate al Centre de découverte entro le 15:45 (chiusura alle 16:00).",
+    maps: [
+      { label: "Parc national de la Jacques-Cartier", q: "103 Chemin du Parc-National, Stoneham-et-Tewkesbury, QC" },
+      { label: "Auberge des Korrigans (Stoneham)", q: "98 1ère Avenue, Stoneham-et-Tewkesbury, QC" },
+      { label: "La Souche Stoneham", q: "22 1ère Avenue, Stoneham-et-Tewkesbury, QC" }
+    ],
+    timeline: [
+      { time: "08:30 – 11:00", type: "transport", title: "Colazione, Check-out Saguenay & Route 175 Sud", desc: "Colazione con provviste della spesa, check-out entro la finestra 08:00–11:00 e guida verso sud lungo la Route 175 attraverso la Réserve faunique des Laurentides." },
+      { time: "11:00 – 15:45", type: "sight", title: "Pranzo al Sacco & Ciaspolata nella Valle Glaciale", desc: "Arrivo al Centre de découverte (km 10, ingresso Sépaq per 2 persone già consolidato). Pranzo al sacco al caldo nell'area ristoro o in un relais con stufa a legna. Noleggio ciaspole e passeggiata di 2–3 ore lungo il fiume ghiacciato (es. Les Cascades o La Tourbière; riconsegna ciaspole entro le 15:45)." },
+      { time: "16:30 – 20:00", type: "transport", title: "Check-in Auberge des Korrigans a Stoneham", desc: "98 1ère avenue, camera Standard champêtre - Chambre (4) (CAD 107,10 già saldati). Doccia calda e riposo." },
+      { time: "20:30 – 22:30", type: "food", title: "Cena alla Microbrasserie La Souche Stoneham", desc: "Prenotazione confermata alle 20:30 per 2 persone presso La Souche Stoneham (22 1ère Avenue)." }
+    ],
+    guide: {
+      storia: "Il Parc national de la Jacques-Cartier protegge una delle valli glaciali a forma di U più spettacolari del Québec, attraversata dal fiume intitolato all'esploratore bretone.",
+      curiosita: "Le ciaspole (raquettes à neige) derivano dalle tecniche indigene per muoversi nella neve alta senza sprofondare.",
+      cibo: "Birre artigianali e piatti caldi montani nella microbrasserie La Souche Stoneham.",
+      cultura: "Stoneham-et-Tewkesbury unisce storia rurale delle Laurentidi e cultura outdoor invernale."
+    }
+  },
+  {
+    day: 13,
+    date: "Venerdì 8 Gennaio 2027",
+    title: "Musée Huron-Wendat, Wendake, Pranzo Le Piolet & Volo Rientro",
+    base: "Volo Notturno Air Transat TS 116 Québec (YQB) 19:05 → Parigi CDG T3 07:30 (del 9 gennaio)",
+    transit: "Stoneham → Wendake (~25 min) → Le Piolet Loretteville → rifornimento carburante → Hertz Aeroporto YQB (507 Rue Principale Suite 119, riconsegna ore 16:30)",
+    grocery: "Nessuna spesa al supermercato prevista (pranzo prenotato alle 12:30 da Le Piolet e pasti di bordo sul volo intercontinentale).",
+    planB: "Uscire puntuali da Le Piolet entro le 14:15 per avere ampio margine per il rifornimento carburante e arrivare all'agenzia Hertz entro le 16:30 senza fretta.",
+    maps: [
+      { label: "Musée Huron-Wendat (Wendake)", q: "15 Place de la Rencontre, Wendake, QC" },
+      { label: "Le Piolet - Loretteville", q: "103 Rue Racine, Québec, QC" },
+      { label: "Hertz Riconsegna Aeroporto YQB", q: "507 Rue Principale Suite 119, Québec, QC" },
+      { label: "Aeroporto Québec Jean Lesage (YQB)", q: "505 Rue Principale, Québec, QC" }
+    ],
+    timeline: [
+      { time: "09:30 – 12:15", type: "sight", title: "Musée Huron-Wendat & Passeggiata Libera a Wendake", desc: "Check-out da Stoneham con bagagli già distribuiti (Paolo TSIM2Y: 1 stiva 23 kg + cabina; Nadia EWKZHR: solo cabina + articolo personale). Arrivo a Wendake (~10:00), biglietti in loco al Musée Huron-Wendat (10:00–18:00, visite libre ~16–17,16 $ + tasse o audioguide ~19,69 $ + tasse), visita sale e maison longue Ekionkiestha' (tratto esterno: abiti caldi), passeggiata nel villaggio storico e affaccio a Chute Kabir Kouba." },
+      { time: "12:30 – 14:15", type: "food", title: "Pranzo Confermato a Le Piolet - Loretteville", desc: "Prenotazione alle 12:30 per 2 persone presso Le Piolet - Loretteville (103 Rue Racine, a pochi minuti da Wendake)." },
+      { time: "14:15 – 16:30", type: "transport", title: "Rifornimento Carburante & Riconsegna SUV Hertz ore 16:30", desc: "Sosta al distributore per ripristinare il livello carburante come al ritiro (conservare scontrino) e riconsegna Hertz alle 16:30 presso 507 Rue Principale Suite 119 per lo sblocco della cauzione da 469,98 CA$." },
+      { time: "16:30 – 19:05", type: "transport", title: "Check-in YQB & Decollo Volo Air Transat TS 116", desc: "Consegna valigia da stiva a nome di Paolo Boggio, controlli sicurezza (margine 2h35) e imbarco sul volo Air Transat TS 116 delle 19:05 per Parigi CDG (Terminal 3)." }
+    ],
+    guide: {
+      storia: "Wendake è la comunità autonoma della Nation Huronne-Wendat alle porte di Québec City. La maison longue Ekionkiestha' riproduce l'architettura comunitaria tradizionale in corteccia.",
+      curiosita: "Una parte del percorso museale di Wendake si svolge all'aperto tra ricostruzioni tradizionali: meglio tenere guanti e cappello a portata di mano.",
+      cibo: "Ultimo pranzo canadese a Le Piolet - Loretteville prima della traversata atlantica.",
+      cultura: "Artigianato wendat in cuoio, perline e narrazione orale tramandata dalle guide della comunità."
+    }
+  },
+  {
+    day: 14,
+    date: "Sabato 9 Gennaio 2027",
+    title: "Arrivo a Parigi CDG, Les Halles & Rientro in Frecciarossa a Torino",
+    base: "Rientro a casa — Torino Porta Susa (arrivo alle 21:20)",
+    transit: "Atterraggio Parigi CDG T3 alle 07:30 → RER B fino a Châtelet – Les Halles (~35–40 min) → Metro 14 / RER A per Paris-Gare-de-Lyon (entro le 15:00) → Frecciarossa 9287 (15:26–21:20, PNR AFJVRN, Carrozza 7, posti 18C/18D)",
+    grocery: "A PARIGI (LES HALLES): Fermarsi in una boulangerie per comprare pranzo da consumare in giro e cena da portare a bordo del Frecciarossa 9287.",
+    planB: "Ritardo significativo del volo TS 116 su Parigi CDG: saltare o ridurre la passeggiata a Les Halles e procedere direttamente con RER B + RER A / Metro 14 fino a Paris-Gare-de-Lyon, acquistando pranzo/cena in stazione prima delle 15:26 (il biglietto Trenitalia Serenità è modificabile fino alla partenza previo adeguamento tariffario).",
+    maps: [
+      { label: "Paris Charles de Gaulle Terminal 3", q: "Terminal 3, Aéroport Paris-Charles de Gaulle" },
+      { label: "Châtelet – Les Halles (Parigi)", q: "Forum des Halles, Paris" },
+      { label: "Paris-Gare-de-Lyon", q: "Paris-Gare-de-Lyon, Paris" },
+      { label: "Torino Porta Susa", q: "Stazione di Torino Porta Susa, Torino" }
+    ],
+    timeline: [
+      { time: "07:30 – 09:45", type: "transport", title: "Atterraggio Parigi CDG T3, Controlli & RER B", desc: "Arrivo volo Air Transat TS 116 alle 07:30, ingresso area Schengen, ritiro bagaglio stiva Paolo (Nadia con bagaglio a mano). Stazione Aéroport CDG 1 e corsa diretta RER B fino a Châtelet – Les Halles (~35–40 min)." },
+      { time: "09:45 – 14:15", type: "sight", title: "Passeggiata a Les Halles & Sosta in Boulangerie", desc: "Passeggiata rilassata con i bagagli al seguito tra Canopée des Halles, Église Saint-Eustache e Centre Pompidou / Rue Montorgueil, acquistando in boulangerie pranzo e cena per il treno." },
+      { time: "14:15 – 15:00", type: "transport", title: "Metro per Paris-Gare-de-Lyon (Arrivo entro le 15:00)", desc: "Linea 14 da Châtelet o RER A da Châtelet – Les Halles (~5–10 min) fino a Paris-Gare-de-Lyon con largo margine (le porte del treno chiudono 2 minuti prima)." },
+      { time: "15:26 – 21:20", type: "transport", title: "Frecciarossa 9287 Paris-Gare-de-Lyon → Torino Porta Susa", desc: "PNR AFJVRN, Servizio Standard Silenzio, Carrozza 7, posti 18C (Paolo Boggio) e 18D (Nadia Provenza). Cena a bordo e arrivo a Torino Porta Susa alle 21:20." }
+    ],
+    guide: {
+      storia: "Les Halles fu per secoli il grande mercato centrale di Parigi (definito da Émile Zola 'le ventre di Parigi'). Paris-Gare-de-Lyon fu inaugurata per l'Esposizione Universale del 1900.",
+      curiosita: "Tenere sempre nel bagaglio a mano/articolo personale passaporti, carte, chiavi di casa/auto a Torino e medicinali.",
+      cibo: "Baguette di tradizione, viennoiserie (croissant, pain au chocolat) e quiche in boulangerie per il rientro in treno.",
+      cultura: "Chiusura dell'anello di viaggio tra storia europea e paesaggi nordamericani."
+    }
+  }
+];
+
+/* =========================================================================
+   2. AUDIOGUIDE OFFLINE (18 TRACCE COMPLETE DA SCHEDA 4)
+   ========================================================================= */
+const AUDIO_TRACKS = [
+  {
+    id: "A1",
+    title: "Traccia A1: Dal Vecchio Continente all'Atlantico del Nord — Storia del Canada",
+    spot: "Aeroporto di Dublino (DUB) T1 — Attesa volo Air Canada AC 801 (28 Dic)",
+    next: "Gate volo AC 801 → Toronto Pearson YYZ → UP Express per Union Station e 7 Clarence Square (~7h10 volo + 1h30 trasferimento).",
+    text: "Mettiti comodo sul sedile, appoggia lo zaino o l'articolo personale vicino ai piedi e lascia che il brusio dell'aeroporto diventi un sottofondo lontano. Davanti a te ci sono le piste e le luci di Dublino; poco più in là, oltre l'orizzonte dell'Irlanda, si apre l'Atlantico del Nord e, dall'altra parte, il Canada. Ben prima dell'arrivo degli europei, questo immenso territorio era abitato da numerosi popoli indigeni — Prime Nazioni, Inuit e Métis — con lingue, reti commerciali, alleanze e storie profondamente legate ai fiumi, ai laghi e alle foreste. Quando, tra il Quattrocento e il Cinquecento, le navi europee iniziarono a solcare l'Atlantico settentrionale, i francesi risalirono il grande fiume San Lorenzo dando vita alla Nuova Francia, con insediamenti come Québec e Montréal, mentre gli inglesi si espansero lungo la baia di Hudson e le coste atlantiche. Nel 1867, con l'Act of British North America, nacque la Confederazione canadese: un Paese costruito sull'incontro tra due grandi lingue e culture, l'inglese e il francese, e sul riconoscimento dei popoli originari. Tra poche ore salirete a bordo verso Toronto: l'Atlantico è solo il primo passaggio di un viaggio che comincia adesso."
+  },
+  {
+    id: "2.1",
+    title: "Traccia 2.1: York, il Lago Ontario e il Cuore Urbano",
+    spot: "Toronto — Clarence Square / Entertainment District verso Graffiti Alley (28 Dic)",
+    next: "Esci da Graffiti Alley verso Queen Street West e prosegui verso est fino a Osgoode Hall e Nathan Phillips Square (~15–25 min a piedi).",
+    text: "Fermati un attimo sul marciapiede, guarda lungo la via e lascia che il ritmo di Toronto ti entri addosso. Qui sei nel cuore dell'Ontario, su una terra che i popoli indigeni — in particolare i Mississaugas of the Credit — chiamavano Tkaronto, un luogo di incontro legato ai corsi d'acqua e alle vie di passaggio verso il lago. Fondata nel 1793 come Town of York e ribattezzata Toronto nel 1834, è diventata una delle città più cosmopolite del mondo. Muovendoti tra l'Entertainment District e Rush Lane — la celebre Graffiti Alley stretta tra Spadina Avenue e Portland Street — il muro diventa un giornale visivo fatto di colori, stencil e calligrafie urbane che sfidano il grigio dell'inverno. Tra Spadina, Kensington Market e il centro passa anche il filo della gastronomia locale, con il celebre peameal bacon sandwich."
+  },
+  {
+    id: "2.2",
+    title: "Traccia 2.2: Legge, Piazza e Identità Civica",
+    spot: "Toronto — Osgoode Hall & Nathan Phillips Square (28 Dic)",
+    next: "Prosegui verso est / sud-est verso Yonge Street, Old Town, Distillery District e Market Street Catch (~20–40 min a piedi).",
+    text: "Fermati un passo fuori dal flusso di Queen Street West. Alla tua sinistra si apre il complesso di Osgoode Hall, sede della Law Society of Ontario, nato nella prima metà dell'Ottocento con cancellate e spazi che evocano la tradizione giuridica britannica. Bastano pochi metri verso est per incontrare Nathan Phillips Square, progettata negli anni Sessanta attorno al municipio moderno firmato da Viljo Revell, con le due torri curve. D'inverno il bacino d'acqua diventa una pista di pattinaggio all'aperto e la grande scritta TORONTO raccoglie sguardi e luci, incarnando l'equilibrio della città tra memoria storica e presente multiculturale."
+  },
+  {
+    id: "2.3",
+    title: "Traccia 2.3: Distillerie Vittoriane e Sapore di Porto",
+    spot: "Toronto — Old Town (Flatiron Building) & Distillery Historic District (28 Dic)",
+    next: "Muoviti verso 14 Market St (Market Street Catch) per la cena, poi rientra lungo Front St W verso 7 Clarence Square (~15–25 min).",
+    text: "Fermati dove le strade di Old Town si aprono verso est. Qui il Gooderham Flatiron Building disegna una prua di mattoni rossi vicino a St. James Cathedral e al St. Lawrence Market. Scendendo verso il Distillery Historic District entri nell'industria vittoriana del XIX secolo, quando qui sorgevano le distillerie Gooderham and Worts, tra le più grandi al mondo. Gli edifici in pietra e mattoni rossi sono oggi un quartiere pedonale fatto di gallerie, botteghe e luci calde. Da qui l'odore del mare richiama verso Market Street per un lobster roll caldo prima di rientrare lungo Front Street West."
+  },
+  {
+    id: "B1",
+    title: "Traccia B1: Lungo la Rive Nord dell'Ontario verso il Rugghio del Fiume",
+    spot: "A bordo del treno GO LW e bus GO 12B verso Niagara Falls (29 Dic)",
+    next: "All'arrivo al Niagara Falls Bus Terminal (10:58) attiva il 24h WEGO Bus e vai verso Queen Victoria Park e Table Rock (~15–20 min).",
+    text: "Mettiti comodo sul sedile e lascia che il movimento del treno accompagni questo passaggio verso sud-ovest lungo la sponda nord del Lago Ontario, in direzione di Burlington e della penisola del Niagara. Il fiume Niagara segna la frontiera naturale tra l'Ontario canadese e lo Stato di New York, nato circa dodicimila anni fa quando i ghiacciai si ritirarono e le acque del Lago Erie iniziarono a precipitare verso il Lago Ontario. Nell'Ottocento le ferrovie trasformarono le cascate in una meta celebre, mentre a inizio Novecento le centrali idroelettriche cambiarono il volto industriale dell'area."
+  },
+  {
+    id: "3.1",
+    title: "Traccia 3.1: Il Fiume, la Gola e il Respiro d'Acqua",
+    spot: "Niagara Falls — Niagara Parkway da Queen Victoria Park a Table Rock (29 Dic)",
+    next: "Muoviti verso la Niagara Parks Power Station + Tunnel per la visita pomeridiana fino alle 17:00 (~10–25 min).",
+    text: "Fermati lungo il parapetto del Niagara Parkway e lascia che il suono del fiume prenda spazio. Davanti a te si apre il grande arco delle Horseshoe Falls sul lato canadese, e più in là il salto delle American Falls e delle Bridal Veil Falls. In pieno inverno la nebbia sollevata dall'impatto si posa su ringhiere e rocce trasformando il bordo del fiume in sculture di ghiaccio e brina, mentre il vapore sale alto nel cielo freddo. Prenditi qualche minuto per il pranzo al sacco in un punto riparato vicino a Table Rock."
+  },
+  {
+    id: "3.2",
+    title: "Traccia 3.2: Turbine, Tunnel e Luci d'Inverno",
+    spot: "Niagara Falls — Power Station + Tunnel & Winter Festival of Lights (29 Dic)",
+    next: "Dopo i fuochi delle 20:00 rientra al Niagara Falls Bus Terminal per il bus GO 12 delle 21:31 verso Toronto Union (arrivo 00:15).",
+    text: "Dentro la Niagara Parks Power Station il fiume diventa energia incanalata. All'inizio del Novecento questa centrale rappresentò un salto epocale nel trasporto dell'elettricità su larga scala, e oggi il tunnel sotterraneo porta fino a un punto di osservazione alla base delle cascate. All'uscita verso le cinque del pomeriggio il Winter Festival of Lights accende installazioni luminose lungo il parco e colora il vapore sull'acqua. Ricorda l'orologio: dopo i fuochi delle venti ci si muove verso il terminal per il bus GO delle ventuno e trentuno."
+  },
+  {
+    id: "C1",
+    title: "Traccia C1: Dal Cuore dell'Ontario alla Valle del San Lorenzo",
+    spot: "A bordo del treno VIA Rail #62 Toronto → Montréal, Carrozza 4 posti 5C/5D (30 Dic)",
+    next: "All'arrivo a Montréal Central Station (14:00) raggiungi il Manoir Sherbrooke (157 Rue Sherbrooke Est) e poi il Parc du Mont-Royal (~30 min).",
+    text: "Sistemati al tuo posto in Carrozza 4 e lascia che il ritmo regolare delle rotaie scandisca questo attraversamento da Toronto verso est, lungo uno dei corridoi ferroviari storici del Canada, verso Montréal e la valle del San Lorenzo. In questo tragitto si avverte la doppia anima del Canada orientale: l'Ontario di tradizione britannica lascia spazio al Québec francofono, dove cambiano la lingua sulle insegne, i suoni delle strade e il modo in cui l'inverno viene abitato. A metà giornata concediti il pranzo al sacco preparato a Niagara."
+  },
+  {
+    id: "4.1",
+    title: "Traccia 4.1: Ville-Marie, il Mont-Royal e il Plateau",
+    spot: "Montréal — Parc du Mont-Royal & Plateau Mont-Royal (30 Dic)",
+    next: "Scendi verso il Quartier des Spectacles / Esplanade Tranquille e poi verso Rue Saint-Denis (~15–25 min a piedi).",
+    text: "Fermati dove la collina e il quartiere si incontrano. Montréal nacque nel 1642 come Ville-Marie su un'isola fluviale dominata dal Mont Royal. Il Parc du Mont-Royal fu disegnato nell'Ottocento da Frederick Law Olmsted, progettista di Central Park, per preservare un polmone boschivo. Scendendo verso il Plateau Mont-Royal incontri le vie alberate e le celebri scale esterne in ferro battuto, nate per guadagnare spazio interno nelle case e diventate simbolo del quartiere."
+  },
+  {
+    id: "4.2",
+    title: "Traccia 4.2: Il Palcoscenico Urbano e la Strada Viva",
+    spot: "Montréal — Esplanade Tranquille, Rue Saint-Denis & Chez Miller (30 Dic)",
+    next: "Dopo cena e pub rientra al Manoir Sherbrooke passando per un market/dépanneur per lo snack del treno del 1° gennaio.",
+    text: "Sul bordo dell'Esplanade Tranquille, nel Quartier des Spectacles, la pista di pattinaggio e le vetrate luminose del Pavillon Tranquille mostrano come i Montréalais vivano lo spazio pubblico anche sottozero. Da qui spostati verso Rue Saint-Denis per scegliere sul posto tra la poutine o uno smash burger da La Poutinerie oppure le brochettes da Ô'Brochettes, chiudendo la serata nell'atmosfera sportiva del pub Chez Miller."
+  },
+  {
+    id: "5.1",
+    title: "Traccia 5.1: Sotto il Gelo e nel Cuore Gotico",
+    spot: "Montréal — Città Sotterranea RÉSO & Basilica di Notre-Dame (31 Dic)",
+    next: "Prosegui verso l'Old Port (Clock Tower, La Grande Roue), cena al 3 Brasseurs (19:30) e Jacques Cartier Pier (~10–20 min).",
+    text: "Qui passi dal calore al coperto del RÉSO — la grande rete pedonale sotterranea nata negli anni Sessanta per collegare gallerie, metro e uffici al riparo dal gelo — alle pietre storiche del Vieux-Montréal. Davanti a te si alza la Basilica di Notre-Dame, ricostruita in stile neogotico tra il 1824 e il 1829, celebre per le volte blu profonde e i dettagli dorati. A metà mattina un bagel caldo di Montréal è la pausa perfetta prima di pranzo."
+  },
+  {
+    id: "5.2",
+    title: "Traccia 5.2: Sul Fiume verso il Nuovo Anno",
+    spot: "Montréal — Old Port, La Grande Roue & Jacques Cartier Pier (31 Dic)",
+    next: "Dopo il Grand Minuit rientra al Manoir Sherbrooke in vista del treno VIA Rail #22 delle 08:36 del 1° gennaio.",
+    text: "Sul bordo dell'Old Port, con il San Lorenzo davanti e le pietre del Vieux-Montréal alle spalle, alza lo sguardo verso la Clock Tower e La Grande Roue de Montréal, le cui cabine climatizzate regalano una vista dall'alto sul fiume invernale. La serata di San Silvestro prosegue con la cena al 3 Brasseurs Saint-Paul alle diciannove e trenta e con i festeggiamenti del Grand Minuit al Jacques Cartier Pier."
+  },
+  {
+    id: "D1",
+    title: "Traccia D1: Risalendo il San Lorenzo verso la Culla della Nuova Francia",
+    spot: "A bordo del treno VIA Rail #22 Montréal → Québec City, Carrozza 3 posti 13C/13D (1° Gen)",
+    next: "All'arrivo a Québec Gare du Palais (11:47) raggiungi l'Hôtel AtypiQ (109 Rue Sainte-Anne) nella Haute-Ville (~15–25 min).",
+    text: "Sistemati al tuo posto in Carrozza 3 e lascia che il treno accompagni questo primo mattino del nuovo anno risalendo la valle del San Lorenzo verso Québec City. Per secoli questo fiume è stato la grande strada d'acqua dei popoli indigeni e poi dei coloni della Nuova Francia. Mentre il treno scorre tra campi innevati e campanili, gusta il pranzo al sacco portato da Montréal prima dell'arrivo a Gare du Palais alle undici e quarantasette."
+  },
+  {
+    id: "6.1",
+    title: "Traccia 6.1: La Rocca di Champlain e il Castello sul Fiume",
+    spot: "Québec City — Haute-Ville, Place d'Armes, Château Frontenac & Terrasse Dufferin (1° Gen)",
+    next: "Scendi verso la Basse-Ville (Petit-Champlain e Place Royale) al tramonto (~10–15 min a piedi).",
+    text: "Fermati lungo il bordo della Terrasse Dufferin, dove Samuel de Champlain fondò nel 1608 il primo insediamento permanente nel punto in cui il fiume si restringe, Kébec. Davanti a te si staglia lo Château Frontenac, inaugurato nel 1893 con le sue torri e i tetti di rame verde. Tra Place d'Armes, la cattedrale, Rue du Trésor e Rue Saint-Louis si respira l'unica città fortificata ancora intatta a nord del Messico."
+  },
+  {
+    id: "6.2",
+    title: "Traccia 6.2: Ai Piedi della Scogliera e tra i Ghiacci del Fiume",
+    spot: "Québec City — Petit-Champlain, Place Royale & Traghetto per Lévis (1° e 3 Gen)",
+    next: "Dal terminal traghetti risali verso la Haute-Ville e Rue Sainte-Anne (~15 min).",
+    text: "Nel Quartier Petit-Champlain e a Place Royale, ai piedi della scogliera, le lanterne e le pietre storiche raccontano il primo nucleo mercantile della colonia. Da qui si scende al terminal del traghetto fluviale per Lévis: attraversare il San Lorenzo d'inverno tra i lastroni di ghiaccio galleggianti offre una vista indimenticabile sullo Château Frontenac illuminato dall'acqua."
+  },
+  {
+    id: "7.1",
+    title: "Traccia 7.1: Il Salto d'Acqua e il Ghiaccio di Montmorency",
+    spot: "Parc de la Chute-Montmorency (2 Gen)",
+    next: "Rientra in centro con il bus RTC 800 verso le Piane di Abramo e Place D'Youville (~55–60 min).",
+    text: "Lungo il belvedere del Parc de la Chute-Montmorency il fiume precipita per ottantatré metri verso il San Lorenzo, trenta metri più in alto del Niagara. In pieno inverno gli spruzzi congelati costruiscono alla base il celebre pain de sucre, un grande cono di ghiaccio scolpito dal vento e dal gelo lungo la storica Côte-de-Beaupré."
+  },
+  {
+    id: "E1",
+    title: "Traccia E1: Verso la Foresta Boreale, il Fiordo e il Grande Lago",
+    spot: "In auto lungo la Route 175 Nord verso Saguenay, Lac Saint-Jean e Fiordo (4–6 Gen)",
+    next: "Prosegui con guida prudente verso il Gîte du Haut des Arbres a Saguenay e le tappe sul Lac Saint-Jean e a La Baie.",
+    text: "Nell'abitacolo caldo del SUV attrezzato per l'inverno stai risalendo oltre i rilievi delle Laurentidi lungo la Route 175 verso il Saguenay–Lac-Saint-Jean. Qui l'inverno modella il silenzio degli abeti carichi di neve, la distesa ghiacciata del Pekuaakami — il Lac Saint-Jean caro alla Prima Nazione Innu — e le pareti rocciose del fiordo dove a La Baie sorgono i villaggi colorati della pêche blanche. Guida morbida, margine sulle distanze e occhi aperti sul paesaggio boreale."
+  },
+  {
+    id: "12-13",
+    title: "Traccia Conclusiva: Valle della Jacques-Cartier, Wendake e Saluto al Nord",
+    spot: "Parc national de la Jacques-Cartier, Stoneham, Wendake & Aeroporto YQB (7–8 Gen)",
+    next: "Riconsegna SUV Hertz alle 16:30 e imbarco sul volo Air Transat TS 116 delle 19:05 per Parigi CDG.",
+    text: "Nella valle glaciale della Jacques-Cartier le ciaspole ai piedi permettono di camminare in silenzio lungo il fiume ghiacciato prima del riposo a Stoneham. L'ultimo giorno a Wendake, tra il Musée Huron-Wendat e la maison longue Ekionkiestha', chiude il cerchio culturale del viaggio prima del pranzo a Loretteville e del decollo dall'aeroporto Jean Lesage verso Parigi e Torino. Le storie raccolte tra il ghiaccio, i treni e le foreste del Québec restano ora con voi."
+  }
+];
+
+/* =========================================================================
+   3. CHECKLIST BAGAGLIO OPERATIVA (DA SCHEDA 2)
+   ========================================================================= */
+const CHECKLIST_DATA = [
+  {
+    cat: "1. Documenti & Accessi (Sempre nel Bagaglio a Mano)",
+    items: [
+      "Passaporti validi (Paolo: YD2753762 | Nadia: YC3698085)",
+      "Autorizzazioni eTA approvate stampate + offline (J538841072 e J538439790)",
+      "Patente di guida italiana + Patente Internazionale (obbligatoria per Hertz)",
+      "Carta di credito fisica intestata a Paolo Boggio (plafond per 469,98 CAD Hertz + 150 CAD AtypiQ)",
+      "Carte pagamento secondarie + piccola scorta contanti in CAD (utili per bus RTC)",
+      "Assicurazione sanitaria/viaggio Canada + Tessera Sanitaria Europea",
+      "Conferme e QR code offline: voli, VIA Rail (MCZ3M2), Hertz, Frecciarossa (AFJVRN), hotel, Pocket Planet, Niagara, Sépaq, Tuango"
+    ]
+  },
+  {
+    cat: "2. Abbigliamento a Strati (Layering -5°C / -25°C)",
+    items: [
+      "5–6 Maglie termiche intime manica lunga (lana merinos o tecnico, no cotone)",
+      "3–4 Calzamaglie / leggings termici da mettere sotto i pantaloni",
+      "4–5 Strati intermedi caldi (pile tecnici, maglioni lana o felpe termiche)",
+      "2–3 T-shirt traspiranti per interni riscaldati (20–22°C) e treni",
+      "3–4 Pantaloni invernali (foderati/antivento/trekking + 1–2 comodi per sera)",
+      "1 Piumino pesante / Parka artico antivento e idrorepellente con cappuccio",
+      "8–10 Paia calze termiche merinos/trekking + intimo completo 7–8 giorni",
+      "Guanti doppi: 1 paio sottili touchscreen + 1 paio muffole/guanti pesanti impermeabili",
+      "2 Cappelli in lana/pile copri-orecchie + 2 scaldacollo pile/merinos",
+      "Abbigliamento notte, calzettoni da interno e ciabatte per ostello/docce"
+    ]
+  },
+  {
+    cat: "3. Calzature & Ghiaccio",
+    items: [
+      "1 Paio scarponcini invernali impermeabili e termici (-20°C/-30°C) con suola antiscivolo",
+      "1 Paio scarpe/stivaletti impermeabili di ricambio per passeggiate urbane",
+      "Ramponcini antiscivolo da città (ice cleats / yaktrax) per lastre di ghiaccio vivo"
+    ]
+  },
+  {
+    cat: "4. Tech, Utility & Farmacia",
+    items: [
+      "Smartphone, cavi di ricarica, caricabatterie + cuffie/auricolari per voli e treni",
+      "1–2 Power bank ad alta capacità (sempre in tasca interna al caldo e in cabina in aereo)",
+      "2 Adattatori prese Nordamericane (Tipo A/B, 110V) + ciabatta multipresa compatta",
+      "Zaino pieghevole / daypack (15–20 L) per escursioni e pranzi al sacco",
+      "Paletta da neve / slittino pieghevole per le Piane di Abramo (2 gennaio)",
+      "Thermos in acciaio (500–750 ml) + bustine scaldamani/scaldapiedi chimici",
+      "Sacchetti ermetici, posate da viaggio e lucchetto TSA",
+      "Kit farmacia (paracetamolo, ibuprofene, gola/raffreddore, fermenti, cerotti vesciche, farmaci personali)",
+      "Burro cacao alta protezione, crema mani barriera, crema viso, occhiali da sole e beauty case (liquidi max 100 ml per cabina)"
+    ]
+  }
+];
+
+/* =========================================================================
+   4. ALLOGGI & TRASPORTI CONFERMATI
+   ========================================================================= */
+const STAYS_DATA = [
+  {
+    dates: "27–28 Dic 2026 (1 notte)",
+    city: "Dublino (Irlanda)",
+    name: "Crowne Plaza Dublin Airport",
+    address: "Northwood Park, Dublin 9, Irlanda",
+    conf: "#87178663",
+    cost: "€ 118,34 (pagato, non rimborsabile)",
+    times: "Check-in dalle 16:00 • Check-out entro le 12:00",
+    notes: "1 camera King Bed Standard Park View. Deposito bagagli disponibile prima delle 16:00.",
+    tel: "+35318628888",
+    mapQ: "Crowne Plaza Dublin Airport, Northwood Park, Dublin 9"
+  },
+  {
+    dates: "28–30 Dic 2026 (2 notti)",
+    city: "Toronto (Ontario)",
+    name: "The Clarence Park Hostel",
+    address: "7 Clarence Square, Toronto, ON M5V 1H1",
+    conf: "#649NPUZCBG",
+    cost: "344,96 CAD (172,48 pagati + 172,48 CAD saldo in loco)",
+    times: "Check-in dalle 15:00 • Check-out entro le 11:00",
+    notes: "Premium Private Room (2 adulti). Chiedere deposito bagagli all'arrivo (~13:00).",
+    tel: "+14165917387",
+    mapQ: "7 Clarence Square, Toronto, ON"
+  },
+  {
+    dates: "30 Dic – 1 Gen 2027 (2 notti)",
+    city: "Montréal (Québec)",
+    name: "Manoir Sherbrooke",
+    address: "157 Rue Sherbrooke Est, Plateau Mont-Royal, Montréal, QC H2X 1C7",
+    conf: "6987.646.253 • PIN 2066",
+    cost: "379,36 CAD (~€ 241,55)",
+    times: "Check-in dalle 16:00 • Check-out entro le 11:00",
+    notes: "Camera Superior Doppia con Letti Singoli • Colazione inclusa • Deposito bagagli confermato • Piani superiori solo tramite scale.",
+    tel: "+15148450915",
+    mapQ: "157 Rue Sherbrooke Est, Montréal, QC"
+  },
+  {
+    dates: "1–4 Gen 2027 (3 notti)",
+    city: "Québec City (Québec)",
+    name: "Hôtel AtypiQ",
+    address: "109 Rue Sainte-Anne, Québec City, QC G1R 3X6",
+    conf: "#649SSP3Y22",
+    cost: "459,12 CAD tasse incluse (+ $150 CAD cauzione pre-autorizzata)",
+    times: "Check-in dalle 16:00 • Check-out entro le 12:00",
+    notes: "Chambre ATYPIQ (Leclerc) • Cucina condivisa / community dining area • Silenzio 23:00–07:00 • Vietato consumare alcol esterno nelle aree comuni.",
+    tel: "",
+    mapQ: "109 Rue Sainte-Anne, Québec, QC"
+  },
+  {
+    dates: "4–7 Gen 2027 (3 notti)",
+    city: "Saguenay (Québec)",
+    name: "Gîte du Haut des Arbres",
+    address: "752 Rue du Ruisseau-Lachance, Saguenay (Chicoutimi), QC",
+    conf: "6542.318.596 • PIN 9243",
+    cost: "428,94 CAD (~€ 273, non rimborsabile)",
+    times: "Check-in 16:00–19:00 • Check-out 08:00–11:00",
+    notes: "Camera piano terra con vista fiume/città • Parcheggio gratuito in loco • Pasti esclusi (spesa unica il 4 gen) • Avvisare host in anticipo per arrivo 16:00–17:00.",
+    tel: "+14188154667",
+    mapQ: "752 Rue du Ruisseau-Lachance, Chicoutimi, QC"
+  },
+  {
+    dates: "7–8 Gen 2027 (1 notte)",
+    city: "Stoneham (Québec)",
+    name: "Auberge des Korrigans",
+    address: "98 1ère Avenue, Stoneham-et-Tewkesbury, QC G3C 0L1",
+    conf: "58-449394-2505",
+    cost: "107,10 CAD (già saldati)",
+    times: "Pomeriggio 7 gen – Mattina 8 gen",
+    notes: "Camera Standard champêtre - Chambre (4), 2 adulti. A pochi minuti da La Souche Stoneham.",
+    tel: "",
+    mapQ: "98 1ère Avenue, Stoneham-et-Tewkesbury, QC"
+  }
+];
+
+const TRANSPORTS_DATA = [
+  { date: "27 Dic 2026\n09:35 – 11:05", route: "Volo Ryanair FR3619\nTorino (TRN) → Dublino (DUB)", ref: "Pren. WYL6VX", details: "Paolo: bagaglio stiva 23 kg + priorità + 2 cabina. Nadia: priorità + 2 cabina." },
+  { date: "28 Dic 2026\n09:00 – 11:10", route: "Volo Air Canada AC 801\nDublino T1 → Toronto Pearson T1", ref: "Paolo: 22PLQO\nNadia: 22QQZS", details: "Boeing 787-9 (7h10). Paolo Economy Standard (1 stiva 23 kg inclusa); Nadia Economy Basic (solo cabina + articolo personale). Pasto e spuntino inclusi." },
+  { date: "29 Dic 2026\n08:47 / 21:31", route: "GO Transit + 24h WEGO Bus\nToronto Union ↔ Niagara Falls", ref: "Ordine #189455689", details: "Andata: 08:47 treno LW → Burlington → 09:58 bus 12B (arr. 10:58). Ritorno: 21:31 bus 12 → Burlington → 23:12 treno LW (arr. 00:15)." },
+  { date: "30 Dic 2026\n08:32 – 14:00", route: "Treno VIA Rail #62\nToronto Union → Montréal Central", ref: "Pren. MCZ3M2\nCarrozza 4 • 5C, 5D", details: "5C Paolo Boggio, 5D Nadia Provenza (~540 km, 5h28). Pranzo al sacco portato da Niagara." },
+  { date: "1 Gen 2027\n08:36 – 11:47", route: "Treno VIA Rail #22\nMontréal Central → Québec Gare du Palais", ref: "Pren. MCZ3M2\nCarrozza 3 • 13C, 13D", details: "13C Paolo Boggio, 13D Nadia Provenza (3h11). Pranzo al sacco portato da Montréal." },
+  { date: "4–8 Gen 2027\n10:00 → 16:30", route: "Noleggio SUV Hertz\nQuébec Côte du Palais → Aeroporto YQB", ref: "Booking 789825592\nHertz L781E29C3B8", details: "SUV compatto (Nissan Kicks o sim.), automatico, km illimitati, gomme invernali. Ritiro 44 Côte du Palais; riconsegna 507 Rue Principale Suite 119. Cauzione 469,98 CAD + € 75 2° guidatore." },
+  { date: "8–9 Gen 2027\n19:05 – 07:30", route: "Volo Air Transat TS 116\nQuébec (YQB) → Parigi CDG T3", ref: "Paolo: TSIM2Y\nNadia: EWKZHR", details: "A321LR. Paolo Eco Standard (1 stiva 23 kg + cabina); Nadia Eco Budget (solo cabina + articolo personale)." },
+  { date: "9 Gen 2027\n15:26 – 21:20", route: "Frecciarossa 9287\nParis-Gare-de-Lyon → Torino Porta Susa", ref: "PNR AFJVRN\nCarrozza 7 • 18C, 18D", details: "Standard Silenzio: 18C Paolo Boggio, 18D Nadia Provenza. Collegamento CDG → Les Halles (RER B) → Gare de Lyon (Metro 14 / RER A)." }
+];
+
+/* =========================================================================
+   5. RENDERING & INTERATTIVITÀ OFFLINE
+   ========================================================================= */
+function renderMap() {
+  const svg = document.getElementById("routeSvg");
+  const nodes = [
+    { id: "trn", x: 70, y: 270, label: "Torino / Dublino", sub: "27–28 Dic", info: "Partenza da Torino TRN (27 dic 09:35) → scalo notte al Crowne Plaza Dublin Airport → volo Air Canada AC 801 del 28 dic (09:00–11:10) per Toronto." },
+    { id: "yyz", x: 215, y: 250, label: "Toronto", sub: "28–30 Dic (2n)", info: "Base: The Clarence Park Hostel (7 Clarence Sq.). UP Express, Graffiti Alley, Nathan Phillips Sq., Pocket Planet, Distillery District, St. Lawrence Market." },
+    { id: "nia", x: 205, y: 315, label: "Niagara Falls", sub: "Escursione 29 Dic", info: "Andata/ritorno in giornata con GO Transit + WEGO Bus: Niagara Parkway, Power Station + Tunnel, Winter Festival of Lights e fuochi alle 20:00." },
+    { id: "yul", x: 430, y: 205, label: "Montréal", sub: "30 Dic–1 Gen (2n)", info: "Treno VIA Rail #62 (30 dic). Base: Manoir Sherbrooke. Mont-Royal, Plateau, Esplanade Tranquille, RÉSO, Bagel, Notre-Dame, Grande Roue e Capodanno al Grand Minuit." },
+    { id: "yqb", x: 615, y: 155, label: "Québec City", sub: "1–4 Gen (3n)", info: "Treno VIA Rail #22 (1° gen). Base: Hôtel AtypiQ. Haute-Ville, Château Frontenac, Petit-Champlain, Chute-Montmorency (2 gen), Piane di Abramo, Traghetto Lévis e La Bûche (3 gen)." },
+    { id: "sag", x: 760, y: 65, label: "Saguenay & Fiordo", sub: "4–7 Gen (3n)", info: "Ritiro SUV Hertz (4 gen) → Hôtel de Glace → Route 175 Nord → Gîte du Haut des Arbres. La Pulperie de Chicoutimi, casette pêche blanche a La Baie, Fromagerie Boivin e belvedere fiordo." },
+    { id: "lsj", x: 625, y: 45, label: "Lac Saint-Jean", sub: "Escursione 5 Gen", info: "In SUV verso Mashteuiatsh: Musée ilnu de Mashteuiatsh e punti panoramici sulle sponde ghiacciate del lago (Roberval / Métabetchouan)." },
+    { id: "sto", x: 540, y: 115, label: "Jacques-Cartier & Wendake", sub: "7–8 Gen (1n)", info: "7 gen: ciaspolata al Parc national de la Jacques-Cartier e notte a Stoneham (Auberge des Korrigans + La Souche). 8 gen: Musée Huron-Wendat a Wendake, pranzo Le Piolet e volo TS 116 da YQB alle 19:05." }
+  ];
+
+  let out = `
+    <path d="M 140 295 Q 320 245 450 200 T 640 145 T 880 75" fill="none" stroke="var(--primary)" stroke-opacity="0.22" stroke-width="18" stroke-linecap="round"/>
+    <text x="720" y="135" font-size="11" fill="var(--muted)" font-style="italic">Fiume San Lorenzo</text>
+    <polyline points="70,270 215,250 430,205 615,155 760,65 540,115 615,155" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 5"/>
+    <line x1="215" y1="250" x2="205" y2="315" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <line x1="760" y1="65" x2="625" y2="45" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="4 3"/>
+  `;
+
+  nodes.forEach(n => {
+    const isStar = n.id === "nia" || n.id === "lsj";
+    const fill = isStar ? "var(--amber)" : "var(--primary)";
+    out += `
+      <g style="cursor:pointer;" onclick="selectMapNode('${n.id}')">
+        <circle cx="${n.x}" cy="${n.y}" r="11" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="${n.x}" y="${n.y - 16}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">${n.label}</text>
+        <text x="${n.x}" y="${n.y + 23}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">${n.sub}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = out;
+  window._mapNodes = nodes;
+}
+
+function selectMapNode(id) {
+  const n = (window._mapNodes || []).find(item => item.id === id);
+  if (!n) return;
+  document.getElementById("mapDetail").innerHTML = `<strong>${n.label} (${n.sub}):</strong> ${n.info}`;
+}
+
+function renderDaySelector() {
+  const wrap = document.getElementById("daySelector");
+  DAYS_DATA.forEach((d, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-pill" + (idx === 0 ? " active" : "");
+    btn.textContent = `Tappa ${d.day} • ${d.date.split(" ").slice(1,3).join(" ")}`;
+    btn.onclick = () => selectDay(d.day);
+    wrap.appendChild(btn);
+  });
+  selectDay(1);
+}
+
+function selectDay(dayNum) {
+  const d = DAYS_DATA.find(item => item.day === dayNum);
+  if (!d) return;
+
+  Array.from(document.getElementById("daySelector").children).forEach((btn, i) => {
+    btn.classList.toggle("active", i + 1 === dayNum);
+  });
+
+  const mapLinks = d.maps.map(m =>
+    `<a class="chip-btn" href="https://maps.google.com/?q=${encodeURIComponent(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`
+  ).join("");
+
+  const timelineHtml = d.timeline.map(t => `
+    <div class="t-item">
+      <span class="t-dot ${t.type}"></span>
+      <span class="t-time">${t.time}</span>
+      <h4 class="t-title">${t.title}</h4>
+      <p class="t-desc">${t.desc}</p>
+    </div>
+  `).join("");
+
+  const savedNote = localStorage.getItem("canada_day_note_" + dayNum) || "";
+
+  document.getElementById("dayContainer").innerHTML = `
+    <article class="day-card">
+      <div class="day-head">
+        <span class="day-badge">TAPPA ${d.day} DI 14 • ${d.date.toUpperCase()}</span>
+        <h3 class="day-title">${d.title}</h3>
+        <div class="day-meta">🏨 Base: ${d.base}</div>
+      </div>
+
+      <div class="info-box">
+        <strong>🚆 Tratta &amp; Spostamenti:</strong> ${d.transit}
+        <div class="btn-row">${mapLinks}</div>
+      </div>
+
+      <div class="timeline">${timelineHtml}</div>
+
+      <div class="info-box grocery">
+        <strong>🛒 Spese Alimentari Accorpate:</strong> ${d.grocery}
+      </div>
+
+      <div class="info-box planb">
+        <strong>🛡️ Piano B &amp; Note Logistiche:</strong> ${d.planB}
+      </div>
+
+      <details class="guide-box">
+        <summary>📖 Approfondimento Culturale, Storico &amp; Gastronomico della Tappa</summary>
+        <p><strong>Storia &amp; Curiosità:</strong> ${d.guide.storia} ${d.guide.curiosita}</p>
+        <p><strong>Cucina &amp; Sapori:</strong> ${d.guide.cibo}</p>
+        <p><strong>Letteratura, Arte &amp; Cinema:</strong> ${d.guide.cultura}</p>
+      </details>
+
+      <div style="margin-top:0.9rem;">
+        <label class="small" for="noteDay${d.day}"><strong>📝 Appunti personali Tappa ${d.day} (salvati offline):</strong></label>
+        <textarea id="noteDay${d.day}" class="note-input" rows="2" placeholder="Inserisci note, orari bus o promemoria per questa giornata..." oninput="saveDayNote(${d.day}, this.value)">${savedNote}</textarea>
+      </div>
+    </article>
+  `;
+}
+
+function saveDayNote(dayNum, val) {
+  localStorage.setItem("canada_day_note_" + dayNum, val);
+}
+
+/* Web Speech API Offline Audio Player */
+function renderAudioList() {
+  const wrap = document.getElementById("audioList");
+  wrap.innerHTML = AUDIO_TRACKS.map((tr, idx) => `
+    <div class="audio-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem;">
+        <strong>${tr.title}</strong>
+        <span class="badge-pill" style="background:var(--surface-alt); color:var(--primary); border:1px solid var(--border); margin:0;">~4 min</span>
+      </div>
+      <div class="small" style="margin-top:0.2rem;">📍 ${tr.spot}</div>
+      <div class="audio-controls">
+        <button type="button" class="btn-play" onclick="playAudio(${idx})">▶️ Ascolta Offline</button>
+        <button type="button" class="btn-sec" onclick="pauseResumeAudio()">⏯️ Pausa / Riprendi</button>
+        <button type="button" class="btn-sec" onclick="stopAudio()">⏹️ Stop</button>
+      </div>
+      <details class="guide-box">
+        <summary>📜 Leggi il copione completo &amp; indicazioni tappa successiva</summary>
+        <p>${tr.text}</p>
+        <p style="margin-top:0.5rem; color:var(--pine);"><strong>➡️ Verso la tappa successiva:</strong> ${tr.next}</p>
+      </details>
+    </div>
+  `).join("");
+}
+
+function playAudio(idx) {
+  const status = document.getElementById("audioStatus");
+  if (!("speechSynthesis" in window)) {
+    status.textContent = "Sintesi vocale non supportata da questo browser: usa il testo espandibile qui sotto.";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const tr = AUDIO_TRACKS[idx];
+  const utter = new SpeechSynthesisUtterance(tr.title + ". " + tr.text);
+  utter.lang = "it-IT";
+  utter.rate = parseFloat(document.getElementById("voiceRate").value || "1");
+  const voices = window.speechSynthesis.getVoices();
+  const itVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("it"));
+  if (itVoice) utter.voice = itVoice;
+  utter.onstart = () => { status.textContent = "In riproduzione: " + tr.title; };
+  utter.onend = () => { status.textContent = "Riproduzione completata."; };
+  utter.onerror = () => { status.textContent = "Voce locale pronta (puoi anche leggere il copione espandibile)."; };
+  window.speechSynthesis.speak(utter);
+}
+
+function pauseResumeAudio() {
+  if (!("speechSynthesis" in window)) return;
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+  } else if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause();
+  }
+}
+
+function stopAudio() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    document.getElementById("audioStatus").textContent = "Riproduzione interrotta.";
+  }
+}
+
+/* Checklist Bagaglio con LocalStorage */
+function renderChecklist() {
+  const grid = document.getElementById("checklistGrid");
+  let idx = 0;
+  grid.innerHTML = CHECKLIST_DATA.map(cat => {
+    const itemsHtml = cat.items.map(text => {
+      const id = "chk_" + (idx++);
+      const checked = localStorage.getItem(id) === "true";
+      return `
+        <label class="check-item ${checked ? "done" : ""}" id="lbl_${id}">
+          <input type="checkbox" id="${id}" ${checked ? "checked" : ""} onchange="toggleCheck('${id}')">
+          <span>${text}</span>
+        </label>
+      `;
+    }).join("");
+    return `<div class="card"><strong>${cat.cat}</strong><div style="margin-top:0.5rem;">${itemsHtml}</div></div>`;
+  }).join("");
+  updateCheckProgress();
+}
+
+function toggleCheck(id) {
+  const cb = document.getElementById(id);
+  const lbl = document.getElementById("lbl_" + id);
+  localStorage.setItem(id, cb.checked);
+  lbl.classList.toggle("done", cb.checked);
+  updateCheckProgress();
+}
+
+function updateCheckProgress() {
+  const all = document.querySelectorAll('#checklistGrid input[type="checkbox"]');
+  const done = Array.from(all).filter(c => c.checked).length;
+  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+  document.getElementById("checkProgressLabel").textContent = `${done} / ${all.length} (${pct}%)`;
+  document.getElementById("checkProgressBar").style.width = pct + "%";
+}
+
+function resetChecklist() {
+  const all = document.querySelectorAll('#checklistGrid input[type="checkbox"]');
+  all.forEach(cb => {
+    cb.checked = false;
+    localStorage.setItem(cb.id, "false");
+    document.getElementById("lbl_" + cb.id).classList.remove("done");
+  });
+  updateCheckProgress();
+}
+
+/* Alloggi e Trasporti */
+function renderStaysAndTransports() {
+  document.getElementById("staysGrid").innerHTML = STAYS_DATA.map(s => `
+    <div class="card">
+      <span class="day-badge">${s.dates} • ${s.city}</span>
+      <h4 style="margin:0.2rem 0; font-size:1.05rem;">${s.name}</h4>
+      <div class="small">📍 ${s.address}</div>
+      <div style="margin-top:0.45rem; font-size:0.84rem;">
+        <strong>Conferma:</strong> <span class="mono">${s.conf}</span><br>
+        <strong>Costo:</strong> ${s.cost}<br>
+        <strong>Orari:</strong> ${s.times}<br>
+        <strong>Note:</strong> ${s.notes}
+      </div>
+      <div class="btn-row">
+        <a class="chip-btn" href="https://maps.google.com/?q=${encodeURIComponent(s.mapQ)}" target="_blank" rel="noopener">🗺️ Apri su Mappe</a>
+        ${s.tel ? `<a class="chip-btn tel" href="tel:${s.tel}">📞 Chiama Struttura</a>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("transportsBody").innerHTML = TRANSPORTS_DATA.map(t => `
+    <tr>
+      <td style="white-space:pre-line; font-weight:700;">${t.date}</td>
+      <td style="white-space:pre-line; font-weight:700; color:var(--primary-dark);">${t.route}</td>
+      <td class="mono" style="white-space:pre-line; font-size:0.78rem;">${t.ref}</td>
+      <td>${t.details}</td>
+    </tr>
+  `).join("");
+}
+
+/* Segnapunti Torneo Coppia */
+function initScores() {
+  const p = parseInt(localStorage.getItem("canada_score_paolo") || "0", 10);
+  const n = parseInt(localStorage.getItem("canada_score_nadia") || "0", 10);
+  document.getElementById("scorePaolo").textContent = p;
+  document.getElementById("scoreNadia").textContent = n;
+}
+
+function addScore(who, delta) {
+  const key = "canada_score_" + who;
+  const cur = Math.max(0, parseInt(localStorage.getItem(key) || "0", 10) + delta);
+  localStorage.setItem(key, cur);
+  initScores();
+}
+
+/* Global Notes */
+function initGlobalNotes() {
+  const area = document.getElementById("globalNotes");
+  area.value = localStorage.getItem("canada_global_notes") || "";
+  area.oninput = () => localStorage.setItem("canada_global_notes", area.value);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderMap();
+  renderDaySelector();
+  renderAudioList();
+  renderChecklist();
+  renderStaysAndTransports();
+  initScores();
+  initGlobalNotes();
+});
+</script>
+</body>
+</html>
