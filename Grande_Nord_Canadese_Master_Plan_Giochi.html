@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grande Nord Canadese — Master Plan Toronto → Vieux-Québec</title>
+<!-- Font: Fraunces (titoli fiaba di ghiaccio) + Plus Jakarta Sans (corpo moderno e pulito) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          snow: '#F8FAFC',
+          frost: '#EBF3F7',
+          iceblue: '#93C5E0',
+          glacier: '#2C5B75',
+          fiordo: '#163344',
+          pine: '#2E5B44',
+          ember: '#C86D3B',
+          amberboreale: '#DF9B42',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        boxShadow: {
+          'ice': '0 12px 32px -8px rgba(44, 91, 117, 0.12), 0 4px 12px -2px rgba(147, 197, 224, 0.15)',
+          'crystal': '0 20px 40px -12px rgba(22, 51, 68, 0.18)'
+        }
+      },
+    },
+  }
+</script>
+<!-- Chart.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --snow: #F8FAFC;
+    --frost: #EBF3F7;
+    --iceblue: #93C5E0;
+    --glacier: #2C5B75;
+    --fiordo: #163344;
+    --pine: #2E5B44;
+    --ember: #C86D3B;
+    --amberboreale: #DF9B42;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--snow); color: var(--fiordo); font-family: 'Plus Jakarta Sans', sans-serif; }
+  h1, h2, h3, h4, .font-display { font-family: 'Fraunces', serif; }
+  /* Faccette geometriche di ghiaccio su elementi arrotondati */
+  .ice-cut {
+    position: relative;
+    overflow: hidden;
+  }
+  .ice-cut::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 32px 32px 0;
+    border-color: transparent rgba(147, 197, 224, 0.35) transparent transparent;
+    pointer-events: none;
+  }
+  .crystal-badge { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+  .facet-pill { clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%); }
+  /* Divisore frastagliato a stalattite */
+  .jag-divider {
+    height: 24px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--frost) 25%, transparent 25%) 0 0/24px 24px,
+                linear-gradient(225deg, var(--frost) 25%, transparent 25%) 0 0/24px 24px;
+    background-repeat: repeat-x;
+  }
+  /* Neve d'atmosfera non invasiva */
+  #snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .flake { position: absolute; top: -10px; color: #ffffff; opacity: .8; user-select: none; }
+  /* Navbar in vetro ghiacciato lucido */
+  .glassnav {
+    background: rgba(248, 250, 252, 0.85);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid rgba(44, 91, 117, 0.12);
+  }
+  .navpill { transition: all .2s ease; }
+  .navpill.active { background: var(--glacier); color: #fff; box-shadow: 0 4px 12px rgba(44, 91, 117, 0.25); }
+  /* Card e linea temporale */
+  .daycard { background: #ffffff; border: 1px solid rgba(44, 91, 117, 0.10); box-shadow: 0 10px 30px -15px rgba(22, 51, 68, 0.15); }
+  .timeline { position: relative; padding-left: 2.2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--iceblue) 0 6px, transparent 6px 12px);
+  }
+  /* Diamanti indicatori (spigolosi dentro card morbide) */
+  .tmarker {
+    position: absolute; left: 0; top: 4px;
+    width: 18px; height: 18px;
+    background: var(--glacier);
+    transform: rotate(45deg);
+    border-radius: 3px;
+    box-shadow: 0 0 0 4px var(--snow);
+  }
+  .tmarker.food { background: var(--amberboreale); }
+  .tmarker.transport { background: var(--pine); }
+  .tmarker.game { background: var(--ember); }
+  /* Bottoni Focus Espandibili */
+  .focusbtn {
+    border: 1.5px solid var(--glacier);
+    color: var(--glacier);
+    background: rgba(235, 243, 247, 0.6);
+    transition: all .2s ease;
+  }
+  .focusbtn:hover { background: var(--glacier); color: #fff; }
+  .focusbtn.food {
+    border-color: var(--amberboreale);
+    color: #925406;
+    background: rgba(254, 243, 199, 0.6);
+  }
+  .focusbtn.food:hover { background: var(--amberboreale); color: #fff; }
+  .focusbtn.game {
+    border-color: var(--ember);
+    color: #8C3B14;
+    background: rgba(255, 237, 213, 0.75);
+  }
+  .focusbtn.game:hover { background: var(--ember); color: #fff; }
+  .focusbtn[aria-expanded="true"] { background: var(--glacier); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+  .focusbtn.food[aria-expanded="true"] { background: var(--amberboreale); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+  .focusbtn.game[aria-expanded="true"] { background: var(--ember); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); }
+  .focuspanel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s cubic-bezier(0.4, 0, 0.2, 1), opacity .3s ease;
+    opacity: 0;
+  }
+  .focuspanel.open {
+    max-height: 1400px;
+    opacity: 1;
+  }
+  /* Badge logistica spostamenti */
+  .transit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .aurora {
+    background:
+      radial-gradient(ellipse 70% 50% at 20% 0%, rgba(147, 197, 224, 0.40), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(163, 214, 196, 0.35), transparent 60%),
+      linear-gradient(180deg, #EBF3F7 0%, #F8FAFC 60%, #F8FAFC 100%);
+  }
+  input[type="checkbox"].ice-check { accent-color: var(--glacier); width: 18px; height: 18px; }
+  @media print {
+    #snowfall, .glassnav, #btn-top, .no-print, button { display: none !important; }
+    body { background: white; color: black; }
+    .daycard { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; margin-bottom: 2rem; }
+    .focuspanel { max-height: none !important; opacity: 1 !important; display: block !important; }
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-iceblue/30 selection:text-fiordo">
+<div id="snowfall"></div>
+<!-- ============================= NAVBAR SUPERIORE ============================= -->
+<nav class="glassnav fixed top-0 inset-x-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <a href="#copertina" class="flex items-center gap-2.5">
+      <div class="crystal-badge bg-glacier text-white w-9 h-9 flex items-center justify-center font-display text-base">❄</div>
+      <div>
+        <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-fiordo block leading-none">GRANDE NORD</span>
+        <span class="text-[10px] tracking-widest uppercase font-bold text-glacier/80">Master Plan Canada</span>
+      </div>
+    </a>
+    <div class="hidden lg:flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+      <a data-nav href="#itinerario" class="navpill px-4 py-2 rounded-full hover:bg-frost">Itinerario & Spostamenti</a>
+      <a data-nav href="#mappa" class="navpill px-4 py-2 rounded-full hover:bg-frost">Mappa GPS a 2 Livelli</a>
+      <a data-nav href="#statistiche" class="navpill px-4 py-2 rounded-full hover:bg-frost">Tracker & Statistiche</a>
+      <a data-nav href="#preparativi" class="navpill px-4 py-2 rounded-full hover:bg-frost">Gantt & Checklist</a>
+      <a data-nav href="#missione" class="navpill px-4 py-2 rounded-full hover:bg-frost">Missione Compiuta</a>
+    </div>
+    <div class="hidden sm:flex items-center gap-2">
+      <span class="text-xs font-mono font-bold bg-frost text-glacier px-3 py-1.5 rounded-xl border border-glacier/15">
+        -8°C / -20°C Clima Taiga
+      </span>
+      <button onclick="window.print()" class="text-xs border border-glacier/30 text-glacier hover:bg-frost p-2 rounded-xl" title="Stampa Documento">
+        🖨️
+      </button>
+    </div>
+    <button id="mobileNavBtn" class="lg:hidden text-fiordo border border-glacier/30 rounded-xl px-3 py-1.5 text-xs font-bold uppercase">Menu</button>
+  </div>
+  <div id="mobileNav" class="hidden lg:hidden flex flex-col px-4 pb-4 pt-1 gap-1 text-xs font-semibold uppercase bg-white/95 border-b border-glacier/15">
+    <a data-nav href="#itinerario" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Itinerario & Spostamenti</a>
+    <a data-nav href="#mappa" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Mappa GPS a 2 Livelli</a>
+    <a data-nav href="#statistiche" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Tracker & Statistiche</a>
+    <a data-nav href="#preparativi" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Gantt & Checklist</a>
+    <a data-nav href="#missione" class="navpill px-3 py-2 rounded-xl hover:bg-frost">Missione Compiuta</a>
+  </div>
+</nav>
+<!-- ============================= COPERTINA TEMATICA ============================= -->
+<section id="copertina" class="aurora relative pt-28 pb-20 overflow-hidden border-b border-glacier/15">
+  <svg class="absolute bottom-0 left-0 w-full opacity-80 pointer-events-none" viewBox="0 0 1440 260" preserveAspectRatio="none" style="height:210px;">
+    <polygon points="0,260 0,130 200,45 380,150 540,65 720,175 920,50 1110,165 1270,75 1440,140 1440,260" fill="#D7E8F0"/>
+    <polygon points="0,260 0,185 240,115 480,205 680,125 890,215 1130,105 1440,195 1440,260" fill="#C2DDEB"/>
+    <g fill="#2E5B44">
+      <polygon points="110,260 130,190 150,260"/>
+      <polygon points="135,260 155,175 175,260"/>
+      <polygon points="1260,260 1280,185 1300,260"/>
+      <polygon points="710,260 730,190 750,260"/>
+    </g>
+  </svg>
+  <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/80 border border-glacier/20 text-glacier text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+      Rotta Vettoriale a Senso Unico • 28 Dicembre 2026 – 8 Gennaio 2027
+    </div>
+    
+    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-fiordo leading-[1.05] tracking-tight">
+      Il Grande Nord in Inverno:<br>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-glacier via-fiordo to-iceblue">Ghiaccio, Taiga e Bracieri Accesi</span>
+    </h1>
+    <p class="mt-6 max-w-3xl mx-auto text-base sm:text-lg text-fiordo/80 leading-relaxed font-light">
+      Un solo vettore blindato verso nord-est: <strong>Toronto → Ottawa → Montréal → Charlevoix → Vieux-Québec</strong>.
+      Quattro basi d'appoggio fisse per azzerare lo stress dei bagagli, escursioni a stella calibrate sul sole invernale,
+      sfide e giochi giorno per giorno per animare treni, attese e cammini, e l'ingresso dentro le mura della fortezza di Québec City dopo aver attraversato la gola glaciale della Jacques-Cartier.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="#itinerario" class="bg-glacier text-white px-7 py-3.5 rounded-2xl font-bold text-sm hover:bg-fiordo transition shadow-ice">Esplora l'Itinerario Dettagliato</a>
+      <a href="#mappa" class="border-2 border-glacier text-glacier px-7 py-3.5 rounded-2xl font-bold text-sm hover:bg-frost transition">Vedi Mappa GPS a 2 Livelli</a>
+    </div>
+    <!-- Metriche Rapide della Spedizione -->
+    <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Durata & Pernotti</span>
+        <span class="font-display text-3xl font-bold text-fiordo">12 Giorni</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">4 Basi Strategiche Fisse</span>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Veglia Attiva</span>
+        <span class="font-display text-3xl font-bold text-fiordo">176 Ore</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">Finestra 07:00 – 23:00</span>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Distanza Vettoriale</span>
+        <span class="font-display text-3xl font-bold text-fiordo">~1.150 km</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">Treni VIA Rail + SUV 4x4</span>
+      </div>
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-glacier/15 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-glacier/70 block">Stima Spesa Coppia</span>
+        <span class="font-display text-3xl font-bold text-emerald-700">~€6.706</span>
+        <span class="text-xs text-fiordo/70 block mt-0.5">€4.846 Canada + €1.860 voli/TGV</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+<!-- ============================= SEZIONE 1: ITINERARIO & SPOSTAMENTI ============================= -->
+<section id="itinerario" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <div class="text-center max-w-3xl mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold uppercase tracking-wider mb-2">
+      Logistica di Trasferimento, Giochi & Programma Analitico
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Il Viaggio Narrato Giorno per Giorno</h2>
+    <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+      Seleziona una giornata per accedere alla scheda operativa completa di tempi di spostamento, tratte ferroviarie, giochi dedicati al giorno, coordinate di guida e bottoni interattivi di approfondimento culturale e culinario.
+    </p>
+  </div>
+  <!-- Selettore Orizzontale a Pillole -->
+  <div id="dayPills" class="flex flex-wrap gap-2 justify-center mb-10"></div>
+  <!-- Contenitore Dinamico Scheda Giorno -->
+  <div id="dayContent"></div>
+</section>
+<div class="jag-divider"></div>
+<!-- ============================= SEZIONE 2: MAPPA GPS A DUE LIVELLI ============================= -->
+<section id="mappa" class="bg-frost/70 py-16 border-y border-glacier/15">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-glacier text-xs font-bold uppercase tracking-wider mb-2 border border-glacier/20">
+        Cartografia Vettoriale Stratificata
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Mappa del Tracciato a Due Livelli</h2>
+      <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+        Comprendi con chiarezza la gerarchia del viaggio: il <strong>Livello 1</strong> evidenzia i soli spostamenti principali tra le 4 basi di soggiorno notturno. Il <strong>Livello 2</strong> traccia le escursioni e i percorsi a stella giornalieri con ritorno alla base la sera, evidenziando come Québec City venga raggiunta e occupata solo dopo l'uscita dalla gola della Jacques-Cartier.
+      </p>
+      <!-- Toggle Interattivo dei Livelli -->
+      <div class="mt-6 inline-flex p-1.5 rounded-2xl bg-white border border-glacier/20 shadow-sm gap-1">
+        <button id="btnLayerBoth" onclick="setMapLayer('both')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition active bg-glacier text-white">
+          Entrambi i Livelli
+        </button>
+        <button id="btnLayer1" onclick="setMapLayer('l1')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-glacier hover:bg-frost transition">
+          Livello 1: Basi & Spostamento
+        </button>
+        <button id="btnLayer2" onclick="setMapLayer('l2')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-glacier hover:bg-frost transition">
+          Livello 2: Attrazioni & Percorsi a Stella
+        </button>
+      </div>
+    </div>
+    <!-- Container Grafico Vettoriale SVG della Mappa -->
+    <div class="bg-white rounded-3xl border border-glacier/15 shadow-crystal p-4 sm:p-8 ice-cut">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-glacier/10 text-xs font-mono text-fiordo/70">
+        <span class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-glacier"></span> <strong>Basi Fisse di Pernotto (1–4)</strong>
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded bg-amberboreale"></span> <strong>Percorsi a Stella / Attrazioni</strong>
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-5 h-0.5 bg-glacier border-t-2 border-dashed border-glacier"></span> Spostamento Principale VIA Rail / SUV
+        </span>
+      </div>
+      <div class="relative w-full" style="max-width:960px; margin:0 auto;">
+        <svg id="vectorMapSvg" viewBox="0 0 960 560" class="w-full h-auto select-none"></svg>
+      </div>
+      <!-- Scheda Dettaglio Interattivo del Punto Cliccato -->
+      <div id="mapInfoCard" class="mt-6 bg-frost/80 rounded-2xl p-5 border border-glacier/15 text-sm text-fiordo/85 min-h-[90px] flex flex-col justify-center">
+        Tocca o clicca su qualsiasi tappa o attrazione della mappa per visualizzare chilometraggio, tipo di spostamento e dettagli operativi.
+      </div>
+    </div>
+    
+    <div class="mt-4 text-center">
+      <p class="text-xs text-fiordo/50 font-light">
+        La mappa rispetta l'effettiva sequenza temporale: la tappa a Québec City inizia il 4 Gennaio dopo l'esplorazione del Parc de la Jacques-Cartier e la restituzione dell'auto.
+      </p>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+<!-- ============================= SEZIONE 3: TRACKER & STATISTICHE ============================= -->
+<section id="statistiche" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+  <div class="text-center max-w-3xl mx-auto mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold uppercase tracking-wider mb-2">
+      Analisi Quantitativa & Bilanciamento
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Tutti i Tracker del Viaggio</h2>
+    <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+      Dati estratti sulle 176 ore di veglia attiva (07:00 – 23:00): verifica la ripartizione tra comfort termico, natura boreale, mobilità a basso stress e budget economico per coppia.
+    </p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-8">
+    <!-- Chart Esperienze -->
+    <div class="daycard rounded-3xl p-6 ice-cut">
+      <h3 class="font-display text-xl text-fiordo font-bold mb-1">Experience Tracker (176h Totali)</h3>
+      <p class="text-xs text-fiordo/60 mb-4">Ripartizione oraria e percentuale delle attività di veglia</p>
+      <div class="relative h-64">
+        <canvas id="chartExperience"></canvas>
+      </div>
+    </div>
+    <!-- Chart Termico -->
+    <div class="daycard rounded-3xl p-6 ice-cut">
+      <h3 class="font-display text-xl text-fiordo font-bold mb-1">Indoor vs Outdoor (Comfort Termico)</h3>
+      <p class="text-xs text-fiordo/60 mb-4">Esposizione al grande freddo polare (-10°C / -20°C)</p>
+      <div class="relative h-64">
+        <canvas id="chartThermal"></canvas>
+      </div>
+    </div>
+    <!-- Chart Poli Geografici -->
+    <div class="daycard rounded-3xl p-6 ice-cut">
+      <h3 class="font-display text-xl text-fiordo font-bold mb-1">Distribuzione per Polo Geografico</h3>
+      <p class="text-xs text-fiordo/60 mb-4">Tempo di permanenza e ruolo nel piano operativo</p>
+      <div class="relative h-64">
+        <canvas id="chartGeo"></canvas>
+      </div>
+    </div>
+    <!-- Chart Budget CAD/EUR -->
+    <div class="daycard rounded-3xl p-6 ice-cut">
+      <h3 class="font-display text-xl text-fiordo font-bold mb-1">Financial Tracker (Stima Coppia in EUR)</h3>
+      <p class="text-xs text-fiordo/60 mb-4">Canada: ~€4.846 ($7.270 CAD) con tasse e mance incluse · + Voli Torino⇄Canada e TGV: ~€1.860 · Totale coppia: ~€6.706</p>
+      <div class="relative h-64">
+        <canvas id="chartBudget"></canvas>
+      </div>
+    </div>
+  </div>
+  <!-- Note di Sintesi sui Tracker -->
+  <div class="mt-8 grid md:grid-cols-2 gap-6 text-sm text-fiordo/85">
+    <div class="bg-white rounded-2xl p-5 border border-glacier/15 shadow-sm">
+      <strong class="text-glacier flex items-center gap-2 mb-1">
+        🛡️ Sostenibilità Termica Controllata:
+      </strong>
+      L'esposizione al freddo puro è contenuta al 32,7% (57,5 ore). Le sessioni outdoor non superano mai le 2,5–3 ore consecutive senza un intervallo riscaldato programmato (ristorante, cabina con stufa a legna, treno o sauna nordica), evitando l'affaticamento muscolare da freddo.
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-glacier/15 shadow-sm">
+      <strong class="text-amberboreale flex items-center gap-2 mb-1">
+        🚂 Efficienza di Mobilità:
+      </strong>
+      I trasporti assorbono solo il 18% del tempo da svegli. Il 46% dei trasferimenti avviene sui treni panoramici VIA Rail (comfort passivo, pasti e wi-fi a bordo), mentre la guida del SUV 4x4 è limitata a 3 giorni tra i fiordi di Charlevoix prima della riconsegna a Québec City.
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+<!-- ============================= SEZIONE 4: MASTER GANTT & CHECKLIST ============================= -->
+<section id="preparativi" class="bg-frost/70 py-16 border-y border-glacier/15">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-glacier text-xs font-bold uppercase tracking-wider mb-2 border border-glacier/20">
+        Gestione Operativa 16 Settimane
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-fiordo font-semibold">Master Gantt & Checklist dei Task</h2>
+      <p class="mt-3 text-fiordo/75 text-sm sm:text-base leading-relaxed">
+        Monitora e contrassegna i task svolti o da svolgere. Lo stato di avanzamento viene memorizzato automaticamente in questo browser tramite LocalStorage.
+      </p>
+    </div>
+    <!-- Barra di Avanzamento Complessiva -->
+    <div class="bg-white rounded-3xl p-6 border border-glacier/15 shadow-sm mb-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="w-full sm:w-2/3">
+        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-fiordo/70 mb-2">
+          <span>Stato di Completamento Preparativi</span>
+          <span id="ganttPctText" class="text-glacier">0%</span>
+        </div>
+        <div class="w-full bg-frost rounded-full h-3.5 border border-glacier/15 overflow-hidden">
+          <div id="ganttProgressBar" class="bg-gradient-to-r from-iceblue via-glacier to-fiordo h-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="ganttCountText" class="text-xs font-mono font-bold px-3 py-2 rounded-xl bg-frost text-glacier border border-glacier/15">
+          0 di 17 Task Completati
+        </span>
+      </div>
+    </div>
+    <!-- Griglia Schede Task del Gantt -->
+    <div id="ganttTaskGrid" class="grid md:grid-cols-2 gap-6"></div>
+    <!-- Scheda Avvisi T-7 Giorni -->
+    <div class="mt-8 bg-amber-50 rounded-2xl p-6 border border-amberboreale/30 text-sm text-fiordo/85">
+      <h4 class="font-bold text-amberboreale uppercase tracking-wider text-xs mb-2 flex items-center gap-2">
+        ⚠️ Protocollo di Sicurezza T-7 Giorni dalla Partenza
+      </h4>
+      <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+        <li><strong>Plafond Carta di Credito:</strong> Verificare che la carta principale del guidatore abbia almeno 1.500 € liberi per il blocco cauzionale del SUV (niente carte di debito o ricaricabili al banco di Québec Gare du Palais).</li>
+        <li><strong>Batterie al Freddo:</strong> A -15°C gli smartphone possono spegnersi improvvisamente. Custodire il telefono nella tasca pettorale a contatto col corpo insieme a un powerbank compatto.</li>
+        <li><strong>Mappe e Biglietti:</strong> Scaricare offline le aree di Toronto, Ottawa, Montréal, Charlevoix e Québec City su Google Maps; salvare i pass VIA Rail su Apple Wallet / Google Wallet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="jag-divider"></div>
+<!-- ============================= SEZIONE 5: MISSIONE COMPIUTA ============================= -->
+<section id="missione" class="aurora py-20 border-t border-glacier/15 relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+    <div class="crystal-badge bg-glacier text-white w-24 h-24 mx-auto flex items-center justify-center font-display text-3xl mb-6 shadow-crystal">
+      ❄
+    </div>
+    
+    <h2 class="font-display text-3xl sm:text-5xl font-semibold text-fiordo">Missione Compiuta: L'Inverno Boreale</h2>
+    <p class="mt-4 text-fiordo/75 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed font-light">
+      Un solo asse verso nord-est ha domato il rigore del Canada orientale: le memorie delle banchise galleggianti, la legna che arde nel camino del lodge e il calore della gente di Nuova Francia resteranno impressi per sempre.
+    </p>
+    <!-- Contatori di Sintesi -->
+    <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-white rounded-3xl p-5 border border-glacier/15 shadow-sm">
+        <div class="font-display text-4xl text-glacier font-bold">12</div>
+        <div class="text-xs font-semibold text-fiordo/70 uppercase tracking-wider mt-1">Giorni Totali</div>
+      </div>
+      <div class="bg-white rounded-3xl p-5 border border-glacier/15 shadow-sm">
+        <div class="font-display text-4xl text-glacier font-bold">4</div>
+        <div class="text-xs font-semibold text-fiordo/70 uppercase tracking-wider mt-1">Basi d'Appoggio Fisse</div>
+      </div>
+      <div class="bg-white rounded-3xl p-5 border border-glacier/15 shadow-sm">
+        <div class="font-display text-4xl text-glacier font-bold">13 h</div>
+        <div class="text-xs font-semibold text-fiordo/70 uppercase tracking-wider mt-1">Esperienze Endemiche</div>
+      </div>
+      <div class="bg-white rounded-3xl p-5 border border-glacier/15 shadow-sm">
+        <div class="font-display text-4xl text-glacier font-bold">1</div>
+        <div class="text-xs font-semibold text-fiordo/70 uppercase tracking-wider mt-1">Vettore Senza Ritorno</div>
+      </div>
+    </div>
+    <!-- Passaporto Digitale delle Tappe Esplorate -->
+    <div class="mt-10 bg-white/90 backdrop-blur rounded-3xl p-6 sm:p-8 border border-glacier/15 shadow-crystal max-w-2xl mx-auto text-left">
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-glacier/10">
+        <h4 class="font-display text-lg font-bold text-fiordo">Passaporto del Viaggiatore Polare</h4>
+        <span class="text-xs font-mono text-glacier">Timbri 1 – 12</span>
+      </div>
+      <p class="text-xs text-fiordo/70 mb-4">
+        Ogni giorno consultato nell'itinerario sblocca un timbro nel tuo diario di bordo:
+      </p>
+      <div id="passportStampsGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5"></div>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-4 justify-center no-print">
+      <button onclick="window.print()" class="border-2 border-glacier text-glacier px-7 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-white transition shadow-sm">
+        Salva / Stampa PDF Viaggio
+      </button>
+      <a href="#copertina" class="bg-glacier text-white px-7 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-fiordo transition shadow-ice">
+        Torna in Cima
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ============================= FOOTER ============================= -->
+<footer class="bg-fiordo text-white/80 py-8 text-center text-xs border-t border-glacier/30">
+  <div class="max-w-6xl mx-auto px-4 space-y-2">
+    <p class="font-medium text-white">Master Plan Canada Boreale: Toronto → Vieux-Québec</p>
+    <p class="text-white/60">Cartografia vettoriale a due livelli, giochi giornalieri, calcolo orario 176h e cronoprogramma 16 settimane incorporati.</p>
+  </div>
+</footer>
+<!-- =========================================================================
+     LOGICA DATI E JAVASCRIPT DINAMICO
+========================================================================= -->
+<script>
+/* =========================================================================
+   1. DATI STRUTTURATI DEL VIAGGIO (GIORNO PER GIORNO IPER-DETTAGLIATO)
+   Include: spostamenti precisi (mezzo, tempo, percorso), orari, tappe,
+   giochi giorno per giorno (sfida quotidiana interattiva + gioco di bordo),
+   e tutti i bottoni di approfondimento (Focus Storico, Letterario,
+   Cinematografico, Cosa Mangiare Qui e Gioco del Giorno).
+========================================================================= */
+const ITINERARY_DATA = [
+{
+  day: 1,
+  date: "28 Dicembre 2026",
+  title: "L'Approdo nella Metropoli d'Acciaio",
+  base: "Base 1: Toronto Downtown (Notte 1/2)",
+  transitSummary: "Volo Torino → Toronto (scalo a Parigi CDG, 10:00–16:10, ~550€) | Treno UP Express (25 min diretti per Union Station)",
+  dailyGame: {
+    badge: "Sfida Giorno 1 • Fuso & Primo Ghiaccio",
+    title: "Caccia all'Insegna 'TORONTO' e Conto alla Rovescia del Jet-Lag",
+    mechanic: "Regola dei 3 Indizi Urbani: appena usciti da Union Station, il primo giocatore che individua (1) una bocca d'idrante antigelo verniciata a colori vivaci, (2) una presa di corrente per auto elettriche in strada e (3) un pattinatore con sciarpa a tema foglia d'acero segna 1 punto. All'arrivo a Nathan Phillips Square si vince con una sfida di precisione sul ghiaccio (o a sassi verso un punto preciso sulla neve battuta)."
+  },
+  stops: [
+    {
+      time: "10:00 – 16:10",
+      type: "transport",
+      title: "Decollo da Torino, scalo a Parigi CDG e arrivo a Toronto Pearson",
+      transit: "Volo con scalo Torino → Parigi CDG → Toronto (YYZ), ~550€ a persona, poi UP Express riscaldato per Union Station (25 min, cadenza ogni 15 min)",
+      desc: "Partenza da Torino alle 10:00 con breve scalo tecnico a Parigi Charles de Gaulle prima del lungo tratto transatlantico. Atterraggio al Terminal 1/3 dell'aeroporto Pearson (YYZ) alle 16:10 ora locale. Superata la dogana canadese, seguire i cartelli interni verso il treno UP Express: evita il pesante traffico automobilistico della Gardiner Expressway e conduce direttamente sotto le volte di Union Station. Check-in rapido a Downtown.",
+      focus: {
+        storico: "La Union Station di Toronto, completata nel 1927 in stile Beaux-Arts, rappresenta il vertice simbolico dell'espansione della ferrovia canadese. Progettata con un imponente colonnato dorico in calcare dell'Indiana e una sala centrale con soffitti a volta Guastavino, ha accolto generazioni di migranti europei diretti verso le miniere e le foreste dello Scudo Canadese. Oggi unisce la memoria della frontiera su rotaia con il modernissimo corridoio metropolitano rapido dell'UP Express.",
+        letterario: "Michael Ondaatje, nel romanzo capolavoro 'Nel labirinto delle ombre' (In the Skin of a Lion), racconta la nascita di Toronto attraverso il sudore e le fatiche dei lavoratori immigrati che scavarono i tunnel idraulici e gettarono le basi della metropoli nell'aria gelida: 'La città è costruita sul silenzio e sulle mani di coloro che non compaiono nelle fotografie ufficiali'. Entrare a Downtown dal nastro d'acciaio ferroviario evoca immediatamente la grandezza di questa titanica impresa urbana.",
+        cinematografico: "Toronto è la celebre controfigura cinematografica di New York e Chicago in centinaia di pellicole americane grazie al programma di sgravi fiscali che l'ha resa 'Hollywood North'. La Great Hall della Union Station è comparsa in pellicole come 'The Sentinel', 'Cinderella Man' e pellicole di David Cronenberg, che ha saputo immortalare le architetture glaciali e specchiate della città nei suoi film visionari."
+      }
+    },
+    {
+      time: "18:00 – 20:30",
+      type: "sight",
+      title: "Prime Luci del Nord a Nathan Phillips Square",
+      transit: "Passeggiata a piedi (15 min da Union Station su Bay Street)",
+      desc: "Camminata verso il cuore civico della città. L'aria a -8°C pizzica il viso mentre centinaia di pattinatori volteggiano sulla pista di ghiaccio all'aperto, sovrastata dall'insegna tridimensionale 'Toronto' e dalle curve moderniste del municipio progettato da Viljo Revell.",
+      focus: {
+        storico: "Inaugurata nel 1965 su disegno del maestro finlandese Viljo Revell, Nathan Phillips Square ha segnato la rinascita cosmopolita di Toronto, rompendo con il passato coloniale vittoriano. La vasca riflettente antistante, sormontata dai monumentali Freedom Arches in cemento armato, in inverno gela naturalmente per ospitare una delle piste di pattinaggio pubbliche più celebri del mondo, mentre l'adiacente Peace Garden commemora l'impegno canadese per la riconciliazione globale.",
+        letterario: "La scrittrice Margaret Atwood ha descritto nelle sue poesie e saggi la dicotomia visiva di Toronto in pieno inverno: una distesa di vetro e acciaio che sfida le correnti artiche provenienti dalla Baia di Hudson. Per la Atwood, l'inverno canadese non è un nemico ma una dimensione mentale che costringe la comunità alla vicinanza, al dialogo riparato e al rispetto per la luce radente che illumina la neve urbana.",
+        cinematografico: "Nathan Phillips Square e l'avveniristico municipio dalle due torri semicircolari compaiono in 'Resident Evil: Apocalypse' e in 'Scott Pilgrim vs. the World' di Edgar Wright. Il contrasto tra i pattinatori colorati sulla pista ghiacciata e la severità delle geometrie nordiche crea un colpo d'occhio che ha ispirato registi di tutto il mondo per scene urbane d'inverno."
+      }
+    },
+    {
+      time: "20:30 – 21:00",
+      type: "game",
+      title: "Gioco del Giorno 1: 'Scommetti sul Freddo & Parole d'Acciaio'",
+      transit: "Tra Nathan Phillips Square e la cena",
+      desc: "Mini-gioco di riscaldamento mentale per battere il jet-lag senza guardare continuamente l'orologio.",
+      gioco: "1) Pronostico termico: ciascuno annota nelle note del telefono o del taccuino la temperatura percepita della sera; chi ci va più vicino vince la scelta del dolce o del primo brindisi.\n2) Parole canadesi al volo: a turno dite 3 parole legate all'inverno o al Nord senza ripetervi (es. galaverna, banchisa, fiordo, scudo, acero, braciere): chi esita o ripete perde il turno."
+    },
+    {
+      time: "21:00 – 22:30",
+      type: "food",
+      title: "Cena Calda di Decompressione Fuso Orario",
+      transit: "A piedi a Downtown o all'interno di Union Station Market",
+      desc: "Primo ristoro termico con comfort food canadese per compensare le 6 ore di fuso orario e preparare il corpo al rigore del Grande Nord.",
+      cibo: "Da provare il tipico 'Peameal Bacon Sandwich', l'autentico street food di Toronto: tenera lonza di maiale marinata, arrotolata nella farina di mais dorata e servita caldissima in un soffice panino bun con senape artigianale. Accompagnate con una zuppa fumante di funghi selvatici dell'Ontario e sidro di mele caldo speziato alla cannella."
+    }
+  ]
+},
+{
+  day: 2,
+  date: "29 Dicembre 2026",
+  title: "I Giganti di Ghiaccio di Niagara (Percorso a Stella)",
+  base: "Base 1: Toronto Downtown (Notte 2/2)",
+  transitSummary: "Bus Express Megabus / GO Transit A/R (1h45 a tratta via Queen Elizabeth Way)",
+  dailyGame: {
+    badge: "Sfida Giorno 2 • Cristalli & Bruma",
+    title: "Il Bingo del Ghiaccio Vivo e la Foto Impossibile",
+    mechanic: "Durante l'escursione a Niagara bisogna spuntare 4 fenomeni invernali: (1) un ramo o ringhiera ricoperta di ghiaccio a vento inclinato, (2) l'arcobaleno nella nebbia gelata, (3) un blocco di ghiaccio galleggiante più grande di un'auto sul fiume sotto le cascate e (4) una targa automobilistica di un altro Stato o provincia. Chi completa la scheda per primo sceglie la sosta dolce pomeridiana."
+  },
+  stops: [
+    {
+      time: "07:30 – 09:30",
+      type: "transport",
+      title: "Trasferimento a Sud verso le Cascate del Niagara",
+      transit: "Bus Express da Union Station Bus Terminal a Niagara Falls Terminal (1h45)",
+      desc: "Partenza di primo mattino in bus riscaldato costeggiando il Lago Ontario. Il tragitto permette di osservare la campagna innevata della penisola di Niagara prima di arrivare alla cataratta.",
+      focus: {
+        storico: "La penisola del Niagara è stata storicamente la culla della resistenza britannica e canadese durante la Guerra del 1812 contro le truppe statunitensi. Con il Trattato di Gand, il fiume divenne il confine definitivo. Dalla fine dell'Ottocento, la potenza idraulica delle cascate fu imbrigliata da Nikola Tesla, che qui costruì il primo grande impianto a corrente alternata del pianeta.",
+        letterario: "Charles Dickens visitò le Cascate del Niagara ghiacciate nell'inverno del 1842, scrivendo nelle 'American Notes': 'La grandezza di questo spettacolo cancella ogni pensiero terreno; l'abisso d'acqua tra i blocchi di ghiaccio sembra il respiro primordiale del mondo'. Una suggestione di sublime romantico che d'inverno ritrova tutta la sua selvaggia solitudine.",
+        cinematografico: "Il celebre film noir 'Niagara' (1953) con Marilyn Monroe sfruttò le cascate come metafora delle passioni burrascose. In pieno inverno, con le rocce incastonate nel gelo, il sito è comparso anche nel cult 'Superman II', dove la nube atomizzata dall'acqua crea un'atmosfera sospesa e fantascientifica."
+      }
+    },
+    {
+      time: "09:30 – 14:00",
+      type: "sight",
+      title: "Lo Spettacolo Primordiale della Cataratta Ghiacciata",
+      transit: "A piedi lungo la Table Rock promenade",
+      desc: "D'inverno Niagara perde ogni aspetto da parco commerciale estivo: il pulviscolo d'acqua vaporizzato dalla caduta di 57 metri gela istantaneamente a contatto con i venti artici, rivestendo ringhiere, rocce e abeti di un'armatura di cristallo trasparente spessa decine di centimetri. Il rombo smeraldo sotto i lastroni è ipnotico.",
+      focus: {
+        storico: "Geologicamente nate circa 12.000 anni fa con lo scioglimento dei ghiacciai del Wisconsin, le cascate hanno scavato una gola di 11 km arretrando costantemente verso monte. Le nazioni indigene Irochesi consideravano il fragore dell'acqua la voce del dio del tuono Hinum, guardiano delle forze sotterranee.",
+        letterario: "Numerosi diari di viaggio di esploratori francesi del XVII secolo, tra cui Padre Louis Hennepin, descrivono la vertigine di trovarsi dinanzi a un 'salto d'acqua mostruoso che incute terrore e meraviglia'. D'inverno l'acqua assume una trasparenza vitrea che la letteratura nordamericana associa al concetto di frontiera estrema.",
+        cinematografico: "Documentari naturalistici della BBC e di National Geographic hanno ripreso con telecamere ad altissima velocità il fenomeno del 'ponte di ghiaccio' (ice bridge) che nei secoli scorsi si saldava da sponda a sponda, consentendo il passaggio a piedi prima che la forza delle correnti lo rendesse un ricordo protetto."
+      }
+    },
+    {
+      time: "14:00 – 15:30",
+      type: "food",
+      title: "Pranzo Panoramico con Vista sulla Cataratta",
+      transit: "Al coperto presso Table Rock Complex",
+      desc: "Sosta riparata dal vento per ammirare il salto d'acqua ghiacciato al calore delle grandi vetrate.",
+      cibo: "Degustate un calice di 'Icewine' della Niagara Peninsula VQA, il celebre vino ottenuto da uve lasciate congelare naturalmente sul tralcio a -8°C, abbinato a un trancio di trota dei Grandi Laghi con burro aromatizzato e tartellette friabili al burro canadese (butter tarts)."
+    },
+    {
+      time: "15:30 – 16:30",
+      type: "game",
+      title: "Gioco del Giorno 2: 'Il Rombo Più Alto & Mattoni Rossi'",
+      transit: "Sul bus di rientro lungo la Queen Elizabeth Way",
+      desc: "Durante il rientro verso Toronto si gioca a memoria visiva e stima.",
+      gioco: "1) Memory del Ghiaccio: a turno elencate una cosa vista a Niagara aggiungendo sempre quella del compagno in ordine cronologico.\n2) Stima al secondo: chiudete gli occhi per 30 secondi contando mentalmente senza guardare il timer; chi si avvicina di più a 30 secondi esatti vince il round."
+    },
+    {
+      time: "16:30 – 19:30",
+      type: "sight",
+      title: "I Mattoni Rossi del Distillery District a Toronto",
+      transit: "Rientro in Bus Express a Union Station (1h45) e breve passeggiata (15 min)",
+      desc: "Rientro a Toronto per una serata rilassante nel Distillery District: oltre 40 edifici industriali vittoriani in mattoni rossi, antiche caldaie in ghisa e bracieri a legna accesi all'aperto tra sculture di metallo e laboratori artigiani.",
+      focus: {
+        storico: "Fondata nel 1832 come Gooderham & Worts, divenne la più imponente distilleria di whisky di tutto l'Impero Britannico. Sottratta alla demolizione industriale negli anni Novanta, è oggi la collezione di architettura industriale d'epoca vittoriana meglio conservata del continente nordamericano.",
+        letterario: "Nel distretto risuonano le memorie della Toronto del XIX secolo, narrata dagli storici locali come una città di fumo, ferrovia e grandi commerci atlantici. Camminare tra i suoi ciottoli ghiacciati rimanda alle cronache operaie in cui il whisky era l'antidoto primario contro i rigidi inverni canadesi.",
+        cinematografico: "Location iconica per il cinema internazionale: vi sono state girate oltre 800 produzioni, tra cui 'Chicago', 'X-Men' di Bryan Singer (la scena iniziale di Auschwitz trasformata dalla scenografia) e 'Cinderella Man' con Russell Crowe."
+      }
+    }
+  ]
+},
+{
+  day: 3,
+  date: "30 Dicembre 2026",
+  title: "La Capitale Federale e la Coda di Castoro (Tratta Vettoriale)",
+  base: "Base 2: Vieux-Montréal (Notte 1/2)",
+  transitSummary: "Treni VIA Rail: Toronto → Ottawa (4h15) | Ottawa → Montréal Gare Centrale (2h)",
+  dailyGame: {
+    badge: "Sfida Giorno 3 • Due Treni & Bilinguismo",
+    title: "Il Treno delle Parole e il Quiz di Ottawa",
+    mechanic: "Giornata su rotaia con sosta nella capitale: sul treno VIA Rail vale il 'Divieto delle Parole Ovviamente Comuni' (non dire 'treno', 'freddo', 'neve', 'bello' per 15 minuti: ogni scivolone vale 1 punto all'avversario). Ad Ottawa ci si sfida in 3 domande lampo: (1) quanti km misura la pista sul Canale Rideau (7,8 km), (2) che forma ha una Queue de Castor (a coda di castoro schiacciata) e (3) in che lingua suona il primo annuncio entrando in Québec (francese)."
+  },
+  stops: [
+    {
+      time: "06:45 – 11:30",
+      type: "transport",
+      title: "Spina Dorsale su Rotaia: VIA Rail Toronto → Ottawa",
+      transit: "Treno intercity VIA Rail Corridor (4h45, poltrone business/economy, Wi-Fi e prese)",
+      desc: "Salita a bordo a Toronto Union. Dai finestrini scorrono le fattorie innevate dell'Ontario e le fitte pinete verso est mentre si gusta la colazione calda a bordo senza pensieri di guida su asfalto ghiacciato.",
+      focus: {
+        storico: "La ferrovia canadese della Grand Trunk Railway unì l'Ontario al Québec prima ancora che esistesse la Confederazione Canadese del 1867. Questo corridoio ferroviario fu la condizione politica irrinunciabile per convincere le colonie britanniche a federarsi contro le mire espansionistiche degli Stati Uniti.",
+        letterario: "Pierre Berton, celebre saggista canadese, ha descritto il treno invernale come 'una cittadella calda e illuminata che solca l'immensità della neve canadese'. La contemplazione del paesaggio dal finestrino è un tema ricorrente nella letteratura di viaggio nordica.",
+        cinematografico: "I documentari storici della NFB (National Film Board) hanno immortalato i treni a vapore alle prese con le bufere di neve lungo questa stessa tratta, trasformando la rotaia in un'icona di resilienza tecnologica e umana."
+      }
+    },
+    {
+      time: "11:45 – 15:45",
+      type: "sight",
+      title: "Ottawa, Parliament Hill e il Canale Rideau UNESCO",
+      transit: "Metro leggera O-Train da Ottawa Station a Rideau Station (10 min) e deposito bagagli al Rideau Centre",
+      desc: "Sosta strategica nella capitale federale. Deposito dei trolley al Rideau Centre e discesa sul celebre Canale Rideau: se il ghiaccio è consolidato, i cittadini viaggiano sui pattini con le valigette da lavoro. Vista sulle maestose torri neogotiche di Parliament Hill.",
+      focus: {
+        storico: "Progettato dal colonnello John By nel 1826 per ragioni militari difensive dopo la guerra del 1812, il Canale Rideau è oggi patrimonio UNESCO. D'inverno si trasforma nella Skateway naturale più lunga al mondo (7,8 km di pista continua su ghiaccio naturale).",
+        letterario: "Carol Shields, autrice vincitrice del Premio Pulitzer che visse a lungo a Ottawa, ha narrato la singolare abitudine dei burocrati canadesi di allacciarsi i pattini nelle pause pranzo per sfrecciare sul ghiaccio sotto gli uffici governativi.",
+        cinematografico: "Il profilo neogotico della Peace Tower e i canali ghiacciati di Ottawa sono comparsi in serie televisive internazionali e thriller geopolitici, fornendo una maestosa cornice istituzionale vestita di bianco."
+      },
+      cibo: "Fermatevi al chiosco storico sul canale per una calda 'Queue de Castor' (BeaverTail): pasta fritta stesa a mano, servita rovente con cannella, zucchero di canna e succo di limone fresco spremuto al momento (variante Killaloe Sunrise)."
+    },
+    {
+      time: "16:30 – 19:15",
+      type: "transport",
+      title: "Treno VIA Rail Ottawa → Montréal Gare Centrale",
+      transit: "Treno VIA Rail veloce (2h di corsa verso il Québec francofono)",
+      desc: "Recupero bagagli e salita sul treno diretto a Montréal. Il passaggio del confine provinciale si riflette nel cambio di lingua degli annunci a bordo. Arrivo in serata e taxi (10 min) per il boutique hotel nel Vieux-Montréal.",
+      focus: {
+        storico: "L'ingresso a Montréal attraverso la Gare Centrale (inaugurata nel 1943) segna il cuore della metropoli bilingue del Canada. Montréal è stata per quasi un secolo la capitale finanziaria e culturale del Paese prima dell'ascesa di Toronto.",
+        letterario: "Hugh MacLennan nel suo celebre romanzo 'Due solitudini' (Two Solitudes) ha descritto la complessa convivenza tra l'anima francofona cattolica e quella anglofona protestante che si incontrano proprio tra le banchine ferroviarie di Montréal.",
+        cinematografico: "La Gare Centrale compare in classici del cinema canadese e pellicole noir per i suoi grandi bassorilievi interni che raffigurano l'epopea del lavoro e della vita canadese con testi dell'inno 'O Canada'."
+      }
+    },
+    {
+      time: "19:45 – 21:30",
+      type: "food",
+      title: "Prima Cena Tradizionale nel Vieux-Montréal",
+      transit: "A piedi nel quartiere storico in pietra",
+      desc: "Cena riparata in un accogliente bistrot con muri in pietra antica e travi di quercia a vista.",
+      cibo: "È il momento di ordinare la vera 'Poutine d'Autore': patate fritte rustiche a pasta gialla tagliate a mano, salsa bruna gravy ricca e densa, e generosi bocconcini di formaggio fresco in grani (fromage en grains) che deve tipicamente 'cigolare' sotto i denti."
+    }
+  ]
+},
+{
+  day: 4,
+  date: "31 Dicembre 2026",
+  title: "La Città Doppia e la Notte di San Silvestro",
+  base: "Base 2: Vieux-Montréal (Notte 2/2)",
+  transitSummary: "A piedi a Montréal: RÉSO sotterraneo + camminata nel Vieux-Port ghiacciato",
+  dailyGame: {
+    badge: "Sfida Giorno 4 • Labirinto & Capodanno",
+    title: "Orientamento nel RÉSO e Desiderio di Mezzanotte",
+    mechanic: "Nel RÉSO sotterraneo si gioca a 'Navigatore Cieco': uno sceglie una meta interna (es. uscita metro o vetrina particolare) e l'altro deve condurlo usando solo punti cardinali o riferimenti visivi senza guardare il telefono. A Capodanno ciascuno scrive su un biglietto un'immagine o parola da portare con sé nel 2027 e la rilegge a mezzanotte sul San Lorenzo."
+  },
+  stops: [
+    {
+      time: "08:30 – 12:30",
+      type: "sight",
+      title: "Il Labirinto Anti-Gelo della Città Sotterranea (RÉSO)",
+      transit: "A piedi al coperto (33 km di corridoi riscaldati a 20°C)",
+      desc: "Mentre in superficie la temperatura scende verso i -15°C, esploriamo la più imponente rete pedonale sotterranea al mondo: gallerie illuminate, sculture d'arte contemporanea, caffè e negozi collegano stazioni metro e palazzi direzionali.",
+      focus: {
+        storico: "Iniziato nel 1962 con la costruzione di Place Ville Marie su disegno di I.M. Pei, il RÉSO è la risposta ingegneristica dell'uomo moderno ai 5 mesi di inverno subartico. Permette a oltre 500.000 persone al giorno di lavorare e studiare senza indossare giacche pesanti.",
+        letterario: "Urbanisti e sociologi lo hanno definito 'l'utopia climatica realizzata'. Nella narrativa quebecchese contemporanea il RÉSO è il rifugio in cui l'inverno viene addomesticato e trasformato in uno spazio di luce costante.",
+        cinematografico: "Le geometrie minimaliste e i lunghi corridoi bianchi sono stati usati come location per pellicole di fantascienza e thriller metropolitani che cercavano ambientazioni pulite, atemporali e futuristiche."
+      }
+    },
+    {
+      time: "13:30 – 16:30",
+      type: "sight",
+      title: "La Pietra del Vieux-Montréal e la Basilica di Notre-Dame",
+      transit: "Risalita in superficie e passeggiata su Rue Saint-Paul",
+      desc: "Visita della straordinaria Basilica di Notre-Dame con le sue volte blu notte punteggiate da stelle dorate in foglia zecchina. Camminata lungo le banchine del Vieux-Port con il fiume San Lorenzo che comincia a serrarsi nel ghiaccio.",
+      focus: {
+        storico: "Costruita tra il 1824 e il 1829 dall'architetto irlandese-americano James O'Donnell (che si convertì al cattolicesimo sul letto di morte per potervi essere sepolto), la basilica fu per decenni l'edificio di culto più grande del Nord America.",
+        letterario: "Nelle memorie di viaggio di Mark Twain, che visitò Montréal nel 1881, si legge: 'Questa è una città in cui non puoi lanciare un mattone senza rompere la vetrata di una chiesa'. La fede cattolica ne ha forgiato il tessuto monumentale.",
+        cinematografico: "Luogo del matrimonio planetario di Céline Dion nel 1994, la basilica e le vie lastricate del porto compaiono in drammi storici e film di Denis Villeneuve e Denys Arcand, maestri del cinema quebecchese."
+      }
+    },
+    {
+      time: "16:30 – 18:00",
+      type: "game",
+      title: "Gioco del Giorno 4: 'La Capsule del 2026'",
+      transit: "Pausa calda in hotel prima del cenone di San Silvestro",
+      desc: "Sfida di memoria e bilancio dell'anno appena trascorso prima della festa.",
+      gioco: "A turno si raccontano 3 momenti del 2026 (uno divertente, uno inatteso, uno da ripetere) in massimo 60 secondi ciascuno. Poi si vota insieme il miglior aneddoto dell'anno."
+    },
+    {
+      time: "20:30 – 00:30",
+      type: "food",
+      title: "Cenone di San Silvestro e Notte di Fuoco al Vieux-Port",
+      transit: "A piedi nel Vieux-Port",
+      desc: "Cenone d'autore riservato con largo anticipo in bistrot storico (es. Gibbys o Bonaparte). Verso le 23:30, bardati termicamente, discesa alle banchine tra centinaia di persone raccolte attorno ai falò all'aperto, con i fuochi d'artificio che illuminano il ponte Jacques-Cartier.",
+      focus: {
+        storico: "Il rito dei falò sul fiume ha radici nelle celebrazioni invernali della Nuova Francia del XVII secolo, quando i cacciatori di pellicce accendevano fuochi sui corsi d'acqua per scacciare il buio e festeggiare la mezzanotte tra le correnti gelate.",
+        letterario: "Gilles Vigneault, il più grande poeta e cantautore del Québec, ha scritto il celebre verso 'Mon pays ce n'est pas un pays, c'est l'hiver'. La notte di San Silvestro al porto rappresenta l'incarnazione fisica di questo sentimento di appartenenza ancestrale.",
+        cinematografico: "Il ponte Jacques-Cartier illuminato a festa è il fondale visivo più amato dai broadcaster canadesi durante la diretta di Capodanno, con il riflesso pirotecnico sui lastroni di ghiaccio galleggianti nel porto."
+      },
+      cibo: "Il gran menù di Capodanno include: terrina di foie gras canadese al sidro di mele, petto d'anatra laccato al miele di trifoglio boreale, formaggi a latte crudo affinati e brindisi con calice di 'Cidre de Glace' (sidro di ghiaccio) doc."
+    }
+  ]
+},
+{
+  day: 5,
+  date: "1 Gennaio 2027",
+  title: "L'Ingresso nella Taiga e Verso Charlevoix",
+  base: "Base 3: Lodge Rurale a Charlevoix / Baie-Saint-Paul (Notte 1/3)",
+  transitSummary: "Treno VIA Rail: Montréal → Québec City (3h30) | Ritiro SUV 4x4 alla Gare du Palais | Guida Route 138 (1h15, 95 km)",
+  dailyGame: {
+    badge: "Sfida Giorno 5 • Primo Giorno dell'Anno",
+    title: "L'Alfabeto Boreale e il Copilota sulla Route 138",
+    mechanic: "Primo dell'anno in movimento: durante il treno per Québec si gioca all'Alfabeto del Nord (trovare una parola o dettaglio legato a viaggio, inverno o natura per ogni lettera, saltando le difficili). Sulla Route 138 vince il copilota che avvista per primo un cartello stradale con la dicitura 'Côte', 'Cap', 'Baie' o 'Rivière' e indovina il senso di marcia."
+  },
+  stops: [
+    {
+      time: "09:30 – 12:00",
+      type: "sight",
+      title: "Risveglio sul Belvedere del Mont-Royal",
+      transit: "Breve corsa taxi o bus urbano fino al belvedere Kondiaronk",
+      desc: "Vista spettacolare sulla metropoli coperta di galaverna e assaggio della prima 'tire d'érable sur la neige' dell'anno nuovo: linfa d'acero bollente colata sulla neve fresca e arrotolata all'istante su stecco.",
+      focus: {
+        storico: "Il Mont-Royal fu battezzato così nel 1535 dall'esploratore Jacques Cartier. Il parco fu disegnato da Frederick Law Olmsted (il progettista di Central Park a New York), che volle tutelare la natura selvatica senza geometrie forzate.",
+        letterario: "Gabrielle Roy, sommo nome della letteratura francofona canadese, ha descritto la montagna come il polmone bianco che veglia sulla città, dove ogni inverno gli abitanti ritrovano una connessione profonda con la taiga ancestrale.",
+        cinematografico: "Location panoramica impiegata in innumerevoli documentari naturalistici e opere cinematografiche indipendenti quebecchesi per mostrare il contrasto tra i grattacieli moderni e la morsa della neve vergine."
+      },
+      cibo: "La 'Tire d'Érable' sulla neve fresca: il rito più dolce del Canada invernale. Lo sciroppo d'acero puro concentrato viene fatto colare rovente su un banco di neve candida per solidificarsi in una morbida leccornia al sapore di caramello e legno d'acero."
+    },
+    {
+      time: "13:15 – 16:45",
+      type: "transport",
+      title: "VIA Rail Montréal → Québec City Gare du Palais",
+      transit: "Treno VIA Rail Panoramic Corridor (3h30 di corsa costeggiando la riva nord del fiume)",
+      desc: "Tratta ferroviaria suggestiva: le pianure industriali lasciano spazio ai boschi fitti e alle colline dello Scudo Canadese. Riposo confortevole al caldo delle carrozze.",
+      focus: {
+        storico: "La ferrovia lungo la riva nord segue antichi percorsi di posta reale della Nuova Francia (Chemin du Roy). Questa tratta collegava i due cuori nevralgici dell'amministrazione coloniale francese prima della conquista britannica del 1759.",
+        letterario: "I viaggiatori dell'Ottocento descrivevano questo viaggio in treno come un'avventura ai confini della terra abitata, dove le minuscole stazioni in legno con le campane svettavano tra le tempeste di neve.",
+        cinematografico: "Il treno nella neve tra Montréal e Québec City è un'icona del cinema canadese, protagonista di sequenze suggestive in pellicole come 'Mon oncle Antoine' di Claude Jutra."
+      }
+    },
+    {
+      time: "17:00 – 19:00",
+      type: "transport",
+      title: "Ritiro SUV 4x4 e Salita Notturna a Charlevoix",
+      transit: "Guida su SUV AWD con pneumatici chiodati lungo la Route 138 (1h15, 95 km costantemente sgomberati)",
+      desc: "Ritiro dell'auto al desk interno della Gare du Palais di Québec City. Presa di confidenza con il cambio automatico e la trazione integrale su asfalto battuto: salita panoramica verso Baie-Saint-Paul, check-in al lodge e accensione della stufa a legna.",
+      focus: {
+        storico: "La Route 138 è una delle arterie stradali più lunghe e storiche del Canada: lambisce la Costa Nord e il Golfo di San Lorenzo. È la via maestra che ha aperto i territori isolati della foresta boreale alla modernità.",
+        letterario: "Guidare verso nord dopo l'imbrunire richiama le descrizioni dei grandi racconti di Jack London: il bagliore dei fari che taglia muri di neve alta e il silenzio primordiale rotto solo dal vento tra le conifere.",
+        cinematografico: "La Route 138 innevata è stata la scenografia di numerosi road-movie nordici canadesi, dove il viaggio fisico coincide con una ricerca interiore lontano dalla confusione metropolitana."
+      },
+      cibo: "Cena rustica al lodge a base di zuppa di cipolle dorate gratinata con formaggio locale 'Le 1608' di Charlevoix fuso su crostone di pane casereccio cotto a legna, e tortino caldo con mele locali."
+    }
+  ]
+},
+{
+  day: 6,
+  date: "2 Gennaio 2027",
+  title: "Le Capanne sul Mare di Ghiaccio del Saguenay (Percorso a Stella)",
+  base: "Base 3: Lodge Rurale a Charlevoix / Baie-Saint-Paul (Notte 2/3)",
+  transitSummary: "Guida SUV 4x4 A/R lungo la Route 381 montana (1h30 a tratta, 110 km)",
+  dailyGame: {
+    badge: "Sfida Giorno 6 • Pesca Bianca & Fiordo",
+    title: "Il Pronostico dell'Amo e la Caccia alle Tracce",
+    mechanic: "Nella cabina sul ghiaccio del fiordo ciascuno fissa una 'finestra d'attacco' di 15 minuti e pronostica se ci sarà un'abboccata; chi indovina segna 2 punti. Sul sentiero innevato vince chi individua per primo impronte d'animali o gemme d'inverno e immagina che storia raccontano nella neve."
+  },
+  stops: [
+    {
+      time: "07:30 – 09:30",
+      type: "transport",
+      title: "Traversata Montana della Route 381 verso il Fiordo",
+      transit: "Guida SUV AWD attraverso la tundra montana del Parc des Grands-Jardins (1h30)",
+      desc: "Partenza all'alba verso nord. La Route 381 attraversa un altopiano subartico d'alta quota unico al mondo a queste latitudini: abeti neri piegati dai venti e distese immacolate fino a scendere alla Baie des Ha! Ha! a La Baie.",
+      focus: {
+        storico: "La Baie des Ha! Ha! deve il suo curioso nome al termine arcaico francese che indicava una via d'acqua senza uscita che costringeva a invertire la rotta. I primi coloni vi si stabilirono a metà Ottocento per sfidare l'inverno con la pesca.",
+        letterario: "Nel celebre romanzo 'Maria Chapdelaine' di Louis Hémon, ambientato in queste terre boreali, si racconta la vita dei pionieri francesi: una lotta fiera e nobile contro il ghiaccio che forgia un legame indissolubile con la natura selvaggia.",
+        cinematografico: "Il Parco dei Grand-Jardins e la discesa sul Saguenay sono stati scelti da registi internazionali per simulare le terre desolate dell'Artico e dell'Alaska per l'incredibile purezza della coltre nevosa."
+      }
+    },
+    {
+      time: "09:30 – 14:00",
+      type: "sight",
+      title: "Pesca sul Ghiaccio nella Cabina Riscaldata a La Baie",
+      transit: "A piedi sulla banchisa del fiordo salato ghiacciato",
+      desc: "Il fiordo salato gela per oltre 60 centimetri: centinaia di casette colorate creano un villaggio temporaneo sul mare solido. Entriamo nella nostra cabina in legno riscaldata da una stufa in ghisa: si apre la botola sul pavimento per pescare specie marine artiche nel buio abissale.",
+      focus: {
+        storico: "La pesca sul ghiaccio (pêche blanche) è una tecnica millenaria appresa dalle nazioni indigene Innu, che consentiva la sopravvivenza nei mesi in cui fiumi e mari erano serrati dalla morsa del gelo.",
+        letterario: "Le cronache dei guardiacoste e dei pescatori del Saguenay raccontano di aneddoti, leggende di mostri marini del fiordo e dell'incredibile calore umano che si crea attorno al fuoco di una cabina mentre fuori infuria la tormenta.",
+        cinematografico: "Il villaggio effimero sul fiordo del Saguenay è una delle ambientazioni più curiose del documentarismo mondiale: ripreso dall'alto sembra una costellazione di giocattoli di legno posati su uno specchio azzurro infinito."
+      },
+      cibo: "Se il pesce abbocca (merluzzo o tommycod), viene pulito e cotto all'istante sulla stufa della capanna; si accompagna con tè speziato, bannock caldo dei cacciatori e whisky all'acero dal thermos."
+    },
+    {
+      time: "15:00 – 17:30",
+      type: "sight",
+      title: "Rientro a Baie-Saint-Paul e Relax Termale tra gli Abeti",
+      transit: "Rientro in SUV 4x4 lungo la Route 381 (1h30) prima dell'imbrunire",
+      desc: "Rientro al lodge prima che cali la notte polare. Sessione di sauna finlandese all'aperto e bagno idromassaggio caldo tra i vapori che salgono verso le cime degli abeti carichi di galaverna.",
+      focus: {
+        storico: "La tradizione delle saune nordiche nei boschi fu importata dai boscaioli scandinavi giunti in Québec per lavorare nelle segherie e cartiere dello Scudo Canadese a fine Ottocento.",
+        letterario: "Il contrasto tra il vapore a 40°C e l'aria polare a -15°C è descritto nei taccuini dei viaggiatori del Nord come la forma più autentica di rigenerazione fisica e mentale dopo ore di freddo intenso.",
+        cinematografico: "I bagni di vapore circondati da foreste ghiacciate sono il marchio visivo del 'wellness boreale' immortalato nelle campagne promozionali del turismo quebecchese e nelle serie d'avventura."
+      }
+    }
+  ]
+},
+{
+  day: 7,
+  date: "3 Gennaio 2027",
+  title: "Il Cratere del Meteorite e i Sapori del Terroir (Percorso a Stella)",
+  base: "Base 3: Lodge Rurale a Charlevoix / Baie-Saint-Paul (Notte 3/3)",
+  transitSummary: "Guida panoramica SUV 4x4 lungo la Route 362 litoranea (anello di 60 km)",
+  dailyGame: {
+    badge: "Sfida Giorno 7 • Cratere & Gusto",
+    title: "La Degustazione Alla Cieca e la Cartolina del Cratere",
+    mechanic: "Durante l'anello della Route 362 si gioca a 'Due Verità e una Bugia' ispirata al cratere e alla vita dei boscaioli: chi indovina la bugia sceglie la prossima tappa panoramica. Alla Laiterie ci si sfida a descrivere un formaggio usando solo 3 aggettivi senza nominare latte, pasta o stagionatura."
+  },
+  stops: [
+    {
+      time: "08:30 – 12:00",
+      type: "sight",
+      title: "La Falesia Costiera del Cratere sulla Route 362",
+      transit: "Guida panoramica SUV su strada costiera con tornanti panoramici",
+      desc: "La Route 362 regala vedute mozzafiato sul San Lorenzo, qui largo oltre 20 km: una gigantesca distesa di banchisa in continuo movimento ritmico per effetto delle maree atlantiche salate all'interno del titanico cratere meteoritico.",
+      focus: {
+        storico: "Circa 400 milioni di anni fa un meteorite di 2 km di diametro si schiantò qui alla velocità di 40 km/s. L'impatto formò un cratere di 54 km che oggi è riserva della biosfera UNESCO e terra agricola di straordinaria fertilità.",
+        letterario: "Félix-Antoine Savard scrisse qui il celebre poema in prosa 'Menaud, maître-draveur', ode ai boscaioli che guidavano i tronchi d'abete sui fiumi impetuosi di Charlevoix nel rispetto reverenziale della montagna sacra.",
+        cinematografico: "I pittori del prestigioso 'Gruppo dei Sette' elessero Baie-Saint-Paul a capitale pittorica del Canada: le loro tele e i documentari correlati testimoniano l'unicità cromatica della luce invernale su queste scogliere."
+      }
+    },
+    {
+      time: "12:30 – 16:30",
+      type: "food",
+      title: "Laiterie Charlevoix e le Botaniche della Taiga",
+      transit: "Brevi spostamenti in auto nel distretto artigianale",
+      desc: "Visita alla rinomata Laiterie Charlevoix per degustare formaggi a latte crudo affinati in cantina, sosta al forno a legna e scoperta dei distillati artigianali aromatizzati con aghi di abete e tè del Labrador.",
+      cibo: "Degustazione del pregiato formaggio 'Hercule de Charlevoix' e del '1608' (prodotto con latte della razza bovina Canadienne), pane di segale di montagna e assaggio di un gin artigianale infuso con ginepro selvatico e gemme di conifera boreale."
+    },
+    {
+      time: "19:00 – 21:30",
+      type: "food",
+      title: "Ultima Cena nella Quiete dei Boschi",
+      transit: "A piedi al lodge",
+      desc: "Cena intima accanto al fuoco di legna prima di lasciare la taiga l'indomani mattina.",
+      cibo: "Spezzatino di cervo selvatico sfumato al sidro barricato con funghi finferli boreali essiccati, patate novelle al rosmarino e torta calda all'acero con panna montata densa."
+    }
+  ]
+},
+{
+  day: 8,
+  date: "4 Gennaio 2027",
+  title: "La Gola Glaciale e l'Ingresso nella Fortezza (Transizione & Chiusura Auto)",
+  base: "Base 4: Vieux-Québec intramuros (Notte 1/4)",
+  transitSummary: "Guida SUV: Baie-Saint-Paul → Parc Jacques-Cartier (1h15, 85 km via Route 175) | Riconsegna definitiva auto a Québec Gare du Palais (40 min)",
+  dailyGame: {
+    badge: "Sfida Giorno 8 • Valle a U & Addio Auto",
+    title: "Caccia alle Tracce nella Valle e Riconsegna Perfetta",
+    mechanic: "Sulle ciaspole lungo il fiume gelato della Jacques-Cartier si gioca a 'Chi Lascia l'Orma Più Pulita' e a indovinare quale animale ha lasciato un segno sulla neve prima di controllarlo. Dopo la riconsegna del SUV senza un graffio e senza un ritardo, si brinda con una sfida di osservazione: trovare 3 dettagli storici entro 10 minuti dal primo portone fortificato."
+  },
+  stops: [
+    {
+      time: "08:00 – 09:30",
+      type: "transport",
+      title: "Trasferimento Strategico verso la Jacques-Cartier",
+      transit: "Guida SUV 4x4 verso sud-ovest imboccando la Route 175",
+      desc: "Lasciamo il lodge di Charlevoix di buon mattino. La traiettoria taglia verso l'interno dello Scudo Canadese senza alcuna deviazione superflua, portando direttamente al portale d'ingresso del parco provinciale.",
+      focus: {
+        storico: "La valle della Jacques-Cartier fu per millenni la rotta migratoria delle tribù nomadi Innu che risalivano verso i territori di caccia del Lago Saint-Jean prima dell'arrivo delle navi francesi.",
+        letterario: "I resoconti dei naturalisti québécois definiscono questa vallata come il tempio della neve vergine: una cattedrale geologica dove il silenzio acustico è interrotto solo dallo scricchiolio dei rami gelati.",
+        cinematografico: "I paesaggi montuosi e i fiumi serrati dal gelo di quest'area sono stati usati come ambientazione visiva in produzioni internazionali come 'The Revenant' per evocare la frontiera selvaggia del continente."
+      }
+    },
+    {
+      time: "09:30 – 14:00",
+      type: "sight",
+      title: "Ciaspolata Solenne nella Valle Glaciale a U",
+      transit: "A piedi con ciaspole tecniche noleggiate al centro visitatori Sépaq",
+      desc: "Ingresso nel santuario naturale della Jacques-Cartier. Con le ciaspole ai piedi si risale il sentiero lungo il fiume gelato incassato tra falesie a picco di 550 metri. Ricerca delle tracce di alci, castori e volpi rosse sulla neve immacolata.",
+      focus: {
+        storico: "Scavata dall'incredibile potenza dei ghiacciai dell'era quaternaria, la valle rappresenta uno dei modelli più perfetti di incisione glaciale a forma di U dell'intero pianeta.",
+        letterario: "Nelle pagine di Henry David Thoreau si trova l'elogio del cammino silenzioso con le racchette da neve nella foresta d'inverno: un'immersione che azzera il caos e restituisce dignità primordiale allo sguardo umano.",
+        cinematografico: "Documentari premiati della Sépaq e produzioni outdoor hanno mostrato come la fauna della taiga riesca a sopravvivere sotto metri di neve in questa valle protetta dai venti dominanti."
+      },
+      cibo: "Pranzo al sacco caldo all'interno del rifugio in tronchi del parco: thermos di vellutata bollente di zucca e acero, crostoni di pane con formaggio di fattoria e barrette energetiche all'avena e mirtilli rossi boreali."
+    },
+    {
+      time: "15:00 – 16:30",
+      type: "transport",
+      title: "Riconsegna Definitiva del SUV alla Gare du Palais",
+      transit: "Guida SUV per soli 40 minuti dal parco al centro città | Riconsegna desk Hertz/Avis/Enterprise",
+      desc: "Breve tratto di superstrada scorrevole e ingresso a Québec City. Riconsegna definitiva del SUV 4x4 alla stazione centrale: da questo momento niente più pensieri di guida, parcheggi a pagamento o ghiaccio su strada. Da qui in avanti solo libertà a piedi!",
+      focus: {
+        storico: "La Gare du Palais di Québec City, eretta nel 1915 dalla Canadian Pacific su modello dei castelli della Loira, armonizza l'architettura ferroviaria con il tessuto storico della fortezza sovrastante.",
+        letterario: "Chiudere un viaggio su gomma per varcare a piedi le porte delle mura fortificate è descritto nelle guide storiche come un autentico salto indietro nel tempo verso il XVII secolo.",
+        cinematografico: "L'arrivo alla stazione con le carrozze e i vicoli innevati sullo sfondo è la classica inquadratura di apertura dei drammi d'epoca ambientati durante la dominazione coloniale."
+      }
+    },
+    {
+      time: "17:00 – 21:00",
+      type: "food",
+      title: "Ingresso Trionfale nella Fortezza del Vieux-Québec",
+      transit: "A piedi o breve taxi (5 min) salendo dentro le mura fortificate",
+      desc: "Check-in per 4 notti consecutive nel boutique hotel storico intramuros. Prima passeggiata magica tra i lampioni a gas di Rue Saint-Louis e prima cena con la celebre 'Tourtière'.",
+      cibo: "La vera 'Tourtière del Saguenay-Lac-Saint-Jean': torta salata in crosta friabile ripiena di carni sfilacciate cotte lentamente per ore con cipolla, spezie dolci (cannella, noce moscata) e patate a dadini, servita con ketchup maison di frutta agrodolce."
+    }
+  ]
+},
+{
+  day: 9,
+  date: "5 Gennaio 2027",
+  title: "L'Adrenalina Ancestrale del Canot à Glace",
+  base: "Base 4: Vieux-Québec intramuros (Notte 2/4)",
+  transitSummary: "A piedi nel Vieux-Québec | Spostamento al molo d'imbarco con navetta istruttori",
+  dailyGame: {
+    badge: "Sfida Giorno 9 • Toboga & Canot à Glace",
+    title: "Il Grido della Glissade e il Ritmo del Canotier",
+    mechanic: "Prima di lanciarsi sul toboga storico ciascuno sceglie un motto o verso da urlare all'ingresso della pista (vince l'interpretazione più epica). Dopo il Canot à Glace ci si sfida a ricreare il ritmo di pagaia e spinta 'à la trottinette' battendo il tempo sul tavolo prima del Caribou Chaud."
+  },
+  stops: [
+    {
+      time: "08:30 – 11:30",
+      type: "sight",
+      title: "Terrazza Dufferin e lo Scivolo Toboga Storico",
+      transit: "Passeggiata a piedi sopra le falesie di Cap Diamant",
+      desc: "Camminata sulla passerella in legno sospesa sul fiume dominata dal colossale Château Frontenac. Discesa ad alta velocità sul toboga di legno centenario 'La Glissade' raggiungendo i 70 km/h a strapiombo sulle acque gelate.",
+      focus: {
+        storico: "Lo Château Frontenac, aperto nel 1893 dalla ferrovia Canadian Pacific, detiene il record di hotel più fotografato al mondo. Il toboga della terrazza opera ininterrottamente dal 1884.",
+        letterario: "Willa Cather ambientò qui il suo capolavoro 'Ombre sulla roccia' (Shadows on the Rock), descrivendo la vita dei coloni arroccati su Cap Diamant che guardavano il fiume ghiacciato scendere verso l'oceano.",
+        cinematografico: "La Terrazza Dufferin e lo Château Frontenac compaiono nel capolavoro noir di Alfred Hitchcock 'Io confesso' (I Confess, 1953) con Montgomery Clift, valorizzando le architetture imponenti della rocca."
+      }
+    },
+    {
+      time: "12:30 – 16:30",
+      type: "sight",
+      title: "Spedizione in Canot à Glace tra le Banchise Mobili",
+      transit: "Incontro al molo portuale con le guide certificate di Canot à Glace Experience",
+      desc: "L'esperienza regina del viaggio. Vestizione con mute stagne in neoprene da 7mm, imbracatura di sicurezza e ramponi chiodati. Quando la canoa incontra l'acqua aperta si rema all'unisono; quando sbatte contro le lastre di ghiaccio galleggianti spinte dalla marea, si salta con un piede sulla banchisa spingendo lo scafo 'a monopattino' (la trottinette). Pura adrenalina in totale sicurezza.",
+      focus: {
+        storico: "Patrimonio culturale immateriale del Québec, il Canot à Glace fu per tre secoli l'unico mezzo di collegamento vitale tra Québec City e Lévis durante i mesi invernali per trasportare viveri, posta e malati.",
+        letterario: "Le canzoni tradizionali dei 'canotiers' celebravano il coraggio di chi sfidava le maree del San Lorenzo, alimentando miti popolari come quello della 'Chasse-Galerie' (la canoa volante stregata).",
+        cinematografico: "I documentari dell'Office National du Film (ONF) hanno filmato per decenni le epiche gare di canoa sul ghiaccio del Carnevale Invernale di Québec, uno degli sport più spettacolari ed estremi del pianeta."
+      }
+    },
+    {
+      time: "18:30 – 21:30",
+      type: "food",
+      title: "Ristoro al Caldo nel Quartiere Petit-Champlain",
+      transit: "A piedi scendendo la scalinata Casse-Cou o con la funicolare",
+      desc: "Doccia caldissima in hotel, gambe a riposo e cena riparata tra i vicoli illuminati a festa della Città Bassa.",
+      cibo: "Festeggiate l'impresa con un bicchiere fumante di 'Caribou Chaud' (vino rosso riscaldato con whisky canadese e sciroppo d'acero) seguito da un pasticcio di salmone atlantico e stufato di coniglio con cipolline glassate."
+    }
+  ]
+},
+{
+  day: 10,
+  date: "6 Gennaio 2027",
+  title: "Memoria Huron-Wendat e il Gigante Fumante (Percorso a Stella)",
+  base: "Base 4: Vieux-Québec intramuros (Notte 3/4)",
+  transitSummary: "Taxi / Uber brevi A/R: Vieux-Québec → Wendake (20 min) | Wendake → Chute Montmorency (20 min)",
+  dailyGame: {
+    badge: "Sfida Giorno 10 • Casa Lunga & Cono di Ghiaccio",
+    title: "Il Racconto Attorno al Fuoco e la Misura del Pain de Sucre",
+    mechanic: "Dopo la visita a Wendake ciascuno inventa una breve metafora naturale legata al fuoco, all'acqua o alla tartaruga del mito di creazione (senza imitare stereotipi, ma celebrando l'osservazione della natura). A Chute Montmorency si stima ad occhio l'altezza del cono di ghiaccio alla base: chi si avvicina di più alla misura reale vince."
+  },
+  stops: [
+    {
+      time: "09:00 – 13:00",
+      type: "sight",
+      title: "La Casa Lunga Yänonhchia' nella Nazione Huron-Wendat",
+      transit: "Corsa in taxi di 20 minuti dal centro storico all'enclave indigena di Wendake",
+      desc: "Ingresso nella grande Casa Lunga tradizionale in corteccia di olmo e cedro bianco. Accanto al fuoco sacro alimentato con legna di betulla, un cantastorie indigeno tramanda i miti orali della creazione sul dorso della tartaruga gigante. Visita al museo delle tradizioni materiali.",
+      focus: {
+        storico: "Wendake è l'unica comunità autonoma della Nazione Huron-Wendat in Canada. Società tradizionalmente matrilineare, le decisioni vitali su caccia e governo venivano affidate alle Madri di Clan.",
+        letterario: "La ricca tradizione orale indigena ha influenzato profondamente la letteratura contemporanea quebecchese, introducendo una visione olistica in cui uomo, foreste e animali condividono la medesima anima vitale.",
+        cinematografico: "I film della regista nativa Alanis Obomsawin raccontano con intensità la difesa dell'identità ancestrale delle Prime Nazioni canadesi contro i tentativi di assimilazione culturale."
+      },
+      cibo: "Pranzo gastronomico boreale al rinomato ristorante 'La Traite': medaglione di cervo con salsa ai mirtilli rossi della tundra (*airelles*), pane azzimo bannock cotto sulla pietra e infuso depurativo di aghi di cedro bianco."
+    },
+    {
+      time: "13:45 – 16:30",
+      type: "sight",
+      title: "Il Cono di Ghiaccio 'Pain de Sucre' di Chute Montmorency",
+      transit: "Spostamento in taxi verso est (20 min) fino al parco della cascata",
+      desc: "La cascata precipita per 83 metri (30 metri più alta di Niagara). D'inverno il vapore vaporizzato che rimbalza dal fondo gela all'istante a mezz'aria, formando alla base un leggendario cono di ghiaccio puro alto oltre 30 metri, ribattezzato 'Pain de Sucre'.",
+      focus: {
+        storico: "Nel 1759 le falesie della cascata Montmorency furono teatro della sanguinosa battaglia tra le truppe francesi del generale Montcalm e l'esercito d'invasione britannico del generale Wolfe.",
+        letterario: "I viaggiatori dell'era vittoriana accorrevano da tutto il mondo per ammirare il Pan di Zucchero ghiacciato, organizzando discese in slitta lungo le sue pareti verticali.",
+        cinematografico: "La passerella sospesa sopra l'abisso ghiacciato è stata impiegata in innumerevoli spot e documentari internazionali per evidenziare la titanica forza dell'inverno canadese."
+      }
+    },
+    {
+      time: "18:00 – 21:00",
+      type: "food",
+      title: "Rientro tra le Mura e Cena Confortevole",
+      transit: "Taxi di rientro al Vieux-Québec (15 min)",
+      desc: "Serata tranquilla tra le librerie indipendenti e le gallerie d'arte di Rue Saint-Jean illuminata dalla neve.",
+      cibo: "Zuppa calda di piselli gialli spezzati con lardo affumicato d'acero (soupe aux pois traditionnelle), l'antico piatto dei coloni francesi che garantiva calorie ed energia per affrontare i rigori invernali."
+    }
+  ]
+},
+{
+  day: 11,
+  date: "7 Gennaio 2027",
+  title: "L'Ultima Fiaba Fortificata",
+  base: "Base 4: Vieux-Québec intramuros (Notte 4/4)",
+  transitSummary: "Tutto a piedi nel perimetro fortificato del Vieux-Québec",
+  dailyGame: {
+    badge: "Sfida Giorno 11 • Bastioni & Banchetto",
+    title: "La Caccia al Dettaglio nelle Mura e il Menù Perfetto del Viaggio",
+    mechanic: "Passeggiando sui bastioni vince chi scorge per primo una feritoia o un cannone rivolto verso il fiume e racconta un episodio storico del viaggio. A cena ciascuno compone il proprio 'Menù Ideale del Grande Nord' pescando una portata da ciascuno dei giorni vissuti e difende la propria scelta."
+  },
+  stops: [
+    {
+      time: "09:30 – 13:00",
+      type: "sight",
+      title: "I Bastioni, Porta Saint-Jean e la Citadelle a Stella",
+      transit: "Passeggiata a piedi sui bastioni e lungo le mura storiche",
+      desc: "Esplorazione dell'unica cinta muraria ancora intatta a nord del Messico (4,6 km di fortificazioni). La vita quotidiana scorre serena a -10°C con i negozianti che spazzano la neve dalle soglie in pietra e i caminetti che fumano nel cielo blu terso.",
+      focus: {
+        storico: "Edificate dai francesi nel Seicento e potenziate dai britannici nell'Ottocento con la grande fortezza a stella della Citadelle, le mura valsero al Vieux-Québec il riconoscimento di Patrimonio Mondiale UNESCO nel 1985.",
+        letterario: "Willa Cather descriveva la roccia di Québec come una sentinella di pietra grigia che vigila sulle acque del San Lorenzo, proteggendo la lingua e la cultura francese nel cuore del Nord America anglofono.",
+        cinematografico: "I bastioni innevati sono stati lo scenario di classici in costume e della celebre serie televisiva canadese 'Les Belles Histoires des pays d'en haut', omaggio alla tenacia dei primi abitanti."
+      }
+    },
+    {
+      time: "14:30 – 17:00",
+      type: "food",
+      title: "Botteghe Artigiane del Petit-Champlain e Sciroppo Scuro",
+      transit: "A piedi nella Città Bassa",
+      desc: "Pomeriggio dedicato alle botteghe artigiane per acquistare sculture in pietra ollare inuit, maglioni in pura lana vergine e lo sciroppo d'acero di grado scuro (*Dark, Robust Taste*), il più ricco di sapore.",
+      cibo: "Sosta pomeridiana in una bottega di dolci per assaggiare una fetta di 'Tarte au Sucre' (crostata di zucchero di canna, panna e acero) servita tiepida con un caffè filtro fumante."
+    },
+    {
+      time: "19:30 – 22:30",
+      type: "food",
+      title: "Il Banchetto d'Addio nella Locanda Storica del 1675",
+      transit: "A piedi verso Rue Saint-Louis",
+      desc: "Gran finale gastronomico riservato in una delle case civili più antiche di tutto il Nord America (*Aux Anciens Canadiens* o *Le Lapin Sauté*).",
+      focus: {
+        storico: "La Maison Jacquet, sede del ristorante Aux Anciens Canadiens, fu eretta nel 1675. Cenare nelle sue sale con pareti spesse un metro e soffitti bassi a travi di cedro equivale a un viaggio indietro di tre secoli e mezzo.",
+        letterario: "In questa locanda si respira l'atmosfera descritta nelle memorie di François-Xavier Garneau, padre della storiografia quebecchese, dove il convivio a tavola era il santuario della conservazione dell'identità nazionale.",
+        cinematografico: "Gli interni rustici a lume di candela hanno fatto da sfondo a cene romantiche e rievocazioni storiche per il cinema d'autore quebecchese ed europeo."
+      },
+      cibo: "Il supremo banchetto di chiusura include: 'Cipaille' tradizionale (pasticcio a più strati di carni selvatiche stufate nel brodo d'erbe per 10 ore), coscia d'anatra confit con mele e sidro barricato, chiudendo con profitterole ripieni di gelato alla crema d'acero."
+    }
+  ]
+},
+{
+  day: 12,
+  date: "8 Gennaio 2027",
+  title: "L'Arrivederci al Grande Nord",
+  base: "Volo di Rientro: YQB → Parigi CDG (diretto) + TGV per Torino",
+  transitSummary: "Pomeriggio libero nel Vieux-Québec | Taxi per YQB (20 min) | Volo diretto YQB → CDG (19:05 – 07:30) | TGV Parigi → Torino (12:45, ~70€)",
+  dailyGame: {
+    badge: "Sfida Giorno 12 • Il Testamento del Viaggiatore",
+    title: "La Top 3 della Spedizione e il Titolo del Film",
+    mechanic: "Ultimo giorno per sigillare la memoria: ciascuno stila la propria 'Top 3' (luogo, sapore, momento di freddo o braciere) e inventa il titolo + la locandina immaginaria del film tratto da questi 12 giorni tra Toronto e Québec."
+  },
+  stops: [
+    {
+      time: "08:30 – 10:30",
+      type: "food",
+      title: "L'Ultimo Caffè tra i Tetti di Rame Innevati",
+      transit: "A piedi nel quartiere storico",
+      desc: "Ultima colazione lenta ammirando i fiocchi di neve scendere sui tetti di rame verde dello Château Frontenac prima di chiudere definitivamente i bagagli tecnici.",
+      cibo: "Caffè filtro grande con goccio di sciroppo d'acero e sfoglia calda 'Chausson aux Pommes et Érable' appena sfornata dalla boulangerie artigianale."
+    },
+    {
+      time: "10:30 – 16:00",
+      type: "sight",
+      title: "Pomeriggio Libero nel Vieux-Québec",
+      transit: "A piedi, senza fretta, all'interno delle mura",
+      desc: "Il volo diretto per Parigi parte solo in serata, quindi l'ultimo giorno regala un intero pomeriggio senza l'ansia della valigia: un ultimo giro tra le gallerie d'arte del Petit-Champlain, un pranzo con calma affacciati sulla Terrazza Dufferin e, nel primo pomeriggio, la chiusura definitiva dei bagagli tecnici in hotel prima del check-out.",
+      focus: {
+        storico: "Le mura fortificate, uniche a nord del Messico, restano aperte ai pedoni tutto l'anno: un'ultima passeggiata sui bastioni permette di fissare nella memoria la sagoma innevata della città prima della lunga notte di viaggio.",
+        cibo: "Ultimo assaggio di sciroppo d'acero Dark/Robust da portare a casa e, per pranzo, una zuppa di piselli fumante o un panino al cervè accompagnato da sidro di ghiaccio."
+      }
+    },
+    {
+      time: "16:00 – 16:30",
+      type: "transport",
+      title: "Trasferimento Taxi verso l'Aeroporto Jean Lesage (YQB)",
+      transit: "Taxi urbano (20 min di corsa fluida)",
+      desc: "Salita in taxi direttamente davanti all'hotel nel primo pomeriggio, con largo margine rispetto al volo delle 19:05. In soli venti minuti si raggiunge il moderno ed efficiente scalo di Québec City, evitando lo stress dei grandi aeroporti.",
+      focus: {
+        storico: "L'aeroporto è intitolato a Jean Lesage, il premier padre della 'Rivoluzione Tranquilla' degli anni Sessanta, che trasformò il Québec in una società moderna, laica e culturalmente fiera.",
+        letterario: "Il commiato dalla neve del Canada coincide per ogni viaggiatore con una sensazione di quiete interiore: la purezza del grande freddo lascia una traccia indelebile nell'anima.",
+        cinematografico: "Dagli oblò dell'aereo durante la salita si ammira il San Lorenzo solcato da una coltre di lastroni ghiacciati: l'ultima memorabile inquadratura di un inverno cinematografico."
+      }
+    },
+    {
+      time: "19:05",
+      type: "transport",
+      title: "Decollo Diretto verso Parigi Charles de Gaulle",
+      transit: "Volo diretto YQB → CDG, nessuno scalo (~310€ a persona), atterraggio 07:30 ora di Parigi del 9 Gennaio",
+      desc: "Imbarco con il cuore colmo dei silenzi della taiga boreale, del sapore dell'acero caldo e del coraggio dei canottieri sul ghiaccio del San Lorenzo. Una notte transatlantica in volo diretto, senza scali, verso l'Europa."
+    },
+    {
+      time: "9 Gennaio · 07:30 – 12:45",
+      type: "transport",
+      title: "Atterraggio a Parigi e TGV per Torino",
+      transit: "Trasferimento a Gare de Lyon, poi TGV diretto Parigi → Torino Porta Susa (partenza 12:45, ~70€ a persona)",
+      desc: "Atterraggio a Parigi Charles de Gaulle alle 07:30 e trasferimento verso Gare de Lyon. Imbarco sul TGV delle 12:45: l'ultimo tratto del viaggio, tra le campagne innevate di Francia e Piemonte, chiude idealmente il cerchio partito da Torino dodici giorni prima."
+    }
+  ]
+}
+];
+/* =========================================================================
+   2. RENDERING DINAMICO ITINERARIO, GIOCHI GIORNO PER GIORNO & APPROFONDIMENTI
+========================================================================= */
+const dayPillsWrap = document.getElementById('dayPills');
+const dayContentWrap = document.getElementById('dayContent');
+function getStopIcon(type) {
+  if (type === 'food') return '🍽️';
+  if (type === 'transport') return '🚉';
+  if (type === 'game') return '🎲';
+  return '🏔️';
+}
+function getMarkerClass(type) {
+  if (type === 'food') return 'tmarker food';
+  if (type === 'transport') return 'tmarker transport';
+  if (type === 'game') return 'tmarker game';
+  return 'tmarker';
+}
+function formatMultilineText(str) {
+  return String(str || '').replace(/\n/g, '<br>');
+}
+function buildFocusButtons(dayNum, idx, stop) {
+  let btns = '<div class="mt-4 flex flex-wrap gap-2">';
+  if (stop.focus) {
+    if (stop.focus.storico) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+                data-target="panel-${dayNum}-${idx}-hist" aria-expanded="false">
+                🏛️ Focus Storico
+               </button>`;
+    }
+    if (stop.focus.letterario) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+                data-target="panel-${dayNum}-${idx}-lit" aria-expanded="false">
+                📖 Focus Letterario
+               </button>`;
+    }
+    if (stop.focus.cinematografico) {
+      btns += `<button class="focusbtn text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+                data-target="panel-${dayNum}-${idx}-cine" aria-expanded="false">
+                🎬 Focus Cinematografico
+               </button>`;
+    }
+  }
+  if (stop.cibo) {
+    btns += `<button class="focusbtn food text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+              data-target="panel-${dayNum}-${idx}-food" aria-expanded="false">
+              🍁 Cosa Mangiare Qui
+             </button>`;
+  }
+  if (stop.gioco) {
+    btns += `<button class="focusbtn game text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+              data-target="panel-${dayNum}-${idx}-game" aria-expanded="false">
+              🎲 Regole del Gioco
+             </button>`;
+  }
+  btns += '</div>';
+  let panels = '<div class="mt-2 space-y-2">';
+  if (stop.focus) {
+    if (stop.focus.storico) {
+      panels += `<div id="panel-${dayNum}-${idx}-hist" class="focuspanel">
+                  <div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90 shadow-inner">
+                    <strong class="text-glacier block mb-1 font-display text-sm">Approfondimento Storico:</strong>
+                    ${stop.focus.storico}
+                  </div>
+                 </div>`;
+    }
+    if (stop.focus.letterario) {
+      panels += `<div id="panel-${dayNum}-${idx}-lit" class="focuspanel">
+                  <div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90 shadow-inner">
+                    <strong class="text-glacier block mb-1 font-display text-sm">Risonanza Letteraria:</strong>
+                    ${stop.focus.letterario}
+                  </div>
+                 </div>`;
+    }
+    if (stop.focus.cinematografico) {
+      panels += `<div id="panel-${dayNum}-${idx}-cine" class="focuspanel">
+                  <div class="bg-frost/90 border border-glacier/20 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo/90 shadow-inner">
+                    <strong class="text-glacier block mb-1 font-display text-sm">Memoria Cinematografica & Documentaria:</strong>
+                    ${stop.focus.cinematografico}
+                  </div>
+                 </div>`;
+    }
+  }
+  if (stop.cibo) {
+    panels += `<div id="panel-${dayNum}-${idx}-food" class="focuspanel">
+                <div class="bg-amber-50/95 border border-amberboreale/30 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-amber-950 shadow-inner">
+                  <strong class="text-amberboreale block mb-1 font-display text-sm">Sapori del Terroir & Consigli Gastronomici:</strong>
+                  ${stop.cibo}
+                </div>
+               </div>`;
+  }
+  if (stop.gioco) {
+    panels += `<div id="panel-${dayNum}-${idx}-game" class="focuspanel">
+                <div class="bg-orange-50/95 border border-ember/30 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-fiordo shadow-inner">
+                  <strong class="text-ember block mb-1 font-display text-sm">Meccanica & Regole del Gioco:</strong>
+                  ${formatMultilineText(stop.gioco)}
+                </div>
+               </div>`;
+  }
+  panels += '</div>';
+  return btns + panels;
+}
+function buildDailyGameBanner(dayObj) {
+  if (!dayObj.dailyGame) return '';
+  const g = dayObj.dailyGame;
+  return `
+    <div class="bg-gradient-to-r from-orange-50/90 via-amber-50/70 to-frost/70 rounded-2xl p-5 border border-ember/25 mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ember text-white">
+          🎲 ${g.badge}
+        </span>
+        <span class="text-[11px] font-mono font-bold text-ember uppercase tracking-wider">
+          Gioco del Giorno ${dayObj.day}
+        </span>
+      </div>
+      <h4 class="font-display text-lg sm:text-xl font-bold text-fiordo">${g.title}</h4>
+      <p class="text-xs sm:text-sm text-fiordo/85 mt-1.5 leading-relaxed">${g.mechanic}</p>
+    </div>
+  `;
+}
+function renderDayCard(dayObj) {
+  const stopsHTML = dayObj.stops.map((stop, idx) => `
+    <div class="relative pl-3 pb-8 last:pb-2">
+      <span class="${getMarkerClass(stop.type)}"></span>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-xs font-bold text-glacier bg-frost px-2.5 py-0.5 rounded-lg border border-glacier/15">
+          ${stop.time}
+        </span>
+        ${stop.transit ? `<span class="transit-badge bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            ${stop.type === 'game' ? '🎯' : '🚗'} ${stop.transit}
+                          </span>` : ''}
+      </div>
+      <h4 class="font-display text-lg sm:text-xl font-bold text-fiordo mt-1.5 flex items-center gap-2">
+        <span>${getStopIcon(stop.type)}</span>
+        <span>${stop.title}</span>
+      </h4>
+      <p class="text-sm text-fiordo/80 mt-2 leading-relaxed font-light">
+        ${stop.desc}
+      </p>
+      ${buildFocusButtons(dayObj.day, idx, stop)}
+    </div>
+  `).join('');
+  return `
+    <article class="daycard rounded-3xl p-6 sm:p-10 ice-cut">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-6 pb-6 border-b border-glacier/15">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-frost text-glacier text-xs font-bold font-mono uppercase tracking-wider mb-2 border border-glacier/15">
+            Giorno ${dayObj.day} • ${dayObj.date}
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-fiordo">
+            ${dayObj.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-ember font-semibold mt-1 flex items-center gap-1.5">
+            📍 ${dayObj.base}
+          </p>
+        </div>
+        <div class="crystal-badge bg-glacier text-white w-14 h-14 flex items-center justify-center font-display text-xl shrink-0 shadow-crystal">
+          ${dayObj.day}
+        </div>
+      </div>
+      <!-- Logistica Riassuntiva del Giorno -->
+      <div class="bg-frost/70 rounded-2xl p-4 border border-glacier/15 mb-6 flex items-center gap-3 text-xs sm:text-sm text-fiordo/85">
+        <span class="text-xl shrink-0">🧭</span>
+        <div>
+          <strong>Spostamento Chiave della Giornata:</strong> ${dayObj.transitSummary}
+        </div>
+      </div>
+      <!-- Sfida & Gioco Dedicato del Giorno -->
+      ${buildDailyGameBanner(dayObj)}
+      <!-- Timeline Attività -->
+      <div class="timeline">
+        ${stopsHTML}
+      </div>
+      <!-- Box Note & Punteggio Giochi Utente con LocalStorage -->
+      <div class="mt-8 pt-6 border-t border-glacier/15">
+        <label class="block text-xs font-bold uppercase tracking-wider text-fiordo/60 mb-2">
+          📝 Note Personali, Punti Giochi & Orari Convalidati (Salvataggio Automatico)
+        </label>
+        <textarea id="note-day-${dayObj.day}" rows="2" placeholder="Scrivi qui punteggi dei giochi del giorno, conferme prenotazioni, codici treno o promemoria..."
+          class="w-full text-xs sm:text-sm rounded-2xl border border-glacier/25 p-3.5 focus:outline-none focus:ring-2 focus:ring-glacier bg-snow/80"></textarea>
+      </div>
+    </article>
+  `;
+}
+function initItinerary() {
+  ITINERARY_DATA.forEach((item, index) => {
+    const pill = document.createElement('button');
+    pill.className = 'navpill text-xs font-bold px-3.5 py-2 rounded-xl border border-glacier/20 text-glacier hover:bg-frost transition whitespace-nowrap' + (index === 0 ? ' active' : '');
+    pill.textContent = `G${item.day} • ${item.date.replace(' 2026','').replace(' 2027','')}`;
+    pill.onclick = () => selectDay(item.day);
+    dayPillsWrap.appendChild(pill);
+  });
+  selectDay(1);
+}
+function selectDay(dayNum) {
+  const dayData = ITINERARY_DATA.find(d => d.day === dayNum);
+  dayContentWrap.innerHTML = renderDayCard(dayData);
+  // Aggiorna stato pillole
+  Array.from(dayPillsWrap.children).forEach((pill, idx) => {
+    pill.classList.toggle('active', (idx + 1) === dayNum);
+  });
+  // Carica note dal LocalStorage
+  const noteArea = document.getElementById(`note-day-${dayNum}`);
+  if (noteArea) {
+    noteArea.value = localStorage.getItem(`canada_note_day_${dayNum}`) || '';
+    noteArea.oninput = (e) => {
+      localStorage.setItem(`canada_note_day_${dayNum}`, e.target.value);
+    };
+  }
+  // Timbro per il passaporto
+  registerVisitedDay(dayNum);
+}
+// Delegazione Click per espandere i Focus Button
+dayContentWrap.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-target]');
+  if (!btn) return;
+  const targetId = btn.getAttribute('data-target');
+  const panel = document.getElementById(targetId);
+  if (panel) {
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+});
+/* =========================================================================
+   3. MAPPA VETTORIALE A DUE LIVELLI DI INFORMAZIONE
+   - Livello 1: Le 4 Basi Principali con Pernotto e la dorsale ferroviaria/SUV
+   - Livello 2: Le escursioni e i percorsi a stella (Niagara da Toronto;
+     Fiordo Saguenay da Baie-Saint-Paul; Wendake, Canot à Glace, Montmorency
+     da Québec City con ingresso dopo il parco Jacques-Cartier).
+========================================================================= */
+let currentMapFilter = 'both'; // 'both', 'l1', 'l2'
+const MAP_BASE_STATIONS = [
+  { id: 'b1', num: 1, name: 'Base 1: Toronto Downtown', x: 130, y: 440, nights: '2 Notti (28-30 Dic)', desc: 'Pernottamento a Downtown. Arrivo con UP Express da Pearson e partenza in treno VIA Rail verso est.' },
+  { id: 't_ott', num: '•', name: 'Ottawa (Sosta Cerniera)', x: 330, y: 340, nights: 'Sosta Tecnica 4h', desc: 'Sosta cerniera tra i due treni: Canale Rideau UNESCO, Parliament Hill e Coda di Castoro.' },
+  { id: 'b2', num: 2, name: 'Base 2: Vieux-Montréal', x: 470, y: 310, nights: '2 Notti (30 Dic - 1 Gen)', desc: 'Pernottamento nel quartiere storico in pietra. Rete sotterranea RÉSO e Capodanno al Vieux-Port.' },
+  { id: 'b3', num: 3, name: 'Base 3: Charlevoix / Baie-St-Paul', x: 670, y: 200, nights: '3 Notti (1-4 Gen)', desc: 'Lodge rurale con stufa a legna. Ritiro SUV 4x4 a Québec City e salita via Route 138.' },
+  { id: 'b4', num: 4, name: 'Base 4: Vieux-Québec Intramuros', x: 640, y: 265, nights: '4 Notti (4-8 Gen)', desc: 'Raggiunta e occupata solo il 4 Gennaio DOPO la riconsegna del SUV: fortezza a piedi, canoa e Wendake.' },
+  { id: 'yqb', num: '✈', name: 'Decollo Jean Lesage (YQB)', x: 605, y: 285, nights: 'Partenza 8 Gen, 19:05', desc: 'Aeroporto a 20 min da Vieux-Québec: volo diretto delle 19:05 verso Parigi CDG (senza scali), seguito dal TGV delle 12:45 per Torino il 9 Gennaio.' }
+];
+const MAP_STAR_ATTRACTIONS = [
+  { id: 'star_niag', parent: 'b1', name: 'Cascate del Niagara', x: 150, y: 510, type: 'Stella da Toronto', desc: 'Escursione giornaliera A/R in Bus Express (1h45) il 29 Dic: cascate ghiacciate e rientro la sera.' },
+  { id: 'star_sagu', parent: 'b3', name: 'Fiordo del Saguenay (La Baie)', x: 710, y: 115, type: 'Stella da Charlevoix', desc: 'Escursione giornaliera A/R in SUV via Route 381 il 2 Gen: pesca sul ghiaccio in cabina riscaldata.' },
+  { id: 'star_crat', parent: 'b3', name: 'Costa Cratere (Route 362)', x: 730, y: 215, type: 'Anello Charlevoix', desc: 'Percorso ad anello panoramico lungo la falesia meteoritica e botteghe artigiane il 3 Gen.' },
+  { id: 'star_jc', parent: 'b3_to_b4', name: 'Parc Jacques-Cartier', x: 590, y: 225, type: 'Tappa di Transizione', desc: 'Valle glaciale a U esplorata il 4 Gen MATTINA prima di restituire il SUV e dormire a Québec City.' },
+  { id: 'star_cano', parent: 'b4', name: 'Canot à Glace (San Lorenzo)', x: 675, y: 285, type: 'Uscita da Base 4', desc: 'Esperienza sul fiume ghiacciato il 5 Gen pomeriggio con muta stagna e ramponi chiodati.' },
+  { id: 'star_wend', parent: 'b4', name: 'Wendake & Maison Longue', x: 605, y: 250, type: 'Stella da Base 4', desc: 'Corsa in taxi di 20 min il 6 Gen mattina: cultura Huron-Wendat e pranzo a La Traite.' },
+  { id: 'star_mont', parent: 'b4', name: 'Chute Montmorency', x: 685, y: 250, type: 'Stella da Base 4', desc: 'Cascata alta 83 metri e cono di ghiaccio Pain de Sucre il 6 Gen pomeriggio.' }
+];
+function renderVectorMap() {
+  const svg = document.getElementById('vectorMapSvg');
+  const showL1 = (currentMapFilter === 'both' || currentMapFilter === 'l1');
+  const showL2 = (currentMapFilter === 'both' || currentMapFilter === 'l2');
+  let html = `
+    <defs>
+      <linearGradient id="mapBgGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#EAF4F8"/>
+        <stop offset="50%" stop-color="#F2F8FA"/>
+        <stop offset="100%" stop-color="#E4EFF4"/>
+      </linearGradient>
+      <!-- Fiume San Lorenzo Stilizzato -->
+      <filter id="shadowFilter" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#163344" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+    <!-- Sfondo Territoriale Ontario & Québec -->
+    <rect x="0" y="0" width="960" height="560" rx="24" fill="url(#mapBgGrad)"/>
+    
+    <!-- Sagoma Fiume San Lorenzo & Grandi Laghi (Vettoriale Chiara) -->
+    <path d="M 60 480 Q 150 430 240 450 T 400 370 T 520 320 T 660 250 T 820 180 T 960 120 L 960 560 L 60 560 Z" fill="#D5E8F2" opacity="0.6"/>
+    <text x="780" y="240" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-style="italic" fill="#2C5B75" opacity="0.5" transform="rotate(-18 780 240)">Fiume San Lorenzo (Banchisa in Marea)</text>
+    <text x="180" y="520" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-style="italic" fill="#2C5B75" opacity="0.5">Lago Ontario</text>
+  `;
+  // === LIVELLO 1: LINEA PRINCIPALE DI SPOSTAMENTO (VETTORE A SENSO UNICO) ===
+  if (showL1) {
+    const mainVectorPath = "M 130 440 L 330 340 L 470 310 L 670 200 L 590 225 L 640 265 L 605 285";
+    html += `
+      <path d="${mainVectorPath}" fill="none" stroke="#2C5B75" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.9"/>
+    `;
+  }
+  // === LIVELLO 2: PERCORSI A STELLA (ESCURSIONI GIORNALIERE CON RITORNO ALLA BASE) ===
+  if (showL2) {
+    html += `<path d="M 130 440 L 150 510" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+    html += `<path d="M 670 200 L 710 115" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+    html += `<path d="M 670 200 Q 720 180 730 215" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+    html += `<path d="M 670 200 L 590 225 L 640 265" fill="none" stroke="#2E5B44" stroke-width="2.5" opacity="0.85"/>`;
+    html += `<path d="M 640 265 L 675 285" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+    html += `<path d="M 640 265 L 605 250" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+    html += `<path d="M 640 265 L 685 250" fill="none" stroke="#DF9B42" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.85"/>`;
+  }
+  // === RENDERING NODI LIVELLO 2 (ATTRAZIONI E PERCORSI A STELLA) ===
+  if (showL2) {
+    MAP_STAR_ATTRACTIONS.forEach(star => {
+      html += `
+        <g class="cursor-pointer group" onclick="showMapDetails('${star.id}', 'l2')">
+          <circle cx="${star.x}" cy="${star.y}" r="8" fill="#DF9B42" stroke="#ffffff" stroke-width="2" filter="url(#shadowFilter)"/>
+          <circle cx="${star.x}" cy="${star.y}" r="3" fill="#ffffff"/>
+          <text x="${star.x + 12}" y="${star.y + 4}" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#925406">
+            ${star.name}
+          </text>
+        </g>
+      `;
+    });
+  }
+  // === RENDERING NODI LIVELLO 1 (BASI PRINCIPALI DI PERNOTTO) ===
+  if (showL1) {
+    MAP_BASE_STATIONS.forEach(base => {
+      const isHub = typeof base.num === 'number';
+      const fillCol = isHub ? '#2C5B75' : '#163344';
+      html += `
+        <g class="cursor-pointer group" onclick="showMapDetails('${base.id}', 'l1')">
+          <circle cx="${base.x}" cy="${base.y}" r="15" fill="${fillCol}" stroke="#ffffff" stroke-width="3" filter="url(#shadowFilter)"/>
+          <text x="${base.x}" y="${base.y + 5}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">
+            ${base.num}
+          </text>
+          <text x="${base.x}" y="${base.y - 20}" font-family="'Fraunces', serif" font-size="13" font-weight="700" fill="#163344" text-anchor="middle">
+            ${base.name}
+          </text>
+        </g>
+      `;
+    });
+  }
+  svg.innerHTML = html;
+}
+function setMapLayer(layer) {
+  currentMapFilter = layer;
+  document.getElementById('btnLayerBoth').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer==='both'?'bg-glacier text-white':'text-glacier hover:bg-frost'}`;
+  document.getElementById('btnLayer1').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer==='l1'?'bg-glacier text-white':'text-glacier hover:bg-frost'}`;
+  document.getElementById('btnLayer2').className = `px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition ${layer==='l2'?'bg-glacier text-white':'text-glacier hover:bg-frost'}`;
+  renderVectorMap();
+}
+function showMapDetails(id, layerType) {
+  const card = document.getElementById('mapInfoCard');
+  if (layerType === 'l1') {
+    const item = MAP_BASE_STATIONS.find(b => b.id === id);
+    if (!item) return;
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-display font-bold text-base text-glacier">${item.name}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-glacier text-white text-xs font-mono font-bold">${item.nights}</span>
+      </div>
+      <p class="text-xs sm:text-sm text-fiordo/80 leading-relaxed">${item.desc}</p>
+    `;
+  } else {
+    const item = MAP_STAR_ATTRACTIONS.find(a => a.id === id);
+    if (!item) return;
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-display font-bold text-base text-amberboreale">${item.name}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amberboreale/30 text-xs font-mono font-bold">${item.type}</span>
+      </div>
+      <p class="text-xs sm:text-sm text-fiordo/80 leading-relaxed">${item.desc}</p>
+    `;
+  }
+}
+/* =========================================================================
+   4. INIZIALIZZAZIONE GRAFICI CHART.JS SUI TRACKER
+========================================================================= */
+function initCharts() {
+  // Chart 1: Experience Tracker
+  new Chart(document.getElementById('chartExperience'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Natura & Outdoor Attivo', 'Camminate Urbane', 'Ristoranti & Terroir', 'Relax & Pause Termiche', 'Treni VIA Rail', 'Esperienze Endemiche', 'Guida SUV 4x4', 'Cultura Indigena', 'Città Sotterranea (RÉSO)', 'Logistica Urbana'],
+      datasets: [{
+        data: [34.5, 30.0, 27.0, 26.0, 14.5, 13.0, 8.5, 8.5, 5.5, 8.5],
+        backgroundColor: ['#2C5B75', '#93C5E0', '#DF9B42', '#2E5B44', '#C86D3B', '#163344', '#4A7F9D', '#6BA388', '#B7D8EA', '#CBD5E1'],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+      }
+    }
+  });
+  // Chart 2: Comfort Termico (Indoor vs Outdoor)
+  new Chart(document.getElementById('chartThermal'), {
+    type: 'bar',
+    data: {
+      labels: ['Indoor Protetti (Riscaldati)', "All'Aperto (Grande Gelo)", 'Mezzi Climatizzati'],
+      datasets: [{
+        label: 'Ore di Veglia',
+        data: [87.0, 57.5, 31.5],
+        backgroundColor: ['#2E5B44', '#93C5E0', '#2C5B75'],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Ore Totali' } } }
+    }
+  });
+  // Chart 3: Distribuzione Geografica
+  new Chart(document.getElementById('chartGeo'), {
+    type: 'polarArea',
+    data: {
+      labels: ['Vieux-Québec & Wendake', 'Charlevoix & Fiordi', 'Toronto & Niagara', 'Montréal Metropoli', 'Ottawa & Transiti'],
+      datasets: [{
+        data: [57.5, 45.5, 28.5, 28.0, 16.5],
+        backgroundColor: ['#2C5B75', '#2E5B44', '#93C5E0', '#DF9B42', '#CBD5E1']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+    }
+  });
+  // Chart 4: Financial Tracker (Stima Coppia in EUR)
+  new Chart(document.getElementById('chartBudget'), {
+    type: 'bar',
+    data: {
+      labels: ['Alloggi (11n)', 'Voli Torino⇄Canada + TGV', 'Ristorazione', 'Esperienze Esclusive', 'SUV 4x4 & Benzina', 'Treni VIA Rail', 'Trasporti Locali', 'Parchi & Sépaq', 'Cultura Indigena'],
+      datasets: [{
+        label: 'Totale in EUR (€)',
+        data: [1933, 1860, 1533, 447, 307, 280, 173, 100, 73],
+        backgroundColor: (ctx) => ctx.dataIndex === 1 ? '#C86D3B' : '#2C5B75',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: 'EUR (€)' } } }
+    }
+  });
+}
+/* =========================================================================
+   5. MASTER GANTT E GESTIONE CHECKLIST DINAMICA CON LOCALSTORAGE
+========================================================================= */
+const GANTT_SECTIONS = [
+  {
+    category: "1. Burocrazia & Voli Intercontinentali",
+    tasks: [
+      { id: 'g_t1', text: "Verifica validità passaporti (almeno 6 mesi dalla data di rientro)", deadline: "Metà Settembre" },
+      { id: 'g_t2', text: "Acquisto volo Torino → Toronto (scalo Parigi CDG, ~550€/persona) e rientro diretto Québec → Parigi (~310€/persona), con bagaglio 23 kg", deadline: "Metà Settembre" },
+      { id: 'g_t2b', text: "Acquisto biglietto TGV Parigi Gare de Lyon → Torino, partenza 12:45 del 9 Gennaio (~70€/persona)", deadline: "Metà Settembre" },
+      { id: 'g_t3', text: "Emissione eTA ufficiale su Canada.ca a 7 $ CAD (evitare portali terzi)", deadline: "Fine Settembre" },
+      { id: 'g_t4', text: "Polizza medica e annullamento con copertura esplicita sport invernali", deadline: "Entro 48h dai voli" }
+    ]
+  },
+  {
+    category: "2. Alloggi & Basi d'Appoggio Fisse",
+    tasks: [
+      { id: 'g_t5', text: "Base 1: Prenotazione 2 notti Toronto Downtown (vicino a Union Station)", deadline: "Entro Settembre" },
+      { id: 'g_t6', text: "Base 2: Prenotazione 2 notti Vieux-Montréal (vicino alla metro Place d'Armes)", deadline: "Entro Settembre" },
+      { id: 'g_t7', text: "Base 3: Prenotazione 3 notti lodge rurale a Charlevoix / Baie-Saint-Paul", deadline: "Entro Settembre" },
+      { id: 'g_t8', text: "Base 4: Prenotazione 4 notti Vieux-Québec intramuros (dentro le mura fortificate)", deadline: "Entro Settembre" }
+    ]
+  },
+  {
+    category: "3. Trasporti Intercity & Noleggio SUV",
+    tasks: [
+      { id: 'g_t9', text: "Treni VIA Rail: acquisto tratte Toronto→Ottawa, Ottawa→Montréal, Montréal→Québec", deadline: "Entro 20 Settembre" },
+      { id: 'g_t10', text: "Noleggio SUV 4x4 AWD alla Gare du Palais di Québec (gomme 3PMSF obbligatorie)", deadline: "Fine Settembre" },
+      { id: 'g_t11', text: "Bus Express Toronto ⇆ Cascate del Niagara A/R (Megabus / GO Transit)", deadline: "Entro 15 Novembre" }
+    ]
+  },
+  {
+    category: "4. Esperienze Chiave & Food d'Autore",
+    tasks: [
+      { id: 'g_t12', text: "Canot à Glace: prenotazione slot pomeridiano 5 Gennaio (posti limitatissimi)", deadline: "Fine Settembre" },
+      { id: 'g_t13', text: "Cabina riscaldata pesca sul ghiaccio a La Baie / Fiordo del Saguenay", deadline: "Entro 15 Ottobre" },
+      { id: 'g_t14', text: "Cenone di San Silvestro nel Vieux-Montréal (finestra apertura 15 Ott – 5 Nov)", deadline: "Inizio Novembre" },
+      { id: 'g_t15', text: "Maison Longue & Tavolo a La Traite a Wendake (Guida bilingue)", deadline: "Entro 15 Novembre" },
+      { id: 'g_t16', text: "Pass Sépaq giornalieri per Parc Jacques-Cartier e Cascate Montmorency", deadline: "Entro 15 Dicembre" },
+      { id: 'g_t17', text: "Cena d'addio a lume di candela nel Vieux-Québec (Aux Anciens Canadiens)", deadline: "Entro 5 Dicembre" }
+    ]
+  }
+];
+function initGantt() {
+  const grid = document.getElementById('ganttTaskGrid');
+  let totalTasks = 0;
+  GANTT_SECTIONS.forEach((sect, sIdx) => {
+    const card = document.createElement('div');
+    card.className = 'bg-white rounded-3xl p-6 border border-glacier/15 shadow-sm ice-cut';
+    
+    let tasksHtml = sect.tasks.map(t => {
+      totalTasks++;
+      return `
+        <label class="flex items-start gap-3 py-2 text-xs sm:text-sm text-fiordo/85 cursor-pointer hover:text-glacier transition">
+          <input type="checkbox" id="${t.id}" class="ice-check mt-0.5" onchange="toggleTask('${t.id}')">
+          <div class="flex-grow">
+            <span class="font-medium">${t.text}</span>
+            <span class="block text-[10px] font-mono font-bold text-ember mt-0.5">Scadenza: ${t.deadline}</span>
+          </div>
+        </label>
+      `;
+    }).join('');
+    card.innerHTML = `
+      <h3 class="font-display text-base font-bold text-fiordo mb-4 pb-2 border-b border-glacier/10 flex items-center gap-2">
+        <span class="crystal-badge bg-glacier text-white w-6 h-6 flex items-center justify-center text-xs">✓</span>
+        ${sect.category}
+      </h3>
+      <div class="space-y-1">${tasksHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+  // Ripristina stato salvato
+  GANTT_SECTIONS.forEach(s => {
+    s.tasks.forEach(t => {
+      const isChecked = localStorage.getItem(`canada_gantt_${t.id}`) === 'true';
+      const input = document.getElementById(t.id);
+      if (input) input.checked = isChecked;
+    });
+  });
+  updateGanttProgress();
+}
+function toggleTask(id) {
+  const input = document.getElementById(id);
+  if (input) {
+    localStorage.setItem(`canada_gantt_${id}`, input.checked);
+    updateGanttProgress();
+  }
+}
+function updateGanttProgress() {
+  const allInputs = document.querySelectorAll('.ice-check');
+  const checked = Array.from(allInputs).filter(i => i.checked).length;
+  const total = allInputs.length;
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  document.getElementById('ganttProgressBar').style.width = pct + '%';
+  document.getElementById('ganttPctText').textContent = pct + '%';
+  document.getElementById('ganttCountText').textContent = `${checked} di ${total} Task Completati`;
+}
+/* =========================================================================
+   6. PASSAPORTO DIGITALE DEI TIMBRI
+========================================================================= */
+function initPassport() {
+  const grid = document.getElementById('passportStampsGrid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const stamp = document.createElement('div');
+    stamp.id = `stamp-day-${i}`;
+    stamp.className = 'crystal-badge h-12 flex items-center justify-center font-display text-xs font-bold transition-all border border-glacier/20 bg-frost text-glacier/50';
+    stamp.textContent = i;
+    stamp.title = `Tappa Giorno ${i}`;
+    grid.appendChild(stamp);
+  }
+  updatePassportUI();
+}
+function registerVisitedDay(dayNum) {
+  const visited = JSON.parse(localStorage.getItem('canada_visited_days') || '[]');
+  if (!visited.includes(dayNum)) {
+    visited.push(dayNum);
+    localStorage.setItem('canada_visited_days', JSON.stringify(visited));
+  }
+  updatePassportUI();
+}
+function updatePassportUI() {
+  const visited = JSON.parse(localStorage.getItem('canada_visited_days') || '[]');
+  for (let i = 1; i <= 12; i++) {
+    const stamp = document.getElementById(`stamp-day-${i}`);
+    if (stamp) {
+      const isDone = visited.includes(i);
+      stamp.classList.toggle('bg-glacier', isDone);
+      stamp.classList.toggle('text-white', isDone);
+      stamp.classList.toggle('bg-frost', !isDone);
+      stamp.classList.toggle('text-glacier/50', !isDone);
+    }
+  }
+}
+/* =========================================================================
+   7. EFFETTO NEVICATA LEGGERA
+========================================================================= */
+function initSnowfall() {
+  const container = document.getElementById('snowfall');
+  for (let i = 0; i < 22; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = '❄';
+    const size = 10 + Math.random() * 12;
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = size + 'px';
+    f.style.opacity = (0.25 + Math.random() * 0.4).toString();
+    const duration = 12 + Math.random() * 14;
+    const delay = Math.random() * -20;
+    f.animate([
+      { transform: 'translateY(-10px) translateX(0)' },
+      { transform: `translateY(105vh) translateX(${(Math.random() * 80 - 40)}px)` }
+    ], {
+      duration: duration * 1000,
+      delay: delay * 1000,
+      iterations: Infinity,
+      easing: 'linear'
+    });
+    container.appendChild(f);
+  }
+}
+/* =========================================================================
+   8. MENU MOBILE E SCROLLSPY
+========================================================================= */
+document.getElementById('mobileNavBtn').onclick = () => {
+  document.getElementById('mobileNav').classList.toggle('hidden');
+};
+document.querySelectorAll('#mobileNav a').forEach(a => {
+  a.onclick = () => document.getElementById('mobileNav').classList.add('hidden');
+});
+const navLinks = document.querySelectorAll('[data-nav]');
+const sections = ['itinerario', 'mappa', 'statistiche', 'preparativi', 'missione'].map(id => document.getElementById(id));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s => s && observer.observe(s));
+/* =========================================================================
+   AVVIO GENERALE ALL'APERTURA DELLA PAGINA
+========================================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  initItinerary();
+  renderVectorMap();
+  initCharts();
+  initGantt();
+  initPassport();
+  initSnowfall();
+});
+</script>
+</body>
+</html>
