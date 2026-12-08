@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grande Nord Canadese — Guida di viaggio di Paolo e Nadia</title>
+<style>
+:root{color-scheme:light;--bg:#F8FAFC;--bg2:#EBF3F7;--card:#fff;--tx:#163344;--mu:#4a6676;--ac:#2C5B75;--ice:#93C5E0;--pine:#2E5B44;--ember:#C86D3B;--amb:#DF9B42;--bd:rgba(44,91,117,.2);--sh:0 12px 32px -10px rgba(44,91,117,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;margin:0}
+a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;align-items:center}
+nav a,nav button{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:99px;color:var(--ac);background:none;border:0;cursor:pointer;font-family:inherit;line-height:1.2}
+nav a:hover,nav button:hover{background:var(--bg2)}
+.hero{background:radial-gradient(ellipse 70% 60% at 20% 0,rgba(147,197,224,.45),transparent 65%),radial-gradient(ellipse 60% 40% at 85% 10%,rgba(163,214,196,.35),transparent 60%),var(--bg2);padding:56px 18px 90px;text-align:center;position:relative;overflow:hidden}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:110px}
+.hero h1{font-size:clamp(32px,8vw,60px);max-width:14em;margin:0 auto}
+.hero p{max-width:40em;margin:14px auto 0;color:var(--mu)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:var(--ac);color:var(--bg);font:700 22px Georgia,serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:14px}
+.jag{height:22px;background:linear-gradient(135deg,var(--bg2) 25%,transparent 25%) 0 0/22px 22px,linear-gradient(225deg,var(--bg2) 25%,transparent 25%) 0 0/22px 22px;background-repeat:repeat-x}
+section{max-width:980px;margin:auto;padding:46px 16px}
+section>h2{font-size:clamp(26px,5vw,38px);text-align:center}
+section>.lead{text-align:center;color:var(--mu);max-width:40em;margin:10px auto 26px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 28px 28px 0;border-color:transparent rgba(147,197,224,.35) transparent transparent}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kpi b{display:block;font:700 28px Georgia,serif;color:var(--ac)}
+.kpi span{font-size:13px;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mu);font-size:12px}
+.wrap{overflow-x:auto}
+.btn{display:inline-block;background:var(--ac);color:var(--bg);padding:9px 15px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.sos{background:#b3261e;color:#fff;font-size:20px;padding:12px 22px}
+.print-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin:0 auto 16px}
+.print-bar label{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.pill{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--ac);font:700 13px inherit;font-family:inherit;padding:8px 12px;border-radius:12px;cursor:pointer}
+.pill[aria-current=true]{background:var(--ac);color:var(--bg)}
+.pill.done::after{content:' ✓'}
+.dh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.dh .badge{margin:0;flex:none}
+.dh small{color:var(--mu);font-weight:700}
+.dh h3{font-size:clamp(20px,4.5vw,28px)}
+.mood{color:var(--mu);font-style:italic;margin:0 0 12px}
+.base{background:var(--bg2);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
+.tl{position:relative;margin:16px 0;padding-left:30px;list-style:none}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--ice) 0 6px,transparent 6px 12px)}
+.tl li{position:relative;margin-bottom:14px}
+.tl li::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;background:var(--ac);transform:rotate(45deg);border-radius:2px;box-shadow:0 0 0 4px var(--card)}
+.tl li.f::before{background:var(--amb)}.tl li.t::before{background:var(--pine)}
+.tm{font:700 12px ui-monospace,Menlo,monospace;color:var(--ac);display:block}
+details{background:var(--bg2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+.maps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.maps a{font-size:12px;padding:5px 10px;border:1px solid var(--bd);border-radius:99px;text-decoration:none}
+.game{border:1px solid var(--bd);border-radius:16px;padding:12px;margin:12px 0;background:var(--bg)}
+.game h4{margin:0 0 4px;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.game h4 .savg{font:700 12px system-ui,sans-serif;color:var(--amb);background:var(--card);border:1px solid var(--bd);padding:2px 8px;border-radius:99px}
+.game p{margin:0 0 8px;font-size:13px;color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:7px 0;border-top:1px dashed var(--bd);font-size:14px}
+.row .l{flex:1 1 170px}
+.stars{display:inline-flex;align-items:center;gap:1px}
+.stars b,.num b{font-size:11px;color:var(--mu);margin-right:3px;width:12px}
+.st{background:none;border:0;font-size:24px;line-height:1;color:var(--bd);cursor:pointer;padding:3px 1px}
+.st.on{color:var(--amb)}
+.num{display:inline-flex;align-items:center}
+input[type=number]{width:74px}
+input[type=number],input[type=text],select,textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+.nt{flex:1 1 100%}
+textarea{width:100%;min-height:90px}
+.fx-panel{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--bg2);padding:12px 14px;border-radius:14px;margin-bottom:12px;font-size:14px}
+.bud-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bud-ctl input[type=number]{width:92px}
+.bud-ctl select{font-size:13px;padding:6px}
+.bud-eur{font-weight:700;color:var(--ac);white-space:nowrap}
+.bud-sub{display:block;font-size:12px;color:var(--mu)}
+.stampbar{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px;border:2px dashed var(--bd);border-radius:18px}
+.stampbar label{font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}
+.slot{width:76px;height:76px;border:2px dashed var(--bd);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.slot svg{width:100%;height:100%}
+.pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;margin:16px 0}
+.pass div{text-align:center;font-size:11px;color:var(--mu)}
+.pass .slot{width:100%;height:auto;aspect-ratio:1;border-radius:14px;margin-bottom:4px}
+.score td:nth-child(n+2){text-align:center;font-weight:700}
+.big{font:700 34px Georgia,serif;color:var(--ac)}
+.pk h3{font-size:18px;margin:16px 0 4px}
+.pk label{display:flex;gap:10px;padding:5px 0;font-size:15px;align-items:flex-start}
+.pk label input{margin-top:3px;flex:none}
+.pk input:checked+span{text-decoration:line-through;color:var(--mu)}
+.prog{height:10px;background:var(--bg2);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--pine);width:0;transition:width .3s}
+#map text{font:11px system-ui,sans-serif;fill:var(--tx);pointer-events:none}
+#map[data-m=l1] .l2,#map[data-m=l2] .l1r{display:none}
+#map .nd{cursor:pointer}
+#map .nd:focus{outline:none}
+#map .nd:focus circle:first-child{stroke:var(--ember);stroke-width:4}
+.seg button{border:0;background:none;color:var(--ac);font:700 13px inherit;font-family:inherit;padding:8px 12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:3px;flex-wrap:wrap}
+nav.sr{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}nav.sl{-webkit-mask-image:linear-gradient(270deg,#000 86%,transparent);mask-image:linear-gradient(270deg,#000 86%,transparent)}nav.sl.sr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 86%,transparent)}
+.cp{font:inherit;font-size:.88em;font-weight:700;border:1px dashed var(--ac);background:var(--bg2);color:var(--ac);border-radius:6px;padding:0 5px;cursor:pointer}
+.alert{border-left:5px solid var(--ember)}
+footer{background:#163344;color:#cfe2ec;text-align:center;padding:26px 16px;font-size:13px}
+.flake{position:fixed;top:-20px;color:#8fbfd9;text-shadow:0 0 3px #fff;pointer-events:none;z-index:5;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(105vh) rotate(180deg)}}
+#print-all-days{display:none}
+.print-val{display:none}
+/* Matrice giochi comuni */
+.mtx-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;margin-top:8px;background:var(--card)}
+.mtx{width:100%;border-collapse:collapse;font-size:12.5px}
+.mtx th,.mtx td{border:1px solid var(--bd);padding:4px 3px;text-align:center;vertical-align:middle}
+.mtx th{background:var(--bg2);color:var(--tx);font-weight:700}
+.mtx th.row-lbl,.mtx td.row-lbl{text-align:left;padding:6px 8px;min-width:155px;position:sticky;left:0;background:var(--card);z-index:2;font-weight:600}
+.mtx th.row-lbl{background:var(--bg2);z-index:3}
+.mtx td.tot-col{background:var(--bg2);font-weight:700;min-width:54px;color:var(--ac)}
+.mtx-cell{display:flex;flex-direction:column;gap:2px;align-items:center;min-width:44px}
+.mtx-pair{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;color:var(--mu);font-weight:700}
+.mtx-pair input[type=number]{width:36px;padding:2px 3px;font-size:12px;text-align:center;border-radius:6px}
+.mtx-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px;margin-top:8px}
+.mtx-notes label{display:flex;flex-direction:column;font-size:11.5px;color:var(--mu);font-weight:700;gap:2px}
+.mtx-notes input[type=text]{font-size:12.5px;padding:4px 7px;width:100%}
+.spec-day-box{border-top:2px solid var(--bd);padding-top:12px;margin-top:14px}
+.spec-day-hdr{font-size:15px;font-weight:700;color:var(--ac);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:reduce){.flake{display:none}html{scroll-behavior:auto}}
+@media print{
+  :root{--bg:#fff;--bg2:#f3f7fa;--card:#fff;--tx:#111;--mu:#444;--ac:#1d455c;--bd:#cbd5e1;--sh:none}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff!important;color:#111!important;font-size:10pt;line-height:1.4}
+  body.print-a5{font-size:8.5pt;line-height:1.3}
+  body.print-a5 section{padding:18px 8px}
+  body.print-a5 .card{padding:11px;border-radius:12px}
+  body.print-a5 .slot{width:54px;height:54px}
+  nav,.flake,.btn,.pills,.print-bar,#audio,.seg,#reset,#stopaudio,.jag,.hero svg{display:none!important}
+  .hero{padding:18px 10px 20px!important}
+  section{max-width:100%!important;padding:20px 6px}
+  .card,.game,.stampbar,.base,.spec-day-box{box-shadow:none!important;break-inside:avoid}
+  details{display:block!important;open:revert}
+  details>*:not(summary){display:block!important}
+  input[type=text],input[type=number],select,textarea{display:none!important}
+  .print-val{display:inline-block!important;font-weight:700;color:#111;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:1px 4px;white-space:pre-wrap}
+  .print-val.block{display:block!important;margin-top:4px;min-height:18px}
+  .mtx{font-size:8pt}
+  .mtx-cell{min-width:26px}
+  body.print-mode-all #day{display:none!important}
+  body.print-mode-all #print-all-days{display:block!important}
+  #print-all-days .print-day-card{margin-bottom:18px}
+  #print-all-days .print-day-card+.print-day-card{break-before:page;page-break-before:always}
+}
+</style>
+<style id="dynamic-page-style">@page{size:A4 portrait;margin:12mm}</style>
+</head>
+<body>
+<nav aria-label="Sezioni">
+<a href="#overview">📌 Overview</a><a href="#prepartenza">🎒 Pre-partenza</a><a href="#programma">🗺️ Itinerario</a><a href="#torneo">🏆 Torneo &amp; Punti</a><a href="#mappa">📍 Mappa</a><a href="#audio">🎧 Audioguide</a><a href="#alloggi">🏨 Alloggi &amp; Trasporti</a><a href="#budget">💰 Budget</a><a href="#emergenze">🚨 Emergenze</a><a href="#print-box-prog">🖨️ PDF</a><button type="button" id="snowbtn">❄ Neve</button>
+</nav>
+
+<header class="hero" id="top">
+<div class="badge">❄</div>
+<h1>Il Grande Nord: dall'Ontario ai fiordi del Saguenay</h1>
+<p>Quattordici giorni d'inverno vero per Paolo e Nadia: cascate gelate, treni lungo il San Lorenzo, un Capodanno sul porto di Montréal, villaggi di ghiaccio e foreste boreali. 27 dicembre 2026 – 9 gennaio 2027. Tutta questa guida funziona anche senza rete, dal telefono.</p>
+<p style="margin-top:18px"><a class="btn" href="#programma">Apri l'itinerario</a> <a class="btn o" href="#torneo">Vai al Torneo</a></p>
+<svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,110 0,60 200,20 380,65 540,28 720,75 920,22 1110,70 1270,32 1440,60 1440,110" fill="#D7E8F0" opacity=".8"/><polygon points="0,110 0,85 240,55 480,90 680,60 890,95 1130,52 1440,88 1440,110" fill="#2E5B44" opacity=".55"/></svg>
+</header>
+<div class="jag"></div>
+
+<section id="overview">
+<h2>Overview &amp; logistica</h2>
+<p class="lead">Un volo via Dublino, tre città raggiunte in treno, poi un SUV per il nord e il ritorno via Parigi. Ecco la rotta in una schermata.</p>
+<div class="grid">
+<div class="card kpi"><b>14 giorni</b><span>6 alloggi · 4 treni · 1 SUV · 4 voli</span></div>
+<div class="card kpi"><b>−5 / −25 °C</b><span>Temperature percepite. Interni a 20–22 °C: vestitevi a cipolla.</span></div>
+<div class="card kpi"><b>3 lingue</b><span>Italiano, inglese, francese. In Québec si saluta con «Bonjour!».</span></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:20px">La rotta</h3>
+<p>Torino → Dublino → <b>Toronto</b> (Niagara in giornata) → <b>Montréal</b> → <b>Québec City</b> → <b>Saguenay</b> (Lac Saint-Jean, La Baie, fiordo) → <b>Stoneham</b> (Jacques-Cartier) → Wendake → volo da Québec → Parigi → Torino.</p>
+<p><b>Viaggiatori:</b> Paolo Boggio · Nadia Provenza</p>
+<p><b>Documenti Canada:</b> eTA J538841072 (passaporto YD2753762) · eTA J538439790 (passaporto YC3698085). Conservateli stampati e in digitale offline.</p>
+<p><b>Assicurazione Sanitaria:</b> Heymondo Viaggio Premium · Polizza HEY2710023 · Centrale Operativa H24: <a href="tel:+390224128782">+39 02 2412 8782</a>.</p>
+<p><b>Regola d'oro dei bagagli:</b> una valigia da stiva condivisa (max 23 kg, a nome di Paolo) + 2 bagagli a mano + 2 articoli personali. Sull'andata Air Canada Economy Basic di Nadia: trolley max 55×40×23 cm, articolo personale max 43×33×16 cm.</p></div>
+
+<div class="card" style="margin-top:14px"><h3 style="font-size:20px">📱 Strategia dati internet iliad (10 GB totali con 2 pacchetti da 4,99 €)</h3>
+<p style="margin:6px 0 8px;font-size:14px;color:var(--mu)">Procedura offline per avere 10 GB complessivi (5 GB + 5 GB) spendendo 9,98 € totali ed evitare la tariffa a consumo (0,23 €/MB).</p>
+<ul>
+<li><b>Requisito prima di partire:</b> entrambe le SIM iliad (Paolo e Nadia) devono avere almeno <b>5,00 € di credito residuo</b> (o ricarica automatica attiva).</li>
+<li><b>1. Prima del decollo:</b> attivate l'opzione <i>USA e Canada (5 GB a 4,99 €)</i> dall'Area Personale iliad sul <b>Telefono 1</b>. Sul <b>Telefono 2</b> disattivate completamente dati mobili e roaming dati prima di partire.</li>
+<li><b>2. Prima metà del viaggio:</b> usate la rete del Telefono 1 e condividete la connessione tramite <b>hotspot personale</b> quando serve al Telefono 2.</li>
+<li><b>3. Cambio pacchetto (margine 100–200 MB):</b> monitorate i consumi dall'Area Personale iliad. Quando restano 100–200 MB, tenete acceso l'hotspot del Telefono 1, collegate il Telefono 2 a quel Wi-Fi, entrate nell'Area Personale iliad dal Telefono 2 e attivate il <b>secondo pacchetto USA e Canada da 4,99 €</b>.</li>
+<li><b>4. Inversione:</b> attendete l'SMS di conferma sul Telefono 2, disattivate i dati sul Telefono 1, attivate i dati sul Telefono 2 e invertite l'uso dell'hotspot.</li>
+<li><b>Accorgimenti anti-spreco (14 giorni):</b> impostate nelle impostazioni del telefono un <b>limite/blocco dati a 4,7 GB</b>, attivate la modalità <i>Risparmio dati</i> su entrambi gli smartphone, scaricate su Wi-Fi le <b>mappe offline</b> (Toronto, Niagara, Montréal, Québec, Route 175/Saguenay, Parigi), disattivate backup foto/cloud e aggiornamenti app su rete cellulare e sfruttate il Wi-Fi di hotel e locali.</li>
+</ul></div>
+
+<div class="card" style="margin-top:14px"><h3 style="font-size:20px">Consigli da agenzia</h3>
+<ul><li>Il freddo scarica i telefoni in minuti: power bank nella tasca interna, sempre al caldo.</li><li>Nei treni e nei ristoranti si sta in maglietta: indossate strati che si tolgono in fretta.</li><li>Mance in Nord America: usuali nei ristoranti (15–18%), calcolatele nel budget.</li><li>Prima di ogni trasferimento in auto controllate <b>Québec 511</b> (<a href="tel:511">511</a> / <a href="tel:+18883550511">+1 888-355-0511</a>) per le strade.</li></ul></div>
+</section>
+<div class="jag"></div>
+
+<section id="prepartenza">
+<h2>Prima di partire: la valigia</h2>
+<p class="lead">Spuntate ogni voce mentre preparate: i segni restano salvati sul telefono.</p>
+<div class="card pk"><b id="pkc">0 / 0</b><div class="prog"><i id="pkb"></i></div><div id="pklist"></div>
+<h3>Gestione pesi, voli e promemoria operativi</h3>
+<ul><li><b>Andata e ritorno:</b> Paolo ha 1 bagaglio da stiva fino a 23 kg; Nadia viaggia con solo bagaglio a mano e articolo personale (Air Canada Economy Basic, Air Transat Eco Budget).</li><li>Partite con la valigia a 18–19 kg: avrete margine per sciroppo d'acero e gastronomia al ritorno.</li><li><b>Outfit di partenza:</b> scarponi, parka, pantaloni pesanti e strato caldo addosso: liberate oltre il 40% di volume.</li><li><b>Scale e neve:</b> al Manoir Sherbrooke e al Gîte ci sono scale; preferite trolley con ruote robuste e zaini ergonomici.</li><li><b>Sempre nel bagaglio a mano:</b> passaporti, carte, chiavi di casa, farmaci, codici di prenotazione, power bank.</li><li><b>Registrazione Farnesina:</b> registrate l'itinerario su <i>Dove Siamo nel Mondo</i> prima della partenza e salvate offline sui telefoni foto di passaporti, eTA e polizza Heymondo <code>HEY2710023</code>.</li></ul></div>
+</section>
+<div class="jag"></div>
+
+<section id="programma">
+<h2>Itinerario giorno per giorno</h2>
+<p class="lead">Tappe, orari, mappe, varianti, diario libero e timbro giornaliero. I giochi e i punteggi sono raccolti nella sezione dedicata <a href="#torneo">🏆 Torneo &amp; Punti</a>.</p>
+<div class="print-bar" id="print-box-prog">
+  <label for="print-size-prog">Formato PDF:
+    <select id="print-size-prog" class="print-size-sel" aria-label="Formato stampa PDF">
+      <option value="A4">A4 (Standard)</option>
+      <option value="A5">A5 (Tascabile)</option>
+    </select>
+  </label>
+  <button type="button" class="btn o" data-print="active">🖨️ Stampa pagina attiva</button>
+  <button type="button" class="btn" data-print="all">📚 Stampa tutto</button>
+</div>
+<div class="pills" id="pills" role="tablist"></div>
+<article class="card" id="day"></article>
+<div id="print-all-days" aria-hidden="true"></div>
+</section>
+<div class="jag"></div>
+
+<section id="torneo" style="background:var(--bg2);max-width:none">
+<div style="max-width:980px;margin:auto">
+<h2>🏆 Torneo Paolo vs Nadia &amp; Passaporto</h2>
+<p class="lead">Regole uniche per i giochi comuni con matrice G1–G14 per inserire rapidamente i punti di ogni giornata, seguite dalle sfide specifiche di tappa e dalla classifica live.</p>
+
+<div class="print-bar" id="print-box-pass">
+  <label for="print-size-pass">Formato PDF:
+    <select id="print-size-pass" class="print-size-sel" aria-label="Formato stampa PDF">
+      <option value="A4">A4 (Standard)</option>
+      <option value="A5">A5 (Tascabile)</option>
+    </select>
+  </label>
+  <button type="button" class="btn o" data-print="active">🖨️ Stampa pagina attiva</button>
+  <button type="button" class="btn" data-print="all">📚 Stampa tutto</button>
+</div>
+
+<div class="card">
+  <h3 style="font-size:20px;margin-bottom:6px">1. Giochi Comuni a Tutte le Giornate (Matrice G1 – G14)</h3>
+  <p style="font-size:13px;color:var(--mu);margin:0 0 10px">Queste quattro sfide valgono ogni giorno dal 27 dicembre al 9 gennaio. Inserite i punti di <b>Paolo (P)</b> e <b>Nadia (N)</b> nella colonna del giorno corrispondente (scorrete in orizzontale su smartphone).</p>
+  <div id="common-games-box"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3 style="font-size:20px;margin-bottom:6px">2. Giochi Specifici di Tappa (Alloggi, Ristoranti, Musei &amp; Attesa)</h3>
+  <div class="base" style="margin-top:6px"><b>Regola del Torneo:</b> le <b>stelle (1–5)</b> di alloggi e ristoranti valutano l'esperienza sul posto (dove la qualità del cibo o della camera non dipende dai viaggiatori) e restano un gioco qualitativo a parte; i <b>punti numerici</b> della matrice comune e delle sfide specifiche determinano la classifica ufficiale Paolo vs Nadia.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+    <span class="seg" role="group" aria-label="Filtro giochi specifici">
+      <button type="button" aria-pressed="true" data-specfilter="all">Tutte le giornate (G1–G14)</button>
+      <button type="button" aria-pressed="false" data-specfilter="cur">Solo giornata attiva nell'itinerario</button>
+    </span>
+  </div>
+  <div id="specific-games-box"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3 style="font-size:20px">3. Passaporto Timbri <span id="stc" style="color:var(--mu);font-size:15px"></span></h3>
+  <div class="pass" id="pass"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h3 style="font-size:20px;margin-bottom:8px">4. Classifica Ufficiale Paolo vs Nadia</h3>
+  <div class="wrap"><table class="score"><thead><tr><th>Categoria di Gioco</th><th>Paolo</th><th>Nadia</th></tr></thead><tbody id="sum"></tbody></table></div>
+  <p id="lead" class="big" style="text-align:center;margin:12px 0 0"></p>
+</div>
+<p style="text-align:center"><button type="button" class="btn o" id="reset">Azzera timbri, punti e note</button></p>
+</div>
+</section>
+<div class="jag"></div>
+
+<section id="mappa" style="max-width:1000px">
+<h2>La mappa a due livelli</h2>
+<p class="lead">Il livello 1 mostra le basi e gli spostamenti principali. Il livello 2 aggiunge le escursioni, ciascuna collegata alla sua base: La Baie, per esempio, parte da Saguenay. Toccate o selezionate un punto per i dettagli.</p>
+<p style="text-align:center"><span class="seg" role="group"><button type="button" aria-pressed="true" data-m="both">Entrambi</button><button type="button" aria-pressed="false" data-m="l1">Livello 1 · Basi</button><button type="button" aria-pressed="false" data-m="l2">Livello 2 · Escursioni</button></span></p>
+<div class="card"><svg id="map" data-m="both" viewBox="0 0 960 520" style="width:100%;height:auto" role="img" aria-label="Mappa schematica del viaggio"></svg>
+<div id="mapinfo" class="base" style="margin-bottom:0">Toccate una tappa. Mappa schematica non in scala: Dublino e Parigi restano fuori dal disegno.</div></div>
+</section>
+<div class="jag"></div>
+
+<section id="audio">
+<h2>Audioguide offline</h2>
+<p class="lead">Una breve guida parlata per ogni giornata, letta dalla voce del vostro telefono, senza connessione. Mettete le cuffie e partite.</p>
+<p style="text-align:center"><button type="button" class="btn o" id="stopaudio">⏹ Ferma la lettura</button></p>
+<div id="audiolist" style="display:grid;gap:10px"></div>
+<p id="noaudio" class="base" hidden>Il vostro browser non offre la lettura vocale: i testi restano comunque leggibili qui sopra.</p>
+</section>
+<div class="jag"></div>
+
+<section id="alloggi">
+<h2>Alloggi &amp; trasporti</h2>
+<p class="lead">Codici, contatti diretti, orari e indirizzi verificati. Gli indirizzi si aprono nell'app mappe.</p>
+<div class="card wrap"><h3 style="font-size:20px;margin-bottom:8px">Dove dormite</h3><table><thead><tr><th>Struttura &amp; Contatti</th><th>Notti</th><th>Conferma</th><th>Check-in / out</th></tr></thead><tbody id="tbl-hotel"></tbody></table></div>
+<div class="card wrap" style="margin-top:14px"><h3 style="font-size:20px;margin-bottom:8px">Come vi spostate</h3><table><thead><tr><th>Mezzo</th><th>Data e orari</th><th>Codice</th></tr></thead><tbody id="tbl-trans"></tbody></table>
+</div>
+</section>
+<div class="jag"></div>
+
+<section id="budget">
+<h2>Budget &amp; spese</h2>
+<p class="lead">Tutti gli importi sono modificabili e salvati sul telefono. Per le voci in CAD potete usare il tasso medio, inserire il tasso della singola transazione oppure inserire entrambi gli importi (CAD ed EUR addebitato) per calcolare il cambio reale.</p>
+<div class="card wrap">
+<div class="fx-panel">
+  <label for="fx-global"><b>Tasso di cambio medio (default):</b> 1 CAD = <input type="number" id="fx-global" step="0.0001" min="0.01" value="0.66"> EUR</label>
+  <span style="font-size:12px;color:var(--mu)">Modificabile in qualsiasi momento: aggiorna tutte le righe impostate su «CAD (tasso medio)».</span>
+</div>
+<table><thead><tr><th>Voce</th><th>Modalità / Importo</th><th>Cambio &amp; Controvalore EUR</th><th>Note</th></tr></thead><tbody id="tbl-bud"></tbody></table>
+<div id="bud-tot" class="base" style="margin-top:12px;margin-bottom:0;font-weight:700"></div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 style="font-size:20px;margin-bottom:6px">Altre spese sul momento (Matrice G1 – G14)</h3>
+  <p style="font-size:13px;color:var(--mu);margin:0 0 10px">Inserite qui le spese giornaliere sul posto per <b>Pranzi</b>, <b>Cene</b>, <b>Spuntini</b> e <b>Attrazioni</b> (in CAD, convertite automaticamente in EUR con il tasso medio impostato sopra e sommate al totale complessivo).</p>
+  <div id="spot-exp-box"></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:20px">Spese in loco e cauzioni da tenere a mente</h3><ul><li>Basilica di Notre-Dame: circa 16 CAD a persona.</li><li>Traghetto Québec–Lévis: 4,25 CAD a tratta.</li><li>La Pulperie de Chicoutimi: 19 CAD adulti.</li><li>Pattini a Place D'Youville: 8–10 CAD · crazy carpet: circa 5 CAD · scivolo Au 1884: circa 5 CAD.</li><li>Musée Huron-Wendat: visita libera 16–17 CAD + tasse; audioguida 19,69 CAD + tasse.</li><li>Noleggio ciaspole (Parc national de la Jacques-Cartier): tariffa indicativa Sépaq ~15–20 CAD a persona sul posto (riconsegna entro le 15:45).</li><li>Cauzioni &amp; extra al banco: deposito Hertz <b>469,98 CAD</b> + cauzione carburante su carta di credito fisica intestata a Paolo (franchigia danni/furto 671,40 CAD); conducente aggiuntivo Hertz <b>75,00 €</b> (già incluso nella tabella sopra); cauzione Hôtel AtypiQ <b>150 CAD</b> (bloccata al check-in e rilasciata al check-out); parcheggio pubblico vicino al Manoir Sherbrooke 20–25 CAD/giorno.</li></ul></div>
+</section>
+<div class="jag"></div>
+
+<section id="emergenze">
+<h2>Emergenze &amp; contatti</h2>
+<p class="lead">Un tocco per chiamare. Tutti i numeri sono salvati offline sul telefono.</p>
+<div class="grid">
+<div class="card"><h3 style="font-size:18px">🚨 Emergenze Canada (H24)</h3><p>Polizia / Sûreté du Québec, Ambulanza, Vigili del Fuoco (priorità assoluta in caso di incidente o pericolo)</p><a class="btn sos" href="tel:911">📞 911</a></div>
+<div class="card"><h3 style="font-size:18px">🇪🇺 Emergenze Europa (H24)</h3><p>Numero unico europeo (Italia, Irlanda, Francia)</p><a class="btn sos" href="tel:112">📞 112</a></div>
+<div class="card"><h3 style="font-size:18px">🇮🇹 Unità di Crisi Farnesina (H24)</h3><p>Ministero degli Esteri Roma — attivo 24/7 per emergenze gravi all'estero</p><a class="btn" href="tel:+390636225">📞 +39 06 36225</a></div>
+</div>
+
+<div class="card alert" style="margin-top:14px">
+<h3 style="font-size:20px;margin-bottom:8px">🏥 Assicurazione Sanitaria &amp; Viaggio — Heymondo (Polizza HEY2710023)</h3>
+<p><b>Prodotto:</b> Heymondo – Viaggio Premium (IMA Italia Assistance S.p.A.) + AirHelp Plus · <b>Validità:</b> 28/12/2026 – 08/01/2027 (Canada)</p>
+<p><b>Assicurati:</b> Nadia Provenza (Contraente · C.F. PRVNDA94S48G273F · Tel. +39 340 940 0072) · Paolo Boggio (C.F. BGGPLA89P14D208E)</p>
+<p><a class="btn sos" style="font-size:16px" href="tel:+390224128782">📞 Centrale Operativa H24: +39 02 2412 8782</a></p>
+<ul>
+<li><b>Regola obbligatoria:</b> chiamare la Centrale Operativa <b>sempre prima</b> di recarsi in Pronto Soccorso/ricovero o sostenere spese mediche &gt; 500 € per aprire la pratica e attivare il pagamento diretto (senza contatto preventivo non è previsto rimborso ospedaliero). In alternativa usare l'<b>App Heymondo</b> (chiamata VoIP gratuita, chat medica 24/7, videoconsulto).</li>
+<li><b>Massimali inclusi (per persona):</b> spese mediche/ospedaliere Canada <b>illimitate</b> (franchigia 75 €; odontoiatriche urgenti 1.000 €, farmaceutiche 3.000 €); trasporto/rientro sanitario illimitato; ricerca e salvataggio 10.000 €; <b>Sport d'Avventura inclusi</b> (ciaspole e pattinaggio Gruppo B; escluso fuoripista); bagaglio 4.000 € (ritardo &gt; 8h: 600 €; rifacimento documenti 500 €); interruzione viaggio 3.000 €; ritardo volo &gt; 8h: 75 € ogni 8h (max 300 €); RC 150.000 €.</li>
+<li><b>Rimborsi e reclami:</b> denuncia sinistri entro 15 gg su <a href="http://www.heymondo.sinistri.imaitalia.it/" target="_blank" rel="noopener">heymondo.sinistri.imaitalia.it</a> / <code>sinistri.heymondo@imaitalia.it</code> / Ufficio rimborsi <a href="tel:+390224128788">+39 02 2412 8788</a> (lun, mer, ven 09:00–12:00 e 14:00–17:00). Reclami voli AirHelp Plus (&gt; 3h ritardo / cancellazioni): <a href="https://app.airhelp.com/partners/heymondo_italy?lang=it" target="_blank" rel="noopener">Portale AirHelp Heymondo</a>.</li>
+</ul>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3 style="font-size:20px;margin-bottom:8px">🏛️ Rete Consolare Italiana per Tappa (Ontario &amp; Québec)</h3>
+<p style="font-size:13px;color:var(--mu)">I cellulari di emergenza sono attivi solo per gravi e comprovate emergenze (incidenti, arresti, ricoveri urgenti, furto/smarrimento passaporto a ridosso del rientro). Per rilascio Documento di Viaggio Provvisorio (ETD) servono denuncia alla polizia locale, 2 fototessere e biglietto aereo di rientro.</p>
+<ul>
+<li><b>Tappa 1 — Ontario (Toronto &amp; Niagara, 28–30 dic) · Consolato Generale d'Italia a Toronto:</b><br>Emergenza: <a href="tel:+14164563355">+1 416-456-3355</a> (feriali 16:00–21:00; weekend/festivi 08:00–21:00) · Centralino: <a href="tel:+14169771566">+1 416-977-1566</a> (lun–ven 10:00–12:00) · Indirizzo: <a href="https://maps.google.com/?q=136+Beverley+Street,+Toronto,+ON+M5T+1Y5" target="_blank" rel="noopener">136 Beverley Street, Toronto, ON M5T 1Y5</a>.</li>
+<li><b>Tappa 2 — Québec (Montréal, Québec City, Saguenay, Stoneham, 30 dic – 8 gen) · Consolato Generale d'Italia a Montréal:</b><br>Emergenza: <a href="tel:+15142409991">+1 514-240-9991</a> (feriali 17:00–21:00; weekend/festivi 09:00–21:00) · Centralino: <a href="tel:+15148498351">+1 514-849-8351</a> · Indirizzo: <a href="https://maps.google.com/?q=3489+Rue+Drummond,+Montr%C3%A9al,+QC+H3A+1S1" target="_blank" rel="noopener">3489 Rue Drummond, Montréal, QC H3A 1S1</a>.</li>
+<li><b>Appoggio informativo a Québec City (Consolato Onorario — non emette passaporti):</b><br>Tel: <a href="tel:+14185299801">+1 418-529-9801</a> · Email: <code>quebec.onorario@esteri.it</code> · Indirizzo: <a href="https://maps.google.com/?q=564+Avenue+Murray,+Qu%C3%A9bec,+QC+G1S+4T7" target="_blank" rel="noopener">564 Avenue Murray, Québec, QC G1S 4T7</a>.</li>
+<li><b>Riferimento Generale · Ambasciata d'Italia a Ottawa:</b><br>Emergenza: <a href="tel:+16137962283">+1 613-796-2283</a> (chiusura, weekend e festivi) · Centralino: <a href="tel:+16132322401">+1 613-232-2401</a>.</li>
+</ul>
+</div>
+
+<div class="card alert" style="margin-top:14px">
+<h3 style="font-size:20px;margin-bottom:8px">🚙 Viabilità Invernale &amp; Soccorso Stradale (Route 175 / Saguenay / Hertz)</h3>
+<ul>
+<li><b>Hertz Assistenza Stradale H24 (USA e Canada):</b> <a class="btn" style="padding:5px 10px;font-size:13px" href="tel:+18006545060">📞 +1 800-654-5060</a> (chiamare per primi in caso di guasto per non invalidare le coperture · Servizio Clienti Canada: <a href="tel:+18887776095">+1 888-777-6095</a> · Assistenza Booking noleggio: <a href="tel:+390687505504">+39 068 750 5504</a>).</li>
+<li><b>Dati da tenere pronti prima di chiamare Hertz:</b> prenotazione <code>789825592</code> / conferma Hertz <code>L781E29C3B8</code>, numero contratto (Rental Agreement), targa, modello, colore e km/uscita Route 175.</li>
+<li><b>Check al ritiro auto (4 gennaio, 44 Côte du Palais, Tel. <a href="tel:+14186941224">+1 418 694 1224</a>):</b> verificare pneumatici invernali obbligatori in Québec (simbolo montagna/fiocco di neve), raschietto ghiaccio e liquido antigelo; valutare al banco la <i>Premium Emergency Roadside Service (PERS)</i> (copre batteria gelata, forature, chiavi chiuse e traino neve sulla Route 175).</li>
+<li><b>Québec 511 (Condizioni stradali e chiusure H24):</b> <a href="tel:511">511</a> oppure <a href="tel:+18883550511">+1 888-355-0511</a>. Prima di imboccare la Route 175: fare il pieno (pochi distributori nei Laurentides), scaricare mappe offline (tratti senza campo) e tenere acqua, snack e abbigliamento pesante nell'abitacolo.</li>
+<li><b>Soccorso alternativo:</b> CAA-Québec <a href="tel:+18002224357">+1 800-222-4357</a> / <a href="tel:+18006869243">+1 800-686-9243</a> (verificare reciprocità tessera ACI <i>Show Your Card!</i>) · Carro attrezzi H24 area Saguenay (S.O.S. Remorquage): <a href="tel:+14188181818">+1 418-818-1818</a>.</li>
+</ul>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3 style="font-size:20px;margin-bottom:8px">🏨 Contatti Diretti Alloggi, Noleggio &amp; Compagnie</h3>
+<ul>
+<li><b>Manoir Sherbrooke (Montréal, 30 dic – 1 gen):</b> <a href="tel:+15148450915">+1 514 845 0915</a> · Conf. <code>6987.646.253</code> (PIN <code>2066</code>).</li>
+<li><b>Gîte du Haut des Arbres (Saguenay, 4 – 7 gen):</b> <a href="tel:+14188154667">+1 418 815 4667</a> · Conf. <code>6542.318.596</code> (PIN <code>9243</code>) — avvisare dell'arrivo tra le 16:00 e le 17:00.</li>
+<li><b>Assistenza Booking.com H24 (tutti gli alloggi):</b> <a href="tel:+390223331342">+39 02 233 31 342</a>.</li>
+<li><b>Hertz Riconsegna Aeroporto YQB (8 gen 16:30):</b> <a href="tel:+14188711571">+1 418 871 1571</a> (507 Rue Principale Suite 119).</li>
+<li><b>Air Transat Assistenza:</b> Canada <a href="tel:+18778726728">+1 877 872 6728</a> · Europa <a href="tel:0080087267283">00800 87 26 72 83</a>.</li>
+<li><b>In caso di imprevisto:</b> carta persa/rubata → bloccatela subito dall'app banca; ritardo TS 116 a Parigi → saltate Les Halles e andate diretti a Gare de Lyon (biglietto Serenità modificabile fino alla partenza con adeguamento tariffario).</li>
+</ul>
+</div>
+</section>
+<footer>Grande Nord Canadese · 27 dic 2026 – 9 gen 2027 · Salvate questo file sul telefono: funziona senza Internet.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const mp=q=>'https://maps.google.com/?q='+encodeURIComponent(q);
+const safeNum=v=>{const n=parseFloat(String(v==null?'':v).replace(',','.'));return Number.isFinite(n)&&n>=0?n:0};
+
+let S={schemaVersion:3,st:{},v:{},n:{},pk:{},fxRate:0.66,bud:[],spotExp:{},printSize:'A4',nosnow:false};
+try{
+  const raw=JSON.parse(localStorage.getItem('canada27')||'{}');
+  if(raw.schemaVersion===3){
+    S=Object.assign(S,raw);
+    if(!S.spotExp||typeof S.spotExp!=='object')S.spotExp={};
+  }else{
+    S.pk=raw.pk||{};
+    S.nosnow=!!raw.nosnow;
+    if(Array.isArray(raw.bud))S.bud=raw.bud;
+    if(raw.fxRate)S.fxRate=raw.fxRate;
+    if(raw.st)S.st=raw.st;
+    if(raw.n)S.n=raw.n;
+  }
+}catch(e){console.warn('[Canada27][Storage]',e.name)}
+const save=()=>{try{localStorage.setItem('canada27',JSON.stringify(S))}catch(e){console.warn('[Canada27][Save]',e.name)}};
+
+/* ---------- Timbri: un disegno diverso per ogni giornata ---------- */
+const ICON=[
+'M3 15l18-9-5 14-4-5-4 4zM12 15l4-5',                         /*1 aereo*/
+'M12 2v20M9 22h6M9 11h6v-3H9zM11 2h2M10 8l-1-2M14 8l1-2',     /*2 CN Tower*/
+'M2 9q10-6 20 0M5 9v4M9 9v6M13 9v5M17 9v6M2 19q3-2 5 0t5 0 5 0 5 0', /*3 cascate*/
+'M4 5h16v11H4zM4 11h16M8 19l-2 2M16 19l2 2M8 14h.01M16 14h.01', /*4 treno*/
+'M12 3a8 8 0 100 16 8 8 0 000-16M12 3v16M4 11h16M6 5l12 12M18 5L6 17M9 22l3-3 3 3', /*5 ruota*/
+'M4 21V10l3-3V4l2 3 3-4 3 4 2-3v3l3 3v11zM10 21v-5h4v5', /*6 castello*/
+'M2 21l7-13 4 6 3-4 6 11zM9 3v5M12 3v4',                      /*7 pain de sucre*/
+'M2 15h20l-3 5H5zM7 15V9h10v6M12 9V4',                        /*8 traghetto*/
+'M3 20a9 9 0 0118 0zM12 11v9M7 15h10M12 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z', /*9 hotel de glace*/
+'M12 3l8 18H4zM12 3v18M9 21l3-7 3 7M10 3l-2-2M14 3l2-2', /*10 tenda innu*/
+'M4 12l8-7 8 7v7H4zM10 19v-4h4v4M2 22h20M7 12h.01M17 12h.01M3 22l2-1M21 22l-2-1', /*11 casetta sul ghiaccio*/
+'M12 3c4 0 6 5 6 9s-2 9-6 9-6-5-6-9 2-9 6-9zM8 9h8M8 13h8M8 17h8M12 3v18', /*12 ciaspola*/
+'M2 19q10-16 20 0zM2 19h20M12 7v12M7 19q0-6 5-9M17 19q0-6-5-9', /*13 maison longue*/
+'M12 2v4M9 22l3-16 3 16M10 16h4M8 22h8M9.5 11h5M7 22h10' /*14 Eiffel*/
+];
+function stamp(n){const r=((n*7)%13)-6;return `<svg viewBox="0 0 48 48" style="transform:rotate(${r}deg)" aria-label="Timbro giorno ${n}"><circle cx="24" cy="24" r="22" fill="none" stroke="var(--ember)" stroke-width="2"/><circle cx="24" cy="24" r="19" fill="none" stroke="var(--ember)" stroke-width="1" stroke-dasharray="2 2"/><g transform="translate(12 11) scale(.98)" fill="none" stroke="var(--ember)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[n-1]}"/></g><text x="24" y="43" text-anchor="middle" font-size="7" font-weight="700" fill="var(--ember)">G${n}</text></svg>`}
+
+/* ---------- Dati delle giornate ---------- */
+const D=[
+{n:1,date:"Dom 27 dic 2026",t:"Torino–Dublino, la rincorsa all'Atlantico",mood:"Un volo breve e una notte di sosta per partire riposati.",
+base:"Crowne Plaza Dublin Airport · Northwood Park, Dublin 9 · conferma #87178663 (€ 118,34) · check-in 16:00, check-out 28 dic entro le 12:00",
+maps:[["Crowne Plaza Dublin Airport","Crowne Plaza Dublin Airport, Northwood Park, Dublin 9"],["Omni Park Shopping Centre","Omni Park Shopping Centre Dublin"]],
+s:[["09:35","Ryanair FR3619 Torino (TRN) → Dublino (DUB), arrivo 11:05. Prenotazione WYL6VX (€ 210,35): Paolo con bagaglio da 23 kg e priorità, Nadia con priorità e 2 bagagli a mano.","t"],
+["11:05","Transfer al Crowne Plaza. Se arrivate prima delle 16:00 chiedete il deposito bagagli."],
+["Pomeriggio","Riposo o una breve uscita: l'obiettivo è arrivare freschi al volo intercontinentale. Verificate attivazione primo pacchetto dati iliad (5 GB) sul Telefono 1 e dati disattivati sul Telefono 2."],
+["Sera","Cena presto: delivery in camera oppure Nando's all'Omni Park Shopping Centre.","f"],
+["Domani","Air Canada AC 801 dal Terminal 1 alle 09:00: preparate i bagagli la sera prima."]],
+b:"Nessuna spesa al supermercato: pasto e spuntino sono inclusi sul volo AC 801.",
+a:"Benvenuti a Dublino, la città che Joyce ha raccontato passo dopo passo. Voi vedrete soprattutto l'aeroporto e un letto ben meritato, e va benissimo così. Domani vi aspetta l'Atlantico e, dall'altra parte, un inverno vero.",
+g:["L:Crowne Plaza Dublin Airport|Anti-Jetlag","R:Nando's|Indice Peri-Peri","O:Aeroporto di Torino e Dublino|Avvistamenti in Transito: viaggiatore più attrezzato per il freddo","B:Foto specchio alla partenza e Capsula delle Aspettative"]},
+{n:2,date:"Lun 28 dic 2026",t:"Toronto: murales, miniature e lobster roll",mood:"Atterrate in Nord America e in sette ore avete già mangiato, camminato e pattinato con lo sguardo.",
+base:"The Clarence Park Hostel · 7 Clarence Square · #649NPUZCBG · check-in 15:00, check-out 30 dic entro le 11:00 · 344,96 CAD (saldo 172,48 CAD da versare). Volo AC 801: Nadia 22QQZS (tkt 0142339304720), Paolo 22PLQO (tkt 0142339304721).",
+maps:[["Clarence Park Hostel","7 Clarence Square, Toronto"],["Pocket Planet Canada","10 Dundas St E, Toronto"],["Market Street Catch","14 Market St, Toronto"],["Graffiti Alley","Graffiti Alley Rush Lane Toronto"],["Nathan Phillips Square","Nathan Phillips Square Toronto"]],
+s:[["11:10","Atterraggio a Toronto-Pearson T1 (Air Canada AC 801). Dopo immigrazione e bagagli: UP Express fino a Union Station (25 min) e 10 min a piedi fino al 7 Clarence Square. Arrivo tra le 12:45 e le 13:30.","t"],
+["13:00","Versione A, l'ostello accetta i bagagli: deposito, poi pranzo con Peameal Bacon Sandwich verso Spadina Ave / Kensington o Queen / King W.","f"],
+["14:00","Giro ad anello: CN Tower, Rogers Centre e Roundhouse Park → Graffiti Alley (Rush Lane) → Queen St W e Osgoode Hall → Nathan Phillips Square, con la scritta TORONTO."],
+["15:15","Pocket Planet Canada, 10 Dundas St E: due ore piene, 2 biglietti Flex (rif. 158781669, 74,58 CAD)."],
+["17:15","Old Town e Distillery District: Flatiron / Gooderham Building, St. James Cathedral, luci serali. Con il freddo, calcolate bene i tempi di cammino tra Dundas, Distillery e Market St."],
+["19:15","Cena al Market Street Catch (14 Market St, aperto 11:00–22:00): Lobster Roll.","f"],
+["20:30","Rientro lungo Front St W, con Union Station e il Fairmont Royal York illuminati."]],
+v:["Versione B1 (nessun deposito prima delle 15:00, ma avete fame): pranzo comodo con i bagagli 13:15–14:45 vicino all'ostello, check-in alle 15:00, Graffiti Alley → Queen St W → Osgoode Hall → Nathan Phillips 15:15–16:30, Pocket Planet 16:30–18:30, Old Town e Distillery 18:30–20:00, cena e rientro 20:15–21:15.","Versione B2 (nessun deposito e nessuna fame): attesa al caldo 13:15–14:50 nella lounge dell'ostello, a The Well (Front St W &amp; Spadina), nel PATH o da Tim Hortons con Timbits; poi check-in e stesso programma di B1. Il peameal si recupera il 29 o il 30."],
+b:"Nel pomeriggio, spesa per le colazioni e i pranzi al sacco del 29 e del 30 dicembre.",
+a:"Toronto nasce nel 1793 come Town of York. Oggi più della metà dei suoi abitanti è nata altrove, e si sente: in un solo isolato passate da un murale a un panino di peameal bacon. Il Distillery District, con i mattoni vittoriani illuminati, è il posto giusto per cominciare a credere di essere in Canada.",
+g:["R:Pranzo Peameal Bacon|Morso Canadese #1","M:Pocket Planet Canada|Caccia al Mini-Mondo: bandierine canadesi, una scena divertente in miniatura, un mezzo di trasporto minuscolo","R:Market Street Catch|Effetto Oceano","O:Toronto|Graffiti Alley: murale più esplosivo, persona più chic;Nathan Phillips Square: pattinatore più elegante, persona più imbacuccata;Distillery District: angolo più romantico, insegna più originale"]},
+{n:3,date:"Mar 29 dic 2026",t:"Niagara: cascate, centrale elettrica e fuochi d'artificio",mood:"Una lunga giornata d'acqua e luci, con tre cambi di mezzo da incastrare con cura.",
+base:"Rientro a The Clarence Park Hostel (#649NPUZCBG, check-out 30 dic entro le 11:00). Ordini Niagara Parks: #189455689 (GO + WEGO 24 h, 68,00 CAD) e #189456127 (Power Station + Tunnel, 74,02 CAD).",
+maps:[["Niagara Falls Bus Terminal","Niagara Falls Bus Terminal"],["Table Rock Centre","Table Rock Welcome Centre Niagara Falls"],["Niagara Parks Power Station","Niagara Parks Power Station"]],
+s:[["08:15","Uscita dall'ostello entro le 08:15–08:20.","t"],
+["08:47","Treno GO LW da Union Station → Burlington GO 09:48 → bus GO 12B delle 09:58 → Niagara Falls Bus Terminal alle 10:58.","t"],
+["11:15","Attivate il WEGO Bus 24 h (Red/Blue Line). Passeggiata da Queen Victoria Park a Table Rock: Horseshoe, American e Bridal Veil con la luce del giorno. Pranzo al sacco su una panchina panoramica, al Table Rock Centre o sul WEGO.","f"],
+["14:30","Niagara Parks Power Station + Tunnel: sala turbine, ascensore nel tunnel di 670 m e piattaforma ai piedi delle cascate. Ultimo turno diurno alle 17:00."],
+["17:00","Winter Festival of Lights al buio lungo Queen Victoria Park."],
+["18:15","Versione A: pausa al caldo (Table Rock Centre, Clifton Hill o WEGO) con cena al sacco, poi ultimo giro tra le luci. Versione B: cena veloce al ristorante tra Clifton Hill e Victoria Avenue dalle 19:00, uscita tassativa alle 19:45.","f"],
+["19:45","Posizionatevi tra Rainbow Bridge e Table Rock / Queen Victoria Park."],
+["20:00","Fuochi d'artificio sulle cascate (10 minuti)."],
+["20:15","Subito al WEGO per il Bus Terminal: servono 15–20 minuti di margine. Bus GO 12 alle 21:31 → Burlington 22:57 → treno 23:12 → Toronto Union alle 00:15.","t"]],
+b:"A Niagara, in un supermercato: pranzo al sacco del 30 dicembre per il treno VIA 62. Niente acquisti a bordo.",
+a:"Le cascate del Niagara nacquero circa dodicimila anni fa, quando i ghiacciai si ritirarono. In inverno la nebbia gelata incrosta ringhiere e rami di cristalli. Dentro la Power Station capirete come l'acqua sia diventata elettricità. Poi le luci e, alle otto, i fuochi.",
+g:["M:Niagara Parks Power Station|Caccia all'Ingegnere: l'ingranaggio più scenografico, il punto più vicino al ruggito dell'acqua, un dettaglio storico di inizio Novecento","R:Cena a Niagara|Velocità da Pit-Stop","O:Niagara Parkway e Table Rock|Sculture di Ghiaccio: ringhiera o roccia più incrostata, turista più temerario;Impermeabile o cappuccio più improvvisato","L:The Clarence Park Hostel|Sopravvivenza in Centro"]},
+{n:4,date:"Mer 30 dic 2026",t:"Treno per Montréal, Mont-Royal e pub sportivo",mood:"Cinque ore di treno, poi la montagna in mezzo alla città e una cena con la poutine.",
+base:"Manoir Sherbrooke · 157 Rue Sherbrooke Est (Tel. +1 514 845 0915) · conferma 6987.646.253, PIN 2066 · 379,36 CAD · notte 1 di 2, colazione inclusa · check-in dalle 16:00, check-out 1° gen entro le 11:00 · scale per i piani alti",
+maps:[["Manoir Sherbrooke","157 Rue Sherbrooke Est, Montréal"],["Esplanade Tranquille","Esplanade Tranquille Montréal"],["Chez Miller L'ORIGINAL","1840 Rue Atateken, Montréal"]],
+s:[["08:32","VIA Rail #62 Toronto Union → Montréal Central, arrivo 14:00. Prenotazione MCZ3M2, carrozza 4, posti 5C (Paolo) e 5D (Nadia). Pranzo al sacco a bordo tra le 12:30 e le 13:30, senza acquistare dal servizio del treno.","t"],
+["14:00","Arrivo e trasferimento con mezzi urbani STM. Al Manoir entro le 15:00 per il deposito bagagli; il check-in ufficiale è alle 16:00.","t"],
+["15:30","Parc du Mont-Royal finché c'è luce, poi le vie del Plateau con le scale esterne in ferro battuto."],
+["17:30","Quartier des Spectacles ed Esplanade Tranquille: pista ghiacciata e Pavillon Tranquille (Le Grand Salon / Le Repaire) per scaldarvi."],
+["19:00","Cena su Rue Saint-Denis: La Poutinerie – Smash Burger (3634) oppure Ô'Brochettes (2018). Non prenotano, scegliete sul posto.","f"],
+["21:00","Dopocena a Chez Miller | L'ORIGINAL (1840 Rue Atateken, ~17 min a piedi), prima di rientrare al Manoir.","f"]],
+p:"Gelo pungente o vento forte: accorciate il Mont-Royal e andate prima al caldo nel Pavillon Tranquille o lungo Rue Saint-Denis.",
+b:"Al rientro, in un market o dépanneur: acqua e uno snack o panino per il treno VIA 22 del 1° gennaio. Chiedete alla reception l'orario della colazione.",
+a:"Montréal fu fondata nel 1642 come Ville-Marie. Il Mont-Royal fu disegnato da Frederick Law Olmsted, lo stesso architetto del Central Park. Qui si parla francese, si mangia poutine con il formaggio che scricchiola e si tifa Canadiens: lasciatevi contagiare.",
+g:["T","O:Parc du Mont-Royal e Plateau|Scale e Quattro Zampe: scala esterna più scenografica, cane meglio equipaggiato, scoiattolo più intraprendente","R:La Poutinerie / Ô'Brochettes|Scricchiolio e Calore","R:Chez Miller|Tifo e Atmosfera Pub"]},
+{n:5,date:"Gio 31 dic 2026",t:"Capodanno a Montréal: RÉSO, basilica, ruota e Grand Minuit",mood:"Sotto terra al mattino, sul porto a mezzanotte.",
+base:"Manoir Sherbrooke (notte 2 di 2, colazione inclusa, Tel. +1 514 845 0915). Cena prenotata al 3 Brasseurs Saint-Paul, 105 Rue Saint-Paul E, alle 19:30 per 2 · ID B117-5A3A-FA55-7D8A · tariffa regolare, il coupon Tuango non vale.",
+maps:[["3 Brasseurs Saint-Paul","105 Rue Saint-Paul Est, Montréal"],["Basilique Notre-Dame","Basilique Notre-Dame de Montréal"],["La Grande Roue","La Grande Roue de Montréal"],["Jacques Cartier Pier","Quai Jacques-Cartier Montréal"]],
+s:[["Mattina","Colazione al Manoir, poi la rete sotterranea RÉSO verso il centro storico."],
+["Metà mattina","Spuntino con i bagel di Montréal da St-Viateur o Fairmount, con cream cheese o salmone affumicato.","f"],
+["Pranzo","Scelta libera tra RÉSO e Vieux-Montréal: smoked meat da Schwartz's, Dunn's o Reuben's, poutine o zuppa (soupe aux pois, soupe à l'oignon). Restate leggeri per la cena.","f"],
+["Pomeriggio","Basilica di Notre-Dame (~16 CAD, 9:00–16:00, ultimo ingresso 15:30/16:00), strade del Vieux-Montréal, Clock Tower e giro su La Grande Roue (verificate l'orario di chiusura del 31)."],
+["19:30","Cena al 3 Brasseurs Saint-Paul.","f"],
+["22:00","A piedi al Jacques Cartier Pier per il Grand Minuit: ingresso gratuito dalle 19:30, concerti e conto alla rovescia. Rientro a piedi al Manoir dopo mezzanotte."]],
+p:"Freddo estremo: sostate al Pier solo gli ultimi 45–60 minuti prima di mezzanotte, restando al caldo in un locale dopo cena. Controllate in anticipo gli orari festivi del 31 dicembre di Basilica e Grande Roue, e se metro e bus restano attivi dopo il Grand Minuit: il piano base prevede il rientro a piedi al Manoir, da valutare con freddo e folla.",
+b:"Nessuna spesa necessaria: lo spuntino per il treno è già stato preso il 30 e la colazione è inclusa.",
+a:"Oggi è l'ultimo giorno dell'anno. Sotto i vostri piedi c'è il RÉSO, la città sotterranea nata negli anni Sessanta. In superficie, i bagel cotti nel forno a legna, il blu profondo della basilica di Notre-Dame e, a mezzanotte, il San Lorenzo che si accende di festa.",
+g:["R:Bagel di Montréal|Forno a Legna e Morbidezza","M:Basilica di Notre-Dame|Caccia alla Luce Blu: sfumature di blu, dettagli dorati, figure e intagli nel legno","O:Vieux-Montréal e Old Port|Contrasti sul Fiume: dettaglio in pietra più antico, vista più bella sul San Lorenzo","R:3 Brasseurs Saint-Paul|Brindisi di Fine Anno","L:Manoir Sherbrooke|Gradino con Carattere"]},
+{n:6,date:"Ven 1° gen 2027",t:"Treno per Québec City e primo giro nella città vecchia",mood:"Il Jour de l'An è lento e ovattato: la città è tutta per voi.",
+base:"Hôtel AtypiQ · 109 Rue Sainte-Anne, Québec G1R 3X6 · camera ATYPIQ (Leclerc) · conferma #649SSP3Y22 · 459,12 CAD (notti 1–3) · check-in 16:00, check-out 4 gen entro le 12:00 · cauzione 150 CAD · niente alcol esterno nelle aree comuni",
+maps:[["Hôtel AtypiQ","109 Rue Sainte-Anne, Québec"],["Château Frontenac","Château Frontenac Québec"],["Le Buffet de l'Antiquaire","95 Rue Saint-Paul, Québec"],["Gare du Palais","Gare du Palais Québec"]],
+s:[["08:36","VIA Rail #22 Montréal Central → Québec Gare du Palais, arrivo 11:47. Prenotazione MCZ3M2, carrozza 3, posti 13C (Paolo) e 13D (Nadia). Pranzo al sacco a bordo o appena arrivati.","t"],
+["11:47","Versione A, l'hotel accetta subito i bagagli: salita alla Haute-Ville fino a Sainte-Anne, consegna in reception e controllo della cucina condivisa. Versione B, nessun deposito prima delle 16:00: attesa alla Gare du Palais o nella lounge dell'AtypiQ (taxi 10–12 CAD), poi passeggiata pianeggiante verso Rue Saint-Paul e il Vieux-Port.","t"],
+["13:15","Giro senza pesi nella Haute-Ville: Place d'Armes, Château Frontenac, Terrasse Dufferin, Basilique-Cathédrale, Rue du Trésor, Rue Saint-Jean e Rue Saint-Louis."],
+["16:00","Check-in e sistemazione in camera."],
+["17:00","Discesa a Petit-Champlain e Place Royale al tramonto."],
+["19:00","Cena: cucina condivisa se utilizzabile, oppure Le Buffet de l'Antiquaire (95 Rue Saint-Paul, non prenotabile) o un locale aperto.","f"]],
+b:"Il 1° o il 2 gennaio, spesa mirata lungo Rue Saint-Jean (Épicerie Européenne, Intermarché, Couche-Tard: verificate le aperture): cene e pranzi al sacco del 2, 3 e 4 gennaio.",
+a:"Québec City fu fondata da Champlain nel 1608, ed è l'unica città a nord del Messico con le mura ancora complete. Il Château Frontenac è l'hotel più fotografato del mondo. Il primo gennaio la città è lenta e ovattata: camminate in silenzio sulla neve.",
+g:["T","O:Haute-Ville e Petit-Champlain|Atmosfera da Fiaba: il vicolo più raccolto, la persona più elegante tra i bastioni","R:Cena a Québec|Sapore di Casa Québécoise"]},
+{n:7,date:"Sab 2 gen 2027",t:"Montmorency in autobus e neve alle Piane di Abramo",mood:"Una cascata più alta del Niagara al mattino, slittini e pattini nel pomeriggio.",
+base:"Hôtel AtypiQ (notte 2 di 3). Biglietti Sépaq Regular daily access – Adult ×2: prenotazione 42109830, ticket P34848330911283667150 e …151, 23,96 CAD.",
+maps:[["Bus RTC 800, Palais de justice","Boulevard Jean-Lesage Palais de justice Québec"],["Chute Montmorency","Parc de la Chute-Montmorency"],["Piane di Abramo","Plaines d'Abraham Québec"],["Place D'Youville","Place D'Youville Québec"]],
+s:[["09:35","A piedi (13 min) fino a Boulevard Jean-Lesage (Palais de justice): bus RTC 800 delle 09:49 o 10:04 fino a T.C.-Montmorency (55–60 min). Pagamento con monete esatte o app RTC Nomade.","t"],
+["10:30","Parc de la Chute-Montmorency, ~10 min a piedi dal capolinea: cascata di 83 m, pain de sucre e fiume ghiacciato (circa 1h30). Validate i biglietti Sépaq."],
+["12:00","Bus RTC 800 di ritorno (11:57, 12:11 o 12:26), in centro verso le 13:00–13:15.","t"],
+["13:15","Pranzo al sacco al caldo, nella community dining area dell'hotel o in bus.","f"],
+["14:30","Porte Saint-Louis, Grande Allée, Cittadella e Piane di Abramo: scivolate con la paletta portata dall'Italia (o crazy carpet, circa 5 CAD)."],
+["17:00","Pattinaggio gratuito a Place D'Youville, appena fuori Porte Saint-Jean (noleggio pattini 8–10 CAD), all'accendersi delle luci."],
+["19:30","Cena low cost nella cucina condivisa (tourtière da forno o gastronomia) oppure Le Buffet de l'Antiquaire; fire pit in terrazza se accessibile.","f"]],
+p:"Gelo pungente: rientrate dalle cascate con il bus delle 11:44 e nel pomeriggio rifugiatevi al Musée de la civilisation o all'Observatoire de la Capitale.",
+b:"Entro stasera completate la spesa per i pranzi al sacco del 3 e del 4 gennaio, se non già fatta.",
+a:"Le cascate di Montmorency sono alte 83 metri, circa trenta più del Niagara. Alla base il vapore gelato forma il pain de sucre, un cono di ghiaccio. Nel pomeriggio, sulle Piane di Abramo dove nel 1759 si decise la sorte della Nuova Francia, la battaglia di oggi si combatte con una paletta.",
+g:["O:Montmorency e Piane di Abramo|Giganti di Ghiaccio: miglior profilo del pain de sucre, campione di discesa più buffo","R:Cena a Québec|Cucina di Casa"]},
+{n:8,date:"Dom 3 gen 2027",t:"Haute-Ville, traghetto tra i ghiacci e cena a La Bûche",mood:"Bastioni e skyline dal fiume, poi tourtière e dolce all'acero.",
+base:"Hôtel AtypiQ (notte 3 di 3, check-out 4 gen entro le 12:00). Cena prenotata a La Bûche, 49 Rue Saint-Louis, alle 20:00 per 2 (~3 min a piedi dall'hotel).",
+maps:[["Terminal traghetti Québec–Lévis","Traverse Québec-Lévis Québec"],["Hôtel du Parlement","Hôtel du Parlement Québec"],["La Bûche","49 Rue Saint-Louis, Québec"]],
+s:[["09:30","Completate la Haute-Ville: Basilique-Cathédrale, Rue du Trésor, Château Frontenac, Terrasse Dufferin (scivolo Au 1884, ~5 CAD), Promenade des Gouverneurs."],
+["12:30","Traghetto Québec–Lévis: circa 4,25 CAD a tratta, 12 minuti. Verificate gli orari invernali. Pranzo al sacco o sosta calda.","t"],
+["14:30","Rue des Remparts, Hôtel du Parlement e Fontaine de Tourny; rientro lungo Rue Saint-Jean per un dolce all'acero."],
+["18:30","Pausa in hotel."],
+["20:00","Cena a La Bûche (49 Rue Saint-Louis).","f"],
+["Notte","Preparate i bagagli: check-out entro le 12:00 e ritiro Hertz alle 10:00 a 44 Côte du Palais. Controllate Québec 511 per la Route 175."]],
+p:"Gelo estremo, vento o nevicata: riducete i tratti esposti lungo il fiume e i bastioni e restate nelle vie riparate della Haute-Ville.",
+b:"Nessuna spesa: il pranzo del 4 gennaio è già pronto.",
+a:"La Terrasse Dufferin guarda dall'alto il San Lorenzo. Il traghetto per Lévis lo attraversa tra blocchi di ghiaccio galleggianti. Stasera a La Bûche assaggiate la tourtière e il pouding chômeur, il dolce nato durante la Grande Depressione.",
+g:["O:Terrasse Dufferin e Rue des Remparts|Atmosfera da Fiaba: dettaglio storico più curioso su Rue des Remparts","R:La Bûche|Tradizione al Quadrato","L:Hôtel AtypiQ|Casa nella Roccia"]},
+{n:9,date:"Lun 4 gen 2027",alert:"<b>⚠️ Route 175 &amp; Host Saguenay:</b> 1) Fate il pieno prima di lasciare Québec City e scaricate le mappe offline (tratti senza campo nei Laurentides). 2) In caso di guasto chiamate prima <b>Hertz Roadside H24</b> (<a href='tel:+18006545060'>+1 800-654-5060</a>); viabilità: <b>Québec 511</b> (<a href='tel:511'>511</a>). 3) Avvisate l'host del Gîte (<a href='tel:+14188154667'>+1 418 815 4667</a>) fermandovi in un'area di sosta per l'arrivo tra le 16:00 e le 17:00.",t:"Hôtel de Glace e Route 175 verso il Saguenay",mood:"Un albergo scolpito nel ghiaccio, poi la foresta boreale per oltre due ore.",
+base:"Gîte du Haut des Arbres · 752 rue du Ruisseau-Lachance, G7H 5A7 Saguenay (Tel. +1 418 815 4667) · conferma 6542.318.596, PIN 9243 · 428,94 CAD · notte 1 di 3 · check-in 16:00–19:00, check-out 08:00–11:00 · solo pernottamento · parcheggio gratuito. Hertz: Nissan Kicks o simile, rif. 789825592 / L781E29C3B8.",
+maps:[["Hertz Québec","44 Côte du Palais, Québec"],["Hôtel de Glace","Hôtel de Glace Saint-Gabriel-de-Valcartier"],["Gîte du Haut des Arbres","752 rue du Ruisseau-Lachance, Saguenay"],["IGA Saguenay","IGA Saguenay"]],
+s:[["08:30","Colazione e check-out dall'AtypiQ, con il pranzo già in auto. Hertz, 44 Côte du Palais (Tel. +1 418 694 1224), ritiro alle 10:00: portate patente, patente internazionale, carta di credito fisica di Paolo e biglietto aereo di rientro; conducente aggiuntivo € 75; deposito 469,98 CAD (franchigia 671,40 CAD). Verificate pneumatici invernali (simbolo montagna/fiocco), raschietto e liquido antigelo; valutate al banco la copertura PERS.","t"],
+["10:30","Guida di 30–45 min (31 km) fino all'Hôtel de Glace di Saint-Gabriel-de-Valcartier.","t"],
+["11:15","Visita con i 2 voucher Tuango (ordine LD-01274919, codici AMXXBG3CFEQ e AMXXBDAWNTG, 62,06 CAD, validi fino al 21 marzo 2027): 1 h – 1h15."],
+["12:30","Route 175 Nord attraverso il Parc national de la Jacques-Cartier e la Réserve faunique des Laurentides (acqua, snack e vestiti caldi nell'abitacolo, non nel bagagliaio). Pranzo al sacco in un'area attrezzata, per esempio a L'Étape, a metà strada.","t"],
+["15:30","Arrivo a Saguenay con ancora luce. Spesa unica da IGA o Metro per il 4–7 gennaio: colazioni (non incluse), pranzi del 5, 6 e 7, cene in casa, tourtière du Lac-Saint-Jean, fromage en grains, tarte aux bleuets.","f"],
+["16:30","Check-in al Gîte (camera al piano terra con vista). Avvisate l'host al +1 418 815 4667 o su Booking. Cena in casa o alla microbrasserie La Voie Maltée.","f"]],
+p:"Pratiche Hertz oltre le 11:00 o neve sulla Route 175: riducete la visita a 45 minuti, oppure rimandatela al 7 gennaio, sulla via del ritorno verso Stoneham, se la ciaspolata lo permette (i voucher valgono fino al 21 marzo 2027). Controllate sempre Québec 511.",
+b:"La spesa unica per il soggiorno a Saguenay si fa oggi, all'arrivo.",
+a:"L'Hôtel de Glace viene ricostruito ogni inverno, interamente in neve e ghiaccio. Poi la Route 175 entra nella foresta boreale: abeti neri, laghi e fiumi per ore. Il Saguenay vi aspetta con mirtilli selvatici, formaggio fresco e un cielo molto grande.",
+g:["O:Route 175 e Foreste dei Laurentides|Paesaggio Invernale: tratto di abeti più innevato, mezzo spazzaneve più imponente","R:Cena a Saguenay|Spirito del Fiordo"]},
+{n:10,date:"Mar 5 gen 2027",t:"Mashteuiatsh e le rive del Lac Saint-Jean",mood:"La cultura ilnu e un lago così grande da sembrare il mare.",
+base:"Gîte du Haut des Arbres (notte 2 di 3, Tel. +1 418 815 4667). Mashteuiatsh dista circa 118 km a tratta (1h30–2h di guida invernale · soccorso Hertz H24: +1 800-654-5060).",
+maps:[["Musée ilnu de Mashteuiatsh","1787 Rue Amishk, Mashteuiatsh"],["Roberval","Roberval Québec"],["Métabetchouan","Métabetchouan-Lac-à-la-Croix"]],
+s:[["09:00","Colazione in casa (non inclusa nella tariffa) e partenza verso ovest lungo la Route 170 / 169.","t"],
+["10:45","Musée ilnu de Mashteuiatsh, 1787 Rue Amishk: aperto dal 5 gennaio al 12 giugno 2027, martedì–sabato 09:00–16:00. La Pulperie di Chicoutimi, invece, oggi è chiusa."],
+["12:45","Pranzo al sacco in auto o in una sosta riparata; poi punti panoramici sulle rive ghiacciate tra Mashteuiatsh, Roberval, Métabetchouan e Saint-Gédéon, finché c'è luce piena.","f"],
+["16:30","Rientro a Saguenay prima del buio. Cena al Gîte con tourtière du Lac-Saint-Jean e tarte aux bleuets, riservando la cena tipica dei fiordi al 6 (o invertendo le due sere).","f"]],
+p:"Neve intensa o vento forte sul lago: anticipate La Baie e i belvedere vicini (20–25 min dal Gîte) e lasciate La Pulperie a mercoledì, quando riapre.",
+b:"Nessuna spesa: i pranzi del 6 e 7 gennaio sono coperti dalla spesa del 4.",
+a:"Il Lac Saint-Jean, per gli Innu Pekuaakami, il lago vasto, è un mare interno di ghiaccio. A Mashteuiatsh la comunità Pekuakamiulnuatsh custodisce la lingua innu-aimun e i saperi del territorio. Ascoltate più che potete.",
+g:["M:Musée ilnu de Mashteuiatsh|Caccia alle Radici: una parola in innu-aimun, un oggetto legato alla vita sul lago d'inverno, un racconto sul legame con la natura","O:Sponde del Lac Saint-Jean|Villaggio sul Ghiaccio: l'orizzonte bianco più silenzioso"]},
+{n:11,date:"Mer 6 gen 2027",t:"Pulperie, casette sul ghiaccio e fiordo del Saguenay",mood:"Industria e arte al mattino, poi i villaggi colorati di La Baie e le pareti del fiordo.",
+base:"Gîte du Haut des Arbres (notte 3 di 3, check-out domani 08:00–11:00). Spostamenti brevi: ~10 min per La Pulperie, 20–25 min per La Baie, 35–45 min fino a Sainte-Rose-du-Nord.",
+maps:[["La Pulperie de Chicoutimi","300 Rue Dubuc, Chicoutimi"],["Fromagerie Boivin","Fromagerie Boivin La Baie"],["Lucerne La Baie","Restaurant Lucerne La Baie"],["Sainte-Rose-du-Nord","Sainte-Rose-du-Nord Québec"]],
+s:[["10:00","La Pulperie de Chicoutimi, 300 Dubuc (mer–dom 10:00–16:00, ultimo ingresso 15:00, adulti 19 CAD): Dubuc – King of Pulp, Arthur Villeneuve, mostra sui 30 anni del Parc national des Monts-Valin; sentieri esterni gratuiti lungo il fiume."],
+["12:30","Pranzo al sacco in auto o in uno spazio coperto.","f"],
+["13:30","La Baie: casette colorate della pêche blanche sulla Baie des Ha! Ha! (Anse-à-Benjamin e Grande-Baie). Se l'host conferma un pescatore locale, circa 1 ora di prova in una cabane riscaldata. Sosta alla Fromagerie Boivin per qualcosa di tipico per stasera o per il pranzo del 7."],
+["15:45","Belvedere sul fiordo, con la luce del tramonto: sopra Sainte-Rose-du-Nord o lungo la Route 170 verso L'Anse-Saint-Jean."],
+["18:30","Cena tipica (tourtière du Lac-Saint-Jean, soupe aux gourganes, trota o salmone del fiordo): Lucerne a La Baie (chiude alle 20:00), Microbrasserie Pavillon Noir a La Baie, La Voie Maltée a Chicoutimi. In alternativa, formaggi da Boivin o dal Marché Centre-Ville da mangiare in casa.","f"],
+["Sera","Preparate i bagagli per il check-out del 7 (08:00–11:00) e per la ciaspolata. Controllate Québec 511 per la Route 175 Sud."]],
+b:"Nessuna spesa: il pranzo del 7 gennaio è già nella spesa di Saguenay, integrabile con la Fromagerie Boivin.",
+a:"La Pulperie racconta Dubuc, il re della pasta di legno, e le pitture del barbiere naïf Arthur Villeneuve. Poi La Baie: casette colorate sul ghiaccio, il fiordo e la zuppa di fave, la soupe aux gourganes.",
+g:["M:La Pulperie de Chicoutimi|Caccia al Barbiere Visionario: un dettaglio di vita invernale, un animale, il volto più espressivo nei dipinti di Villeneuve","O:La Baie e fiordo del Saguenay|Villaggio sul Ghiaccio: la casetta della pêche blanche più originale","R:Cena tipica dei fiordi|Orgoglio del Fiordo","L:Gîte du Haut des Arbres|Richiamo del Nord"]},
+{n:12,date:"Gio 7 gen 2027",alert:"<b>⚠️ Guida invernale Route 175 Sud &amp; Auberge:</b> fate il pieno a Saguenay prima di partire (Québec 511: <a href='tel:511'>511</a> · Hertz H24: <a href='tel:+18006545060'>+1 800-654-5060</a>). Ricordate che l'<b>Auberge des Korrigans chiude dalle 23:00 alle 06:00</b> (accesso non consentito di notte).",t:"Ciaspolata nella valle glaciale di Jacques-Cartier",mood:"Due ore e mezza di silenzio, poi una birra artigianale a Stoneham.",
+base:"Auberge des Korrigans · 98 1ère avenue, Stoneham G3C 0L1 · conferma 58-449394-2505 · camera Standard champêtre (4) · 107,10 CAD già saldati · check-in 16:00–23:00, check-out 06:00–11:00 (chiusura notturna 23:00–06:00) · parcheggio gratuito.",
+maps:[["Parc national de la Jacques-Cartier","103 chemin du Parc-National, Stoneham"],["Auberge des Korrigans","98 1ère avenue, Stoneham"],["La Souche Stoneham","22 1ère Avenue, Stoneham"]],
+s:[["08:30","Colazione con la spesa di Saguenay e check-out dal Gîte (08:00–11:00). Pieno carburante e pranzo al sacco già in auto: Route 175 Sud attraverso la Réserve faunique des Laurentides (~2 h).","t"],
+["11:00","Centre de découverte et de services (km 10, uscita 182, 103 chemin du Parc-National). Pranzo al caldo nell'area ristoro o in un relais con stufa a legna.","f"],
+["12:30","Noleggio ciaspole sul posto (~15–20 CAD/persona, coperta dalla polizza Heymondo Sport d'Avventura Gruppo B) e passeggiata di 2–3 ore su sentieri panoramici lungo il fiume ghiacciato (es. Les Cascades o La Tourbière). Riconsegna entro le 15:45 (chiusura parco alle 16:00, buio alle 16:30)."],
+["16:30","Check-in all'Auberge des Korrigans: doccia calda e riposo."],
+["20:30","Cena alla microbrasserie La Souche Stoneham (22 1ère Avenue), prenotata per 2. Rientro in struttura tassativamente prima delle 23:00.","f"]],
+b:"Nessuna spesa: l'8 gennaio il pranzo è prenotato e la sera si vola.",
+a:"Il Parc national de la Jacques-Cartier è una valle glaciale con il fiume che scorre scuro tra pareti ripide. Le ciaspole sono lo strumento con cui per secoli si è camminato sulla neve profonda. A Stoneham la serata finisce con una birra artigianale.",
+g:["O:Parc national de la Jacques-Cartier|Tracce nel Bosco: l'orma animale più nitida, l'albero più carico di neve","R:La Souche Stoneham|Dopo-Fatica","L:Auberge des Korrigans|Riparo da Ciaspola"]},
+{n:13,date:"Ven 8 gen 2027",t:"Wendake, pranzo a Loretteville e volo notturno",mood:"L'ultima giornata canadese: cultura wendat, un pranzo caldo e il decollo da Québec.",
+base:"Volo Air Transat TS 116 Québec (YQB) 19:05 → Parigi CDG T3, arrivo sabato 9 gen alle 07:30. Paolo: TSIM2Y, Eco Standard (23 kg). Nadia: EWKZHR, Eco Budget (solo mano). Hertz riconsegna ore 16:30: 507 Rue Principale Suite 119 (Tel. +1 418 871 1571, rif. 789825592 / L781E29C3B8).",
+maps:[["Musée Huron-Wendat","15 place de la Rencontre, Wendake"],["Le Piolet Loretteville","103 Rue Racine, Loretteville"],["Hertz aeroporto YQB","507 Rue Principale, Québec, Aéroport Jean-Lesage"]],
+s:[["09:30","Check-out dall'Auberge (06:00–11:00) con i bagagli ben distribuiti in auto. Arrivo a Wendake (~25 min) verso le 10:00.","t"],
+["10:00","Musée Huron-Wendat, 15 place de la Rencontre (10:00–18:00, Horaire des Fêtes fino al 9 gennaio): visita libera ~16–17,16 CAD + tasse, audioguida ~19,69 CAD + tasse, senza prenotazione. Sale espositive e maison longue Ekionkiestha': parte del percorso è all'aperto, vestitevi caldi."],
+["11:30","Passeggiata libera nel villaggio storico di Wendake e, se avanza tempo, affaccio sulla Chute Kabir Kouba."],
+["12:30","Pranzo prenotato a Le Piolet – Loretteville, 103 Rue Racine. Uscite entro le 14:15.","f"],
+["14:15","Distributore vicino all'aeroporto: ripristinate il livello di carburante del ritiro e conservate lo scontrino."],
+["16:30","Riconsegna Hertz (507 Rue Principale Suite 119, Tel. +1 418 871 1571) e controllo del veicolo per lo sblocco del deposito di 469,98 CAD.","t"],
+["17:00","Aeroporto YQB: check-in, bagaglio da stiva di Paolo, controlli (margine di 2h35 prima del decollo).","t"],
+["19:05","Decollo del TS 116. Notte in volo.","t"]],
+p:"Neve o traffico verso l'aeroporto: uscite puntuali da Le Piolet alle 14:15, per rifornimento e consegna senza fretta.",
+b:"Nessuna spesa: pranzo prenotato e pasti di bordo sul volo.",
+a:"A Wendake la Nation Huronne-Wendat custodisce la memoria della maison longue, la casa comune di corteccia. Dopo il pranzo a Loretteville restituite l'auto e salite sul volo serale: è l'ultima notte canadese.",
+g:["M:Musée Huron-Wendat|Caccia alla Maison Longue: un elemento architettonico, un oggetto con perline o cuoio, un simbolo legato alla natura","O:Villaggio di Wendake e Chute Kabir Kouba|Cultura e Cascata: dettaglio più suggestivo della maison longue, scorcio più ghiacciato del fiume","R:Le Piolet - Loretteville|Ultimo Brindisi","B:Foto specchio all'imbarco di Québec"]},
+{n:14,date:"Sab 9 gen 2027",t:"Parigi all'alba e Frecciarossa fino a casa",mood:"Un respiro parigino tra Les Halles e una boulangerie, poi il treno veloce per Torino.",
+base:"Frecciarossa 9287 Paris-Gare-de-Lyon 15:26 → Torino Porta Susa 21:20 · PNR AFJVRN · carrozza 7 · Paolo: posto 18C (CP 063404) · Nadia: posto 18D (CP 063403) · Offerta Serenità / Standard Silenzio.",
+maps:[["Châtelet – Les Halles","Châtelet-Les Halles Paris"],["Canopée des Halles","Canopée des Halles Paris"],["Paris Gare de Lyon","Gare de Lyon Paris"]],
+s:[["07:30","Atterraggio a Parigi CDG T3 (A321LR). Controlli di frontiera Schengen e bagaglio di Paolo entro le 08:45; Nadia ha solo bagaglio a mano.","t"],
+["08:45","Stazione Aéroport Charles de Gaulle 1 (accanto al T3): RER B direzione sud fino a Châtelet – Les Halles (35–40 min).","t"],
+["09:45","Passeggiata con i bagagli tra Canopée des Halles, Église Saint-Eustache, Centre Pompidou e Rue Montorgueil. Boulangerie per il pranzo in giro e per la cena sul treno.","f"],
+["14:15","Metro (linea 14 o RER A da Châtelet, 5–10 min) fino a Paris-Gare-de-Lyon, da raggiungere entro le 15:00: le porte del treno chiudono 2 minuti prima.","t"],
+["15:26","Partenza del Frecciarossa 9287. Cena a bordo con quanto preso in boulangerie.","t"],
+["21:20","Arrivo a Torino Porta Susa. Bentornati a casa."]],
+p:"Ritardo del TS 116 a CDG: saltate o riducete Les Halles e andate direttamente con RER B + RER A o metro 14 a Gare de Lyon, comprando pranzo e cena in stazione. Il biglietto Serenità è modificabile fino alla partenza, con adeguamento tariffario.",
+b:"Tenete nel bagaglio a mano (mai in stiva) passaporti, carte, chiavi di casa a Torino, farmaci e codici di prenotazione.",
+a:"Parigi all'alba: Les Halles, il «ventre di Parigi» di Zola, oggi snodo sotterraneo e giardino. Una boulangerie, una baguette di tradizione, e il Frecciarossa vi riporta a casa.",
+g:["O:Les Halles e Rue Montorgueil|Chic Parigino: il passante più parigino, la vetrina di boulangerie più irresistibile","R:Boulangerie a Parigi|Croccantezza Parigina","T","B:Foto specchio sull'ultimo treno e Capsula: cosa avete guadagnato"]}
+];
+
+/* ---------- Giochi Comuni a Tutte le Giornate (Matrice G1..G14) ---------- */
+const COMMON_GAMES=[
+  {
+    id:'N',cat:'N',
+    ti:'⛄ Il Pupazzo di Neve (tutti i giorni)',
+    in_:'Costruite il pupazzo più bello della giornata. Dove non c\'è neve, vale in miniatura o con ciò che trovate (cibo, sabbia, gadget). Foto obbligatoria; l\'altro giudice vota.',
+    rows:[
+      'Voto dell\'altro giudice al vostro pupazzo (0–5)',
+      'Bonus creatività: accessori trovati sul posto (+1 ciascuno, max 3)'
+    ],
+    noteLbl:'Nome / descrizione pupazzo del giorno'
+  },
+  {
+    id:'G',cat:'G',
+    ti:'🥪 Cibi, Pranzi & Cene — anche al sacco (tutti i giorni)',
+    in_:'Punti torneo per organizzazione pasti della giornata (colazione, pranzo al sacco o ristorante, cena) e resa sul campo.',
+    rows:[
+      'Organizzazione e resa pasti del giorno (colazione/pranzo/cena o sacco)',
+      'Bonus specialità locale o picnic perfetto (+1/+3)'
+    ],
+    noteLbl:'Pasto / specialità memorabile del giorno'
+  },
+  {
+    id:'S',cat:'V',
+    ti:'🕵️ Caccia ai Sosia (tutti i giorni)',
+    in_:'Bonus cumulabili in qualsiasi tappa del viaggio: avvistamento sosia di personaggi/conoscenti (+10) o sosia di Paolo o Nadia (+50).',
+    rows:[
+      'Sosia di qualcuno (+10 a chi lo avvista)',
+      'Sosia di Paolo o Nadia (+50)'
+    ],
+    noteLbl:'Chi avete avvistato oggi'
+  },
+  {
+    id:'C',cat:'C',
+    ti:'📸 Giochi di Coppia & Foto (tutti i giorni)',
+    in_:'Ogni foto valida scattata per l\'altro vale 1 punto + sfide fotografiche quotidiane.',
+    rows:[
+      'Foto valide del giorno (1 pt ciascuna)',
+      'Paparazzo segreto (max 1 a testa): momento buffo, sognante o romantico',
+      'Album del Nord: animale, luogo cozy, freddo puro, bianco assoluto'
+    ],
+    noteLbl:'Scatto top del giorno'
+  }
+];
+
+function renderCommonGames(){
+  const box=$('#common-games-box');
+  if(!box)return;
+  box.innerHTML=COMMON_GAMES.map(cg=>{
+    const thead='<thead><tr><th class="row-lbl">Voce / Regola</th>'+D.map(d=>`<th title="${esc(d.date)}">G${d.n}<br><span style="font-weight:400;font-size:10px">${d.date.split(' ').slice(1,3).join(' ')}</span></th>`).join('')+'<th class="tot-col">Tot P</th><th class="tot-col">Tot N</th></tr></thead>';
+    const tbody='<tbody>'+cg.rows.map((rl,ri)=>{
+      let rowP=0,rowN=0;
+      const cells=D.map(d=>{
+        const kp=`M_${cg.id}_${ri}_G${d.n}_P`,kn=`M_${cg.id}_${ri}_G${d.n}_N`;
+        const vp=Math.max(0,Math.round(Number(S.v[kp])||0));
+        const vn=Math.max(0,Math.round(Number(S.v[kn])||0));
+        rowP+=vp;rowN+=vn;
+        return `<td><div class="mtx-cell">
+          <label class="mtx-pair">P<input type="number" min="0" step="1" inputmode="numeric" data-k="${kp}" value="${vp||''}" aria-label="${esc(rl)} G${d.n} Paolo"></label>
+          <label class="mtx-pair">N<input type="number" min="0" step="1" inputmode="numeric" data-k="${kn}" value="${vn||''}" aria-label="${esc(rl)} G${d.n} Nadia"></label>
+        </div></td>`;
+      }).join('');
+      return `<tr><td class="row-lbl">${esc(rl)}</td>${cells}<td class="tot-col" id="mtot_${cg.id}_${ri}_P">${rowP}</td><td class="tot-col" id="mtot_${cg.id}_${ri}_N">${rowN}</td></tr>`;
+    }).join('')+'</tbody>';
+    const notesHtml=`<details style="margin-top:8px"><summary>📝 ${esc(cg.noteLbl)} (G1 – G14)</summary><div class="mtx-notes">`+D.map(d=>{
+      const knote=`M_${cg.id}_G${d.n}_t`;
+      return `<label>G${d.n} (${d.date.split(' ').slice(1,3).join(' ')})<input type="text" data-k="${knote}" placeholder="Appunto G${d.n}…" value="${esc(S.v[knote])}"></label>`;
+    }).join('')+`</div></details>`;
+    return `<div class="game"><h4><span>${esc(cg.ti)}</span></h4><p>${esc(cg.in_)}</p><div class="mtx-wrap"><table class="mtx">${thead}${tbody}</table></div>${notesHtml}</div>`;
+  }).join('');
+}
+
+function updateMatrixRowTotals(){
+  COMMON_GAMES.forEach(cg=>{
+    cg.rows.forEach((_,ri)=>{
+      let rp=0,rn=0;
+      D.forEach(d=>{
+        rp+=Math.max(0,Math.round(Number(S.v[`M_${cg.id}_${ri}_G${d.n}_P`])||0));
+        rn+=Math.max(0,Math.round(Number(S.v[`M_${cg.id}_${ri}_G${d.n}_N`])||0));
+      });
+      const ep=$(`#mtot_${cg.id}_${ri}_P`),en=$(`#mtot_${cg.id}_${ri}_N`);
+      if(ep)ep.textContent=rp;
+      if(en)en.textContent=rn;
+    });
+  });
+}
+
+/* ---------- Giochi Specifici di Tappa ---------- */
+const CAT={L:'L',R:'R',M:'E',O:'V',B:'B',T:'A'};
+const CN={N:'Pupazzo di neve',G:'Gastronomia & Pranzi al sacco',E:'Esploratori (musei)',V:'Vagabondi & Sosia',C:'Coppia (foto)',B:'Prima e Dopo',A:'Giochi d\'attesa'};
+const LF=["Calorifero d'Oro (quanto scalda)","Nuvola Morbida (letto e cuscini)","Specchio Pulito (bagno)","Cera di Benvenuto (accoglienza)","Cartolina dalla Finestra (vista)"];
+const RF=["Fiamma Alta (bontà e temperatura)","Cuore Caldo (atmosfera e servizio)","Orologio Svizzero (rapidità)","Portafoglio Felice (qualità e prezzo)"];
+
+function parse(sp){
+  const c=sp[0],r=sp.slice(2).split('|'),nm=r[0],x=r[1]||'';
+  let rows=[],ti='',in_='';
+  if(c=='L'){ti='🛏️ I 2 Locandieri · '+nm;in_='Voto qualitativo 1–5 stelle per categoria (gioco a parte, non entra nei punti torneo).';rows=LF.map(l=>({l,t:'s'}));rows.push({l:x+' (speciale)',t:'s'})}
+  else if(c=='R'){ti='🍽️ I 2 Ristoratori · '+nm;in_='Voto qualitativo 1–5 stelle per categoria (gioco a parte, non entra nei punti torneo).';rows=RF.map(l=>({l,t:'s'}));rows.push({l:x+' (speciale)',t:'s'});rows.push({l:'Com\'era? Appunti',t:'n'})}
+  else if(c=='M'){ti='🏛️ I 2 Esploratori · '+nm;in_='Tre scelte motivate (1 punto l\'una) e la caccia al tesoro.';rows=[{l:'La Regola d\'Oro: la più bella',t:'pn'},{l:'La Bocciata: la meno riuscita',t:'pn'},{l:'La Stramba: la più bizzarra',t:'pn'},{l:'Caccia: '+x,t:'pn'}]}
+  else if(c=='O'){ti='🧭 I 2 Vagabondi (Tappa) · '+nm;in_='1 punto per ogni avvistamento o scatto valido specifico della tappa.';rows=x.split(';').map(l=>({l:l.trim(),t:'pn'}))}
+  else if(c=='B'){ti='🪞 Prima e Dopo · '+nm;in_='Una foto, una frase.';rows=[{l:'Foto specchio (1 punto)',t:'pn'},{l:'Capsula: aspettative o cosa avete guadagnato',t:'n'}]}
+  else{ti='🚆 Giochi d\'attesa (treno)';in_='Per le tratte lunghe, senza tirare fuori nulla dallo zaino.';rows=[{l:'Bingo del Finestrino: spazzaneve, casa nel bosco, lago ghiacciato, cartello curioso',t:'pn'},{l:'Chi è il nostro vicino? (storia inventata in 30 secondi)',t:'pn'},{l:'Top 3 lampo: momento più bello, imprevisto gestito, risata più grande',t:'n'}]}
+  return {cat:CAT[c],ti,in_,rows,hasStars:c=='L'||c=='R'};
+}
+
+function starAvgText(dayN,gi,rowsCount){
+  let sp=0,cp=0,sn=0,cn=0;
+  for(let ri=0;ri<rowsCount;ri++){
+    const vp=+S.v[`L${dayN}_${gi}_${ri}_P`]||+S.v[`R${dayN}_${gi}_${ri}_P`]||0;
+    const vn=+S.v[`L${dayN}_${gi}_${ri}_N`]||+S.v[`R${dayN}_${gi}_${ri}_N`]||0;
+    if(vp>0){sp+=vp;cp++}
+    if(vn>0){sn+=vn;cn++}
+  }
+  const pTxt=cp?(sp/cp).toFixed(1):'—';
+  const nTxt=cn?(sn/cn).toFixed(1):'—';
+  return `Media stelle: P ★ ${pTxt} · N ★ ${nTxt}`;
+}
+
+const ctl=(k,t,pl)=>{
+  const kk=k+'_'+pl,v=+S.v[kk]||0;
+  if(t=='s')return `<span class="stars" role="group" aria-label="${pl=='P'?'Paolo':'Nadia'}"><b>${pl}</b>`+[1,2,3,4,5].map(i=>`<button type="button" class="st${i<=v?' on':''}" data-k="${kk}" data-v="${i}" aria-label="${i} stelle">★</button>`).join('')+'</span>';
+  return `<label class="num"><b>${pl}</b><input type="number" min="0" step="1" inputmode="numeric" data-k="${kk}" value="${v||''}" aria-label="Punti ${pl=='P'?'Paolo':'Nadia'}"></label>`;
+};
+
+function specificGamesForDayHTML(d){
+  if(!d.g||!d.g.length)return '';
+  const items=d.g.map((sp,gi)=>{
+    const g=parse(sp);
+    const starRows=g.rows.filter(r=>r.t=='s').length;
+    const avgBadge=g.hasStars?`<span class="savg" data-savg="${d.n}_${gi}_${starRows}">${starAvgText(d.n,gi,starRows)}</span>`:'';
+    return `<div class="game"><h4><span>${esc(g.ti)}</span>${avgBadge}</h4><p>${esc(g.in_)}</p>`+g.rows.map((r,ri)=>{
+      const k=g.cat+d.n+'_'+gi+'_'+ri;
+      const note=`<input type="text" class="nt" data-k="${k}_t" placeholder="Note…" value="${esc(S.v[k+'_t'])}">`;
+      if(r.t=='n')return `<div class="row"><span class="l">${esc(r.l)}</span>${note}</div>`;
+      return `<div class="row"><span class="l">${esc(r.l)}</span>${ctl(k,r.t=='s'?'s':'p','P')}${ctl(k,r.t=='s'?'s':'p','N')}${r.t=='pn'?note:''}</div>`;
+    }).join('')+'</div>';
+  }).join('');
+  return `<div class="spec-day-box" data-specday="${d.n}"><div class="spec-day-hdr">G${d.n} · ${esc(d.date)} — ${esc(d.t)}</div>${items}</div>`;
+}
+
+let specFilter='all';
+function renderSpecificGames(){
+  const box=$('#specific-games-box');
+  if(!box)return;
+  const list=specFilter==='cur'?[D[cur-1]]:D;
+  box.innerHTML=list.map(d=>specificGamesForDayHTML(d)).join('');
+}
+
+const CODES=["WYL6VX","22PLQO","22QQZS","0142339304720","0142339304721","MCZ3M2","789825592","L781E29C3B8","TSIM2Y","EWKZHR","AFJVRN","063404","063403","649NPUZCBG","87178663","649SSP3Y22","6987.646.253","2066","6542.318.596","9243","58-449394-2505","B117-5A3A-FA55-7D8A","J538841072","J538439790","42109830","189455689","189456127","LD-01274919","AMXXBG3CFEQ","AMXXBDAWNTG","158781669","HEY2710023"];
+const CRE=new RegExp('(^|[^A-Za-z0-9])('+CODES.slice().sort((a,b)=>b.length-a.length).map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9])','g');
+const cp=h=>h.replace(CRE,(m,p,c)=>p+'<button type="button" class="cp" data-cp="'+c+'" title="Tocca per copiare">'+c+' ⧉</button>');
+function copyCode(b){const c=b.dataset.cp,ok=()=>{b.textContent='Copiato ✓';setTimeout(()=>b.textContent=c+' ⧉',1200)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(ok,()=>fb());else fb();
+function fb(){const t=document.createElement('textarea');t.value=c;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='Copia a mano: '+c}t.remove()}}
+
+/* ---------- Giornata (Solo Itinerario, Diario e Timbro) ---------- */
+let cur=1;
+function dayCardHTML(n){
+  const d=D[n-1];
+  return `<div class="dh"><div class="badge">${n}</div><div><small>${d.date}</small><h3>${d.t}</h3></div></div><p class="mood">${d.mood}</p>
+<div class="base"><b>Base e codici:</b> ${cp(d.base)}</div>${d.alert?`<div class="base alert">${d.alert}</div>`:''}
+<div class="maps">${d.maps.map(m=>`<a href="${mp(m[1])}" target="_blank" rel="noopener">📍 ${m[0]}</a>`).join('')}</div>
+<p style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn o" data-say="${n}">🎧 Ascolta la guida del giorno</button> <a class="btn o" href="#torneo">🏆 Vai ai giochi &amp; punteggi</a></p>
+<ul class="tl">${d.s.map(s=>`<li class="${s[2]||''}"><span class="tm">${s[0]}</span>${cp(s[1])}</li>`).join('')}</ul>
+${(d.v||[]).map(v=>`<details><summary>Variante di giornata</summary><p>${cp(v)}</p></details>`).join('')}
+${d.p?`<details><summary>Piano B</summary><p>${cp(d.p)}</p></details>`:''}
+<details><summary>🛒 Spesa e cibo per i prossimi giorni</summary><p>${d.b}</p></details>
+<h3 style="font-size:20px;margin-top:22px">Diario &amp; note libere di giornata</h3><textarea data-note="${n}" placeholder="Come è andata oggi? Ricordi, imprevisti, scoperte…">${esc(S.n[n])}</textarea>
+<div class="stampbar"><div class="slot" id="slot-${n}">${S.st[n]?stamp(n):''}</div><label><input type="checkbox" data-stamp="${n}" ${S.st[n]?'checked':''}>Giornata completata: metti il timbro</label></div>`;
+}
+
+function renderDay(n){
+  cur=n;
+  document.querySelectorAll('.pill').forEach((p,i)=>p.setAttribute('aria-current',i+1==n));
+  $('#day').innerHTML=dayCardHTML(n)+`<p style="display:flex;justify-content:space-between;margin-bottom:0">${n>1?`<button type="button" class="btn o" data-go="${n-1}">← Giorno ${n-1}</button>`:'<span></span>'}${n<14?`<button type="button" class="btn" data-go="${n+1}">Giorno ${n+1} →</button>`:'<a class="btn" href="#torneo">Vai al Torneo</a>'}</p>`;
+  if(specFilter==='cur')renderSpecificGames();
+}
+$('#pills').innerHTML=D.map(d=>`<button type="button" class="pill" data-go="${d.n}">G${d.n} · ${d.date.split(' ').slice(1,3).join(' ')}</button>`).join('');
+
+/* ---------- Riepilogo, passaporto ---------- */
+const MATRIX_CAT={N:'N',G:'G',S:'V',C:'C'};
+function sum(){
+  const T={};
+  for(const k in S.v){
+    let m=k.match(/^([EVBA])\d+_\d+_\d+_([PN])$/);
+    if(m){
+      (T[m[1]]=T[m[1]]||{P:0,N:0})[m[2]]+=Math.max(0,Math.round(Number(S.v[k])||0));
+      continue;
+    }
+    m=k.match(/^M_([NGSC])_\d+_G\d+_([PN])$/);
+    if(m){
+      const cat=MATRIX_CAT[m[1]];
+      (T[cat]=T[cat]||{P:0,N:0})[m[2]]+=Math.max(0,Math.round(Number(S.v[k])||0));
+    }
+  }
+  let P=0,N=0;
+  $('#sum').innerHTML=Object.keys(CN).map(c=>{const t=T[c]||{P:0,N:0};P+=t.P;N+=t.N;return `<tr><td>${CN[c]}</td><td>${t.P}</td><td>${t.N}</td></tr>`}).join('')+`<tr><td><b>Totale Torneo</b></td><td><b>${P}</b></td><td><b>${N}</b></td></tr>`;
+  $('#lead').textContent=P==N?(P?'Parità: '+P+' a '+N:'Il torneo non è ancora iniziato'):(P>N?'Paolo in vantaggio: ':'Nadia in vantaggio: ')+Math.max(P,N)+' a '+Math.min(P,N);
+}
+function pass(){
+  const c=Object.values(S.st).filter(Boolean).length;
+  $('#stc').textContent='· '+c+' / 14 timbri';
+  $('#pass').innerHTML=D.map(d=>`<div><div class="slot">${S.st[d.n]?stamp(d.n):''}</div>G${d.n} · ${d.date.split(' ').slice(1,3).join(' ')}</div>`).join('');
+  document.querySelectorAll('.pill').forEach((p,i)=>p.classList.toggle('done',!!S.st[i+1]));
+}
+
+/* ---------- Eventi ---------- */
+function selectNode(ndId){
+  const x=ND.find(n=>n.id==ndId);
+  if(x)$('#mapinfo').innerHTML=`<b>${x.name}</b> · ${x.l==1?'Livello 1 · base':'Livello 2 · escursione da '+ND.find(n=>n.id==x.p).name}<br>${x.i}`;
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+  if(b=t.closest('.st')){
+    const k=b.dataset.k,v=+b.dataset.v;
+    S.v[k]=(S.v[k]==v)?0:v;
+    save();
+    document.querySelectorAll('.st[data-k="'+k+'"]').forEach(x=>x.classList.toggle('on',+x.dataset.v<=S.v[k]));
+    const badge=b.closest('.game').querySelector('[data-savg]');
+    if(badge){const [dn,gi,sr]=badge.dataset.savg.split('_').map(Number);badge.textContent=starAvgText(dn,gi,sr)}
+    sum();return;
+  }
+  if(b=t.closest('[data-cp]')){copyCode(b);return}
+  if(b=t.closest('[data-go]')){renderDay(+b.dataset.go);pass();sum();$('#programma').scrollIntoView();return}
+  if(b=t.closest('[data-say]')){say(+b.dataset.say,b);return}
+  if(b=t.closest('[data-print]')){triggerPrint(b.dataset.print);return}
+  if(b=t.closest('[data-specfilter]')){
+    specFilter=b.dataset.specfilter;
+    document.querySelectorAll('[data-specfilter]').forEach(x=>x.setAttribute('aria-pressed',x==b));
+    renderSpecificGames();return;
+  }
+  if(b=t.closest('.seg button[data-m]')){document.querySelectorAll('.seg button[data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#map').dataset.m=b.dataset.m;return}
+  if(b=t.closest('[data-nd]')){selectNode(b.dataset.nd);return}
+});
+
+document.addEventListener('keydown',e=>{
+  const nd=e.target.closest('[data-nd]');
+  if(nd&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectNode(nd.dataset.nd)}
+});
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='fx-global'){
+    const val=safeNum(t.value);
+    if(val>0){S.fxRate=val;save();updateBudgetTotals()}
+    return;
+  }
+  if(t.dataset.bi!==undefined&&t.dataset.bf!=='mode'){
+    const idx=+t.dataset.bi,fld=t.dataset.bf;
+    S.bud[idx][fld]=t.value;
+    save();updateBudgetTotals();return;
+  }
+  if(t.dataset.spot){
+    if(t.type=='number'&&+t.value<0)t.value=0;
+    S.spotExp[t.dataset.spot]=t.value;
+    save();updateBudgetTotals();return;
+  }
+  if(t.dataset.k){
+    if(t.type=='number'&&+t.value<0)t.value=0;
+    S.v[t.dataset.k]=t.type=='number'?Math.max(0,Math.round(Number(t.value)||0)):t.value;
+    save();
+    if(t.dataset.k.startsWith('M_'))updateMatrixRowTotals();
+    sum();return;
+  }
+  if(t.dataset.note){S.n[t.dataset.note]=t.value;save()}
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('print-size-sel')){
+    S.printSize=t.value==='A5'?'A5':'A4';
+    document.querySelectorAll('.print-size-sel').forEach(s=>s.value=S.printSize);
+    save();return;
+  }
+  if(t.dataset.bi!==undefined&&t.dataset.bf==='mode'){
+    const idx=+t.dataset.bi;
+    S.bud[idx].mode=t.value;
+    save();renderBudget();return;
+  }
+  if(t.dataset.stamp){
+    const n=+t.dataset.stamp;
+    S.st[n]=t.checked;save();
+    const sl=$('#slot-'+n);if(sl)sl.innerHTML=t.checked?stamp(n):'';
+    pass();return;
+  }
+  if(t.dataset.pk){S.pk[t.dataset.pk]=t.checked;save();pkc()}
+});
+
+$('#reset').onclick=()=>{
+  if(confirm('Azzerare timbri, punti e note del torneo?')){
+    S.st={};S.v={};S.n={};save();renderDay(cur);renderCommonGames();renderSpecificGames();pass();sum();
+  }
+};
+
+/* ---------- Checklist valigia ---------- */
+const PK={"Documenti e accessi":["Passaporti validi (Paolo YD2753762 · Nadia YC3698085) + foto offline sui telefoni e 2 fototessere di riserva","eTA approvati J538841072 e J538439790: stampa e copia offline","Patente italiana originale + Patente Internazionale di guida (obbligatoria per Hertz)","Carta di credito fisica tradizionale intestata a Paolo (chip e PIN, no prepagate/neobanche) per cauzioni 469,98 CAD e 150 CAD","Carte secondarie e piccola scorta di dollari canadesi (utili per il bus RTC)","Polizza Heymondo Viaggio Premium HEY2710023 (Centrale H24 +39 02 2412 8782), Tessera Sanitaria Europea e registrazione Dove Siamo nel Mondo","2 SIM iliad attive con almeno 5,00 € di credito residuo ciascuna + mappe offline Google Maps scaricate","Conferme e QR offline salvati e stampati: Ryanair WYL6VX, Air Canada 22PLQO / 22QQZS, VIA MCZ3M2, Hertz 789825592, Air Transat TSIM2Y / EWKZHR, Frecciarossa AFJVRN, alloggi, ingressi"],
+"Abbigliamento a strati":["5–6 maglie termiche a manica lunga (merino o sintetico, niente cotone)","3–4 calzamaglie termiche","4–5 strati intermedi (pile, lana)","2–3 T-shirt per gli interni riscaldati","3–4 pantaloni invernali + 1–2 paia comodi per città e cene","1 parka antivento e idrorepellente, testato sotto −15/−20 °C","8–10 paia di calze termiche e cambio intimo per 7–8 giorni","Guanti sottili touchscreen + muffole pesanti impermeabili","2 cappelli in lana o pile che coprano le orecchie","2 scaldacollo in pile o merino","Pigiama, calzettoni da interno, ciabatte per ostello e docce"],
+"Calzature e terreno":["Scarponcini invernali impermeabili, suola antiscivolo (da indossare in viaggio)","Scarpe di ricambio impermeabili per le città, Parigi inclusa","Ramponcini antiscivolo da infilare sugli scarponi"],
+"Tech e utility":["Smartphone, cavi e caricabatterie","1–2 power bank (nella tasca interna e sempre nel bagaglio a mano)","2 adattatori per prese nordamericane A/B (110 V)","Cuffie per voli e treni lunghi","Zaino pieghevole 15–20 L","Paletta da neve pieghevole (per le Piane di Abramo, 2 gennaio)","Thermos 500–750 ml","Scaldamani e scaldapiedi chimici","Sacchetti ermetici e posate da viaggio per i pranzi al sacco","Lucchetto TSA"],
+"Farmacia e cura personale":["Kit farmaceutico: paracetamolo, ibuprofene, gola e raffreddore, fermenti lattici, cerotti per vesciche, disinfettante, farmaci personali","Burro cacao, crema mani e crema viso nutriente","Occhiali da sole (il riverbero sulla neve è forte)","Beauty case formato viaggio, fazzoletti in abbondanza, liquidi sotto i 100 ml in busta trasparente"]};
+function pkc(){const a=document.querySelectorAll('#pklist input'),c=[...a].filter(x=>x.checked).length;$('#pkc').textContent=c+' / '+a.length+' voci pronte';$('#pkb').style.width=(100*c/a.length)+'%'}
+$('#pklist').innerHTML=Object.entries(PK).map(([h,l],i)=>`<h3>${h}</h3>`+l.map((t,j)=>`<label><input type="checkbox" data-pk="p${i}_${j}" ${S.pk['p'+i+'_'+j]?'checked':''}><span>${t}</span></label>`).join('')).join('');
+
+/* ---------- Tabelle ---------- */
+const H=[
+["Crowne Plaza Dublin Airport","Northwood Park, Dublin 9","27→28 dic","#87178663","16:00 / 12:00",""],
+["The Clarence Park Hostel","7 Clarence Square, Toronto","28→30 dic","#649NPUZCBG","15:00 / 11:00","Saldo 172,48 CAD al check-in"],
+["Manoir Sherbrooke","157 Rue Sherbrooke Est, Plateau Mont Royal, H2X 1C7 Montréal","30 dic→1 gen","6987.646.253 · PIN 2066","dalle 16:00 / entro 11:00","Tel: +1 514 845 0915 · Colazione inclusa · Parcheggio pubblico 20–25 CAD/g"],
+["Hôtel AtypiQ","109 Rue Sainte-Anne, Québec G1R 3X6","1→4 gen","#649SSP3Y22","16:00 / 12:00","Cauzione 150 CAD · Niente alcol esterno nelle aree comuni"],
+["Gîte du Haut des Arbres","752 rue du Ruisseau-Lachance, G7H 5A7 Saguenay (GPS N 048° 26.532, W 71° 0.510)","4→7 gen","6542.318.596 · PIN 9243","16:00–19:00 / 08:00–11:00","Tel: +1 418 815 4667 · Parcheggio gratuito · Pasti esclusi"],
+["Auberge des Korrigans","98 1ère avenue, Stoneham G3C 0L1","7→8 gen","58-449394-2505","16:00–23:00 / 06:00–11:00","Chiusura notturna 23:00–06:00 (accesso non consentito) · Parcheggio gratuito"]
+];
+$('#tbl-hotel').innerHTML=H.map(h=>{
+  const telMatch=h[5].match(/Tel:\s*(\+[\d\s]+)/);
+  const infoHtml=telMatch?h[5].replace(telMatch[0],`Tel: <a href="tel:${telMatch[1].replace(/\s+/g,'')}">${telMatch[1]}</a>`):h[5];
+  return `<tr><td><b>${h[0]}</b><br><a href="${mp(h[0]+', '+h[1])}" target="_blank" rel="noopener">${h[1]}</a>${infoHtml?`<br><small style="color:var(--mu)">${infoHtml}</small>`:''}</td><td>${h[2]}</td><td>${cp(h[3])}</td><td>${h[4]}</td></tr>`;
+}).join('');
+
+const TR=[
+["✈️ Ryanair FR3619 TRN → DUB","27 dic · 09:35 → 11:05","WYL6VX"],
+["✈️ Air Canada AC 801 TRN → DUB T1 → YYZ T1","28 dic · 09:00 → 11:10","22QQZS / 0142339304720 (Nadia) · 22PLQO / 0142339304721 (Paolo)"],
+["🚆 UP Express YYZ → Union Station","28 dic · ~25 min","—"],
+["🚆 GO Train + bus 12B / 12 Niagara","29 dic · andata 08:47 → 10:58, ritorno 21:31 → 00:15","Ordine #189455689"],
+["🚆 VIA Rail #62 Toronto → Montréal","30 dic · 08:32 → 14:00 · carr. 4 · posti 5C / 5D","MCZ3M2"],
+["🚆 VIA Rail #22 Montréal → Québec","1 gen · 08:36 → 11:47 · carr. 3 · posti 13C / 13D","MCZ3M2"],
+["🚌 RTC 800 Québec ↔ Montmorency","2 gen · 09:49 o 10:04 andata","Sépaq 42109830"],
+["🚙 Hertz SUV (ritiro 44 Côte du Palais, Tel. +1 418 694 1224 → riconsegna YQB 507 Rue Principale Suite 119, Tel. +1 418 871 1571)","4 gen 10:00 → 8 gen 16:30","789825592 / L781E29C3B8"],
+["✈️ Air Transat TS 116 YQB → CDG T3","8 gen · 19:05 → 9 gen 07:30 · Paolo Eco Standard (23 kg) / Nadia Eco Budget (solo mano)","TSIM2Y (Paolo) · EWKZHR (Nadia)"],
+["🚆 RER B + metro CDG → Gare de Lyon","9 gen · 08:45 → entro 15:00","—"],
+["🚆 Frecciarossa 9287 Paris Gare de Lyon → Torino Porta Susa","9 gen · 15:26 → 21:20 · carr. 7 · 18C (CP 063404) / 18D (CP 063403)","AFJVRN"]
+];
+$('#tbl-trans').innerHTML=TR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${cp(r[2])}</td></tr>`).join('');
+
+const B_INIT=[
+{l:"Ryanair FR3619 (TRN → DUB)",m:"EUR",cad:"",eur:"210.35",n:"Pagato, include bagaglio 23 kg e priorità (WYL6VX)"},
+{l:"Crowne Plaza Dublin Airport",m:"EUR",cad:"",eur:"118.34",n:"Totale prenotazione 1 notte (#87178663)"},
+{l:"Air Canada AC 801 (TRN–DUB–YYZ)",m:"EUR",cad:"",eur:"1167.51",n:"Nadia 551,26 € (22QQZS) + Paolo 616,25 € (22PLQO)"},
+{l:"The Clarence Park Hostel (Toronto)",m:"CAD_AVG",cad:"344.96",eur:"",n:"Saldo residuo da versare: 172,48 CAD (#649NPUZCBG)"},
+{l:"Pocket Planet Canada (2 Flex)",m:"CAD_AVG",cad:"74.58",eur:"",n:"Ticket ID 158781669"},
+{l:"Niagara Parks: GO + WEGO 24h",m:"CAD_AVG",cad:"68.00",eur:"",n:"Ordine #189455689"},
+{l:"Niagara Parks: Power Station + Tunnel",m:"CAD_AVG",cad:"74.02",eur:"",n:"Ordine #189456127"},
+{l:"VIA Rail #62 e #22 (2 tratte × 2 pax)",m:"CAD_EXACT",cad:"626.47",eur:"396.66",n:"Conferma MCZ3M2 (addebito ricevuta 396,66 €)"},
+{l:"Manoir Sherbrooke (Montréal, 2 notti)",m:"CAD_AVG",cad:"379.36",eur:"",n:"Conferma 6987.646.253 (stima ricevuta 241,55 €)"},
+{l:"Hôtel AtypiQ (Québec City, 3 notti)",m:"CAD_AVG",cad:"459.12",eur:"",n:"Conferma #649SSP3Y22 + cauzione 150 CAD al check-in"},
+{l:"Sépaq Chute-Montmorency (2 adulti)",m:"CAD_AVG",cad:"23.96",eur:"",n:"Prenotazione 42109830"},
+{l:"Hôtel de Glace (2 voucher Tuango)",m:"CAD_AVG",cad:"62.06",eur:"",n:"Ordine LD-01274919 (validi fino al 21/03/2027)"},
+{l:"Hertz SUV (noleggio base 4–8 gen)",m:"CAD_AVG",cad:"",eur:"",n:"Rif. 789825592 / L781E29C3B8 · deposito 469,98 CAD (inserire importo)"},
+{l:"Hertz extra conducente aggiuntivo",m:"EUR",cad:"",eur:"75.00",n:"Da pagare al ritiro il 4 gennaio"},
+{l:"Gîte du Haut des Arbres (Saguenay, 3 notti)",m:"CAD_AVG",cad:"428.94",eur:"",n:"Conferma 6542.318.596 (stima ricevuta 273,00 €)"},
+{l:"Auberge des Korrigans (Stoneham, 1 notte)",m:"CAD_AVG",cad:"107.10",eur:"",n:"Conferma 58-449394-2505 (già saldati)"},
+{l:"Air Transat TS 116 (YQB → CDG)",m:"EUR",cad:"",eur:"687.38",n:"Paolo 371,64 € (TSIM2Y) + Nadia 315,74 € (EWKZHR)"},
+{l:"Frecciarossa 9287 (Parigi → Torino)",m:"EUR",cad:"",eur:"158.00",n:"79,00 € × 2 (AFJVRN · 09/01/2027)"},
+{l:"Assicurazione Heymondo + AirHelp Plus",m:"EUR",cad:"",eur:"184.01",n:"Polizza HEY2710023 (180,01 € + 4,00 € AirHelp)"},
+{l:"Dati mobili iliad USA & Canada (10 GB)",m:"EUR",cad:"",eur:"9.98",n:"2 pacchetti da 4,99 € (Paolo + Nadia, 5 GB + 5 GB)"}
+];
+
+/* ---------- Motore Budget Tripla Modalità ---------- */
+if(!Array.isArray(S.bud)||S.bud.length!==B_INIT.length){
+  S.bud=B_INIT.map(x=>({mode:x.m,amountCad:x.cad,amountEur:x.eur,customFx:''}));
+}
+const fmtEur=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fmtCad=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' CAD';
+
+function calcBudgetRow(st,globalFx){
+  const cad=safeNum(st.amountCad),eur=safeNum(st.amountEur),cfx=safeNum(st.customFx);
+  if(st.mode==='EUR'){
+    return {eurVal:eur,cadOrig:0,eurOrig:eur,fxLabel:'Valuta nativa EUR',isEmpty:st.amountEur===''||eur===0};
+  }
+  if(st.mode==='CAD_FX'){
+    const res=cad*cfx;
+    return {eurVal:res,cadOrig:cad,eurOrig:0,fxLabel:cfx>0?`1 CAD = ${cfx.toFixed(4)} EUR (puntuale)`:'Inserisci tasso transazione',isEmpty:st.amountCad===''||cad===0};
+  }
+  if(st.mode==='CAD_EXACT'){
+    const eff=cad>0&&eur>0?(eur/cad).toFixed(4):null;
+    return {eurVal:eur,cadOrig:cad,eurOrig:0,fxLabel:eff?`Cambio reale calcolato: 1 CAD = ${eff} EUR`:'Inserisci CAD e EUR addebitato',isEmpty:(st.amountCad===''||cad===0)&&(st.amountEur===''||eur===0)};
+  }
+  const res=cad*globalFx;
+  return {eurVal:res,cadOrig:cad,eurOrig:0,fxLabel:`1 CAD = ${globalFx.toFixed(4)} EUR (medio)`,isEmpty:st.amountCad===''||cad===0};
+}
+
+function renderBudget(){
+  const gFx=safeNum(S.fxRate)||0.66;
+  $('#fx-global').value=gFx;
+  $('#tbl-bud').innerHTML=B_INIT.map((item,i)=>{
+    const st=S.bud[i],c=calcBudgetRow(st,gFx);
+    let inputsHtml='';
+    if(st.mode==='EUR'){
+      inputsHtml=`<input type="number" step="0.01" min="0" data-bi="${i}" data-bf="amountEur" value="${esc(st.amountEur)}" placeholder="Importo €">`;
+    }else if(st.mode==='CAD_AVG'){
+      inputsHtml=`<input type="number" step="0.01" min="0" data-bi="${i}" data-bf="amountCad" value="${esc(st.amountCad)}" placeholder="Importo CAD">`;
+    }else if(st.mode==='CAD_FX'){
+      inputsHtml=`<input type="number" step="0.01" min="0" data-bi="${i}" data-bf="amountCad" value="${esc(st.amountCad)}" placeholder="CAD"><input type="number" step="0.0001" min="0" data-bi="${i}" data-bf="customFx" value="${esc(st.customFx)}" placeholder="Tasso">`;
+    }else{
+      inputsHtml=`<input type="number" step="0.01" min="0" data-bi="${i}" data-bf="amountCad" value="${esc(st.amountCad)}" placeholder="CAD"><input type="number" step="0.01" min="0" data-bi="${i}" data-bf="amountEur" value="${esc(st.amountEur)}" placeholder="Addebito €">`;
+    }
+    return `<tr>
+      <td><b>${item.l}</b></td>
+      <td><div class="bud-ctl">
+        <select data-bi="${i}" data-bf="mode" aria-label="Modalità valuta ${esc(item.l)}">
+          <option value="EUR" ${st.mode==='EUR'?'selected':''}>EUR (€)</option>
+          <option value="CAD_AVG" ${st.mode==='CAD_AVG'?'selected':''}>CAD (tasso medio)</option>
+          <option value="CAD_FX" ${st.mode==='CAD_FX'?'selected':''}>CAD (tasso transazione)</option>
+          <option value="CAD_EXACT" ${st.mode==='CAD_EXACT'?'selected':''}>CAD + EUR (calcolo tasso)</option>
+        </select>
+        ${inputsHtml}
+      </div></td>
+      <td id="bcalc-${i}"><span class="bud-eur">${fmtEur(c.eurVal)}</span><span class="bud-sub">${c.fxLabel}</span></td>
+      <td><small>${cp(item.n)}</small></td>
+    </tr>`;
+  }).join('');
+  updateBudgetTotals();
+}
+
+const SPOT_CATS=[
+  {id:'pranzo',l:'🥪 Pranzi'},
+  {id:'cena',l:'🍽️ Cene'},
+  {id:'spuntino',l:'☕ Spuntini'},
+  {id:'attrazioni',l:'🎟️ Attrazioni'}
+];
+
+function renderSpotExpenses(){
+  const box=$('#spot-exp-box');
+  if(!box)return;
+  const gFx=safeNum(S.fxRate)||0.66;
+  const thead='<thead><tr><th class="row-lbl">Categoria</th>'+D.map(d=>`<th title="${esc(d.date)}">G${d.n}<br><span style="font-weight:400;font-size:10px">${d.date.split(' ').slice(1,3).join(' ')}</span></th>`).join('')+'<th class="tot-col">Tot CAD</th><th class="tot-col">Tot EUR</th></tr></thead>';
+  const tbody='<tbody>'+SPOT_CATS.map(cat=>{
+    let rCad=0;
+    const cells=D.map(d=>{
+      const k=`${cat.id}_G${d.n}`;
+      const rawVal=S.spotExp[k]!=null?S.spotExp[k]:'';
+      rCad+=safeNum(rawVal);
+      return `<td><input type="number" step="0.01" min="0" inputmode="decimal" data-spot="${k}" value="${esc(rawVal)}" placeholder="0" aria-label="${esc(cat.l)} G${d.n} CAD" style="width:52px;padding:3px 4px;font-size:12px;text-align:center;border-radius:6px"></td>`;
+    }).join('');
+    return `<tr><td class="row-lbl">${cat.l}</td>${cells}<td class="tot-col" id="spot_cad_${cat.id}">${fmtCad(rCad)}</td><td class="tot-col" id="spot_eur_${cat.id}">${fmtEur(rCad*gFx)}</td></tr>`;
+  }).join('')+'</tbody>';
+  const notesHtml=`<details style="margin-top:8px"><summary>📝 Dettaglio / note spese extra per giornata (G1 – G14)</summary><div class="mtx-notes">`+D.map(d=>{
+    const kn=`note_G${d.n}`;
+    return `<label>G${d.n} (${d.date.split(' ').slice(1,3).join(' ')})<input type="text" data-spot="${kn}" placeholder="Es. pranzo, caffè, biglietto…" value="${esc(S.spotExp[kn])}"></label>`;
+  }).join('')+`</div></details>`;
+  box.innerHTML=`<div class="mtx-wrap"><table class="mtx">${thead}${tbody}</table></div>${notesHtml}`;
+}
+
+function calcSpotTotals(gFx){
+  let totalSpotCad=0;
+  SPOT_CATS.forEach(cat=>{
+    let rCad=0;
+    D.forEach(d=>{rCad+=safeNum(S.spotExp[`${cat.id}_G${d.n}`])});
+    totalSpotCad+=rCad;
+    const ec=$(`#spot_cad_${cat.id}`),ee=$(`#spot_eur_${cat.id}`);
+    if(ec)ec.textContent=fmtCad(rCad);
+    if(ee)ee.textContent=fmtEur(rCad*gFx);
+  });
+  return {cad:totalSpotCad,eur:totalSpotCad*gFx};
+}
+
+function updateBudgetTotals(){
+  const gFx=safeNum(S.fxRate)||0.66;
+  let totEur=0,subEur=0,subCad=0,convEur=0,emptyCount=0;
+  B_INIT.forEach((_,i)=>{
+    const c=calcBudgetRow(S.bud[i],gFx);
+    totEur+=c.eurVal;
+    subEur+=c.eurOrig;
+    subCad+=c.cadOrig;
+    if(S.bud[i].mode!=='EUR')convEur+=c.eurVal;
+    if(c.isEmpty)emptyCount++;
+    const cell=$('#bcalc-'+i);
+    if(cell)cell.innerHTML=`<span class="bud-eur">${fmtEur(c.eurVal)}</span><span class="bud-sub">${c.fxLabel}</span>`;
+  });
+  const spot=calcSpotTotals(gFx);
+  totEur+=spot.eur;
+  subCad+=spot.cad;
+  convEur+=spot.eur;
+  $('#bud-tot').innerHTML=`Totale complessivo stimato/pagato: <span style="font-size:18px;color:var(--ac)">${fmtEur(totEur)}</span><br><span style="font-weight:400;font-size:13px;color:var(--mu)">Dettaglio: ${fmtEur(subEur)} diretti in EUR + ${fmtCad(subCad)} (controvalore ${fmtEur(convEur)}, di cui ${fmtCad(spot.cad)} / ${fmtEur(spot.eur)} di altre spese sul momento). Voci prenotate ancora da compilare: ${emptyCount}.</span>`;
+}
+
+/* ---------- Mappa a due livelli ---------- */
+const ND=[
+{id:'to',name:'Toronto',x:150,y:405,l:1,i:'Base del 28–30 dicembre (The Clarence Park Hostel). Poi il treno VIA 62 per Montréal.'},
+{id:'mt',name:'Montréal',x:455,y:350,l:1,i:'Base del 30 dicembre–1° gennaio (Manoir Sherbrooke). Poi il treno VIA 22 per Québec City.'},
+{id:'qc',name:'Québec City',x:625,y:295,l:1,i:'Base del 1–4 gennaio (Hôtel AtypiQ). Il 4 gennaio ritiro del SUV Hertz.'},
+{id:'sg',name:'Saguenay',x:690,y:150,l:1,i:'Base del 4–7 gennaio (Gîte du Haut des Arbres): da qui partono Lac Saint-Jean, Pulperie, La Baie e fiordo. Si arriva per la Route 175 Nord.'},
+{id:'st',name:'Stoneham',x:590,y:240,l:1,i:'Base del 7 gennaio (Auberge des Korrigans). L\'8 gennaio Wendake, Le Piolet e riconsegna all\'aeroporto YQB.'},
+{id:'ni',name:'Niagara',x:205,y:448,l:2,p:'to',i:'29 dicembre. GO Train + bus, WEGO, Power Station, luci e fuochi. Rientro alle 00:15.'},
+{id:'mr',name:'Mont-Royal',x:405,y:318,l:2,p:'mt',i:'30 dicembre. Parco, Plateau, Esplanade Tranquille e Rue Saint-Denis.'},
+{id:'vm',name:'Vieux-Montréal',x:505,y:372,l:2,p:'mt',i:'31 dicembre. RÉSO, basilica, Old Port, Grande Roue e Grand Minuit.'},
+{id:'mo',name:'Montmorency',x:700,y:275,l:2,p:'qc',i:'2 gennaio. Bus RTC 800 da Québec City: cascata di 83 m e pain de sucre.'},
+{id:'pa',name:'Piane di Abramo',x:585,y:330,l:2,p:'qc',i:'2 gennaio. Slittino, Cittadella, pattini a Place D\'Youville. Il 3 gennaio il traghetto per Lévis.'},
+{id:'hg',name:'Hôtel de Glace',x:535,y:262,l:2,p:'qc',i:'4 gennaio. Saint-Gabriel-de-Valcartier, 31 km da Québec City: tappa sulla Route 175 verso Saguenay.'},
+{id:'jc',name:'Jacques-Cartier',x:560,y:190,l:2,p:'st',i:'7 gennaio. Ciaspolata lungo il fiume ghiacciato, arrivando dal Saguenay.'},
+{id:'we',name:'Wendake',x:575,y:285,l:2,p:'st',i:'8 gennaio. Musée Huron-Wendat, maison longue, Le Piolet a Loretteville; poi aeroporto YQB.'},
+{id:'ms',name:'Mashteuiatsh',x:560,y:95,l:2,p:'sg',i:'5 gennaio. Musée ilnu e rive del Lac Saint-Jean, circa 118 km da Saguenay.'},
+{id:'pu',name:'La Pulperie',x:650,y:105,l:2,p:'sg',i:'6 gennaio. Chicoutimi: storia industriale e opere di Arthur Villeneuve.'},
+{id:'lb',name:'La Baie',x:750,y:185,l:2,p:'sg',i:'6 gennaio. Casette colorate della pêche blanche sulla Baie des Ha! Ha!, Fromagerie Boivin. Parte da Saguenay, a 20–25 minuti dal Gîte.'},
+{id:'fj',name:'Fiordo',x:790,y:120,l:2,p:'sg',i:'6 gennaio. Belvedere sul fiordo a Sainte-Rose-du-Nord o lungo la Route 170.'}];
+const g=id=>ND.find(n=>n.id==id);
+const main=[['to','mt','VIA 62'],['mt','qc','VIA 22'],['qc','sg','SUV · Route 175'],['sg','st','SUV · Route 175']];
+$('#map').innerHTML=`<rect width="960" height="520" rx="14" fill="var(--bg2)"/><path d="M0 400q120-60 240-20t220-50 200-70 300 20v240H0z" fill="var(--ice)" opacity=".22"/>`+
+`<g class="l2">`+ND.filter(n=>n.l==2).map(n=>`<line x1="${g(n.p).x}" y1="${g(n.p).y}" x2="${n.x}" y2="${n.y}" stroke="var(--amb)" stroke-width="2" stroke-dasharray="4 4"/>`).join('')+`</g>`+
+`<g class="l1r">`+main.map(m=>`<line x1="${g(m[0]).x}" y1="${g(m[0]).y}" x2="${g(m[1]).x}" y2="${g(m[1]).y}" stroke="var(--ac)" stroke-width="3.5"/><text x="${(g(m[0]).x+g(m[1]).x)/2+6}" y="${(g(m[0]).y+g(m[1]).y)/2-6}" style="font-size:10px;fill:var(--ac)">${m[2]}</text>`).join('')+`</g>`+
+ND.map(n=>`<g class="nd ${n.l==1?'l1n':'l2'}" data-nd="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}: ${esc(n.i)}"><circle cx="${n.x}" cy="${n.y}" r="${n.l==1?11:8}" fill="${n.l==1?'var(--ac)':'var(--amb)'}" stroke="var(--card)" stroke-width="2.5"/><circle cx="${n.x}" cy="${n.y}" r="20" fill="transparent"/><text x="${n.x+(n.l==1?15:12)}" y="${n.y+4}" ${n.l==1?'style="font-weight:700;font-size:13px"':''}>${n.name}</text></g>`).join('')+
+`<g transform="translate(24 500)"><circle cx="6" cy="0" r="6" fill="var(--ac)"/><text x="18" y="4">Basi di pernotto</text><circle cx="140" cy="0" r="5" fill="var(--amb)"/><text x="152" y="4">Escursioni dalla base</text></g>`;
+
+/* ---------- Audioguide ---------- */
+const TTS='speechSynthesis' in window;
+$('#audiolist').innerHTML=D.map(d=>`<div class="card"><b>G${d.n} · ${d.t}</b><p style="margin:6px 0 10px;font-size:15px">${d.a}</p><button type="button" class="btn" data-say="${d.n}">▶ Ascolta</button></div>`).join('');
+if(!TTS)$('#noaudio').hidden=false;
+let sayBtn=null,sayTimer=0;
+function stopSay(){clearTimeout(sayTimer);try{if(TTS)speechSynthesis.cancel()}catch(e){}if(sayBtn){sayBtn.textContent=sayBtn.dataset.t;sayBtn=null}}
+function say(n,btn){const w=$('#noaudio');if(!TTS){w.textContent='Il vostro browser non offre la lettura vocale: i testi restano leggibili qui.';w.hidden=false;return}
+const same=btn&&btn===sayBtn;stopSay();if(same)return;w.hidden=true;
+try{const parts=(D[n-1].t+'. '+D[n-1].a).match(/[^.!?]+[.!?]*/g)||[D[n-1].t];
+const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^it/i.test(x.lang));
+if(btn){btn.dataset.t=btn.dataset.t||btn.textContent;sayBtn=btn;btn.textContent='⏳ Avvio…'}
+let i=0,started=false;const next=()=>{if(i>=parts.length){stopSay();return}
+const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang='it-IT';if(v)u.voice=v;u.rate=.95;
+u.onstart=()=>{started=true;clearTimeout(sayTimer);if(sayBtn)sayBtn.textContent='⏹ In lettura (tocca per fermare)'};
+u.onend=next;u.onerror=()=>{if(!started){w.textContent='La voce non è partita. Controllate volume e modalità silenzioso e, nelle impostazioni del telefono, che sia installata una voce italiana.';w.hidden=false}stopSay()};
+speechSynthesis.speak(u)};
+setTimeout(next,80);
+sayTimer=setTimeout(()=>{if(!started){w.textContent='La voce non parte: controllate volume, modalità silenzioso e voci italiane installate nelle impostazioni del telefono.';w.hidden=false;stopSay()}},4000);
+}catch(e){w.textContent='Lettura vocale non disponibile su questo dispositivo.';w.hidden=false;stopSay()}}
+$('#stopaudio').onclick=stopSay;
+
+/* ---------- Pipeline di Stampa PDF (A4/A5, Attiva vs Tutto) ---------- */
+let activePrintMode='active',savedDetailsState=[];
+
+function applyPageFormat(){
+  const sz=S.printSize==='A5'?'A5':'A4';
+  const mg=sz==='A5'?'8mm':'12mm';
+  $('#dynamic-page-style').textContent=`@page{size:${sz} portrait;margin:${mg}}`;
+  document.body.classList.toggle('print-a5',sz==='A5');
+  document.body.classList.toggle('print-a4',sz==='A4');
+}
+
+function materializeFormValues(root){
+  root.querySelectorAll('.print-val').forEach(el=>el.remove());
+  root.querySelectorAll('input[type=text],input[type=number],select,textarea').forEach(el=>{
+    if(el.closest('.print-bar')||el.id==='fx-global')return;
+    let txt='';
+    if(el.tagName==='SELECT'){
+      txt=el.options[el.selectedIndex]?el.options[el.selectedIndex].text:'';
+    }else{
+      txt=el.value||'';
+      el.setAttribute('value',txt);
+    }
+    const sp=document.createElement('span');
+    sp.className='print-val'+(el.tagName==='TEXTAREA'||el.classList.contains('nt')?' block':'');
+    sp.textContent=txt||'—';
+    el.insertAdjacentElement('afterend',sp);
+  });
+}
+
+function preparePrint(mode){
+  activePrintMode=mode||activePrintMode||'active';
+  save();
+  applyPageFormat();
+  document.body.classList.toggle('print-mode-all',activePrintMode==='all');
+  const allBox=$('#print-all-days');
+  if(activePrintMode==='all'){
+    allBox.innerHTML=D.map(d=>`<article class="card print-day-card">${dayCardHTML(d.n)}</article>`).join('');
+    allBox.removeAttribute('aria-hidden');
+  }else{
+    allBox.innerHTML='';
+    allBox.setAttribute('aria-hidden','true');
+  }
+  savedDetailsState=[];
+  document.querySelectorAll('details').forEach(det=>{
+    savedDetailsState.push([det,det.open]);
+    det.open=true;
+  });
+  materializeFormValues(document.body);
+}
+
+function cleanupPrint(){
+  document.body.classList.remove('print-mode-all','print-a4','print-a5');
+  const allBox=$('#print-all-days');
+  if(allBox){allBox.innerHTML='';allBox.setAttribute('aria-hidden','true')}
+  savedDetailsState.forEach(([det,wasOpen])=>{det.open=wasOpen});
+  savedDetailsState=[];
+  document.querySelectorAll('.print-val').forEach(el=>el.remove());
+}
+
+function triggerPrint(mode){
+  preparePrint(mode);
+  setTimeout(()=>window.print(),40);
+}
+
+window.addEventListener('beforeprint',()=>preparePrint(activePrintMode));
+window.addEventListener('afterprint',cleanupPrint);
+if(window.matchMedia){
+  window.matchMedia('print').addEventListener('change',mql=>{if(!mql.matches)cleanupPrint()});
+}
+
+/* ---------- Avvio ---------- */
+document.querySelectorAll('.print-size-sel').forEach(s=>s.value=S.printSize||'A4');
+renderSpotExpenses();
+renderBudget();
+renderDay(1);
+renderCommonGames();
+renderSpecificGames();
+pass();
+sum();
+pkc();
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function snow(){document.querySelectorAll('.flake').forEach(f=>f.remove());const on=!S.nosnow&&!RM;$('#snowbtn').textContent='❄ Neve: '+(on?'on':'off');if(on)for(let i=0;i<14;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';f.style.cssText='left:'+Math.random()*100+'vw;font-size:'+(10+Math.random()*12)+'px;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:'+(-Math.random()*20)+'s';document.body.appendChild(f)}}
+$('#snowbtn').onclick=()=>{S.nosnow=!S.nosnow;save();snow()};snow();
+document.querySelectorAll('#overview .card p').forEach(p=>p.innerHTML=cp(p.innerHTML));
+const NV=document.querySelector('nav');function navs(){NV.classList.toggle('sl',NV.scrollLeft>4);NV.classList.toggle('sr',NV.scrollLeft+NV.clientWidth<NV.scrollWidth-4)}
+NV.addEventListener('scroll',navs);addEventListener('resize',navs);navs();
+console.info('[Canada27][Init]',{version:S.schemaVersion,days:D.length,budgetRows:S.bud.length});
+</script>
+</body>
+</html>
